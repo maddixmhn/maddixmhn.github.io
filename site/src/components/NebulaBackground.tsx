@@ -28,7 +28,7 @@ void main() {
   vec2 r = vec2(fbm(uv * 0.6 + 1.4 * q + vec2(1.7, 9.2) + t), fbm(uv * 0.6 + 1.4 * q + vec2(8.3, 2.8)));
   float cloud = fbm(uv * 0.65 + 1.2 * r);
 
-  vec3 void_ = vec3(0.043, 0.055, 0.157);
+  vec3 void_ = vec3(0.0);
   vec3 halpha = vec3(1.0, 0.36, 0.48);
   vec3 oiii = vec3(0.26, 0.85, 0.81);
   vec3 sii = vec3(0.96, 0.73, 0.30);
