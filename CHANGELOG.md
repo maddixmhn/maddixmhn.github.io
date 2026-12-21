@@ -2,6 +2,18 @@
 
 Auto-generated from conventional commits.
 
+### 2026-12-22
+
+Add light and dark themes, full resume and all projects to the new site
+
+### 2026-12-21
+
+chore: update repo stats
+
+### 2026-12-21
+
+chore: update changelog
+
 ### 2026-12-21
 
 New blue and black themes with 3D scenes, ARX showcase and full project list
@@ -188,17 +200,5 @@ chore: update repo stats
 generated: profile-3d-contrib [skip ci]
 
 ### 2026-11-16
-
-chore: update CI status
-
-### 2026-11-16
-
-chore: update repo stats
-
-### 2026-11-16
-
-generated: profile-3d-contrib [skip ci]
-
-### 2026-11-15
 
 chore: update CI status
