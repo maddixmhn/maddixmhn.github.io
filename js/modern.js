@@ -257,6 +257,92 @@
   dict.fa.site_title = "\u0645\u062d\u0645\u062f \u0645\u0647\u0631\u0627\u0646\u06cc | \u0645\u0647\u0646\u062f\u0633 \u062f\u0648\u0627\u067e\u0633";
   dict.fa.meta_description =
     "\u0645\u062d\u0645\u062f \u0645\u0647\u0631\u0627\u0646\u06cc | \u0645\u0647\u0646\u062f\u0633 \u062f\u0648\u0627\u067e\u0633\u060c \u067e\u0644\u062a\u0641\u0631\u0645 \u0648 \u0632\u06cc\u0631\u0633\u0627\u062e\u062a \u0627\u0628\u0631\u06cc";
+  /* project copy */
+  Object.assign(dict.en, {
+    "arx_eye": "God's Eye: live flights, earthquakes and natural events",
+    "arx_desc": "An AI workspace you run with your hands. The camera reads gestures and gaze, and one screen holds a live globe, a drawing board, engineering tools and an agent.",
+    "arx_note": "Runs on your own computer. Hand and face tracking stay in the browser.",
+    "arx_xray": "3D anatomy",
+    "arx_eng": "Engineering blueprints",
+    "arx_science": "Science lab",
+    "arx_craft": "3D models from drawings",
+    "pf_shiktak": "Clothing store built around original artwork.",
+    "pf_valahamrah": "Marketplace for buying and selling premium SIM numbers.",
+    "pf_baharsystem": "Car monitor and stereo repair centre in Tehran.",
+    "pf_bahartamir": "Magazine on car electronics repair, parts and technology.",
+    "pf_baharaudio": "Car audio and video.",
+    "pf_zabtava": "Repair and installation of car audio and video systems.",
+    "pf_nebula": "Knowledge and language models: answers that come from a maintained vault. Links are on the way.",
+    "pf_iodeckevolution": "Persian-first AI chat with web tools and REST and MCP access.",
+    "pf_knowledge": "A knowledge vault you can explore as a map.",
+    "pf_iodeck": "Web design, platform development and Android apps.",
+    "pf_tradelab": "Charts, indicators and a research desk for traders.",
+    "pf_samanjb": "Portfolio of a painter, illustrator and designer.",
+    "pf_drkimiah": "Clinic site for physical medicine and rehabilitation.",
+    "pf_drmehrani": "Site of a general practitioner in Tehran.",
+    "pf_drsam": "German site for an aesthetic practice.",
+    "pf_soea": "Enterprise security architecture laboratory and maturity assessment.",
+    "pf_faran": "University portal, from the front page to the student desk.",
+    "pf_soleimani": "Computer system performance evaluation and capacity planning.",
+    "pf_tahabarber": "Men's barbershop with phone booking.",
+    "pf_malavan": "News and results for the Malavan football club.",
+    "pf_tehransuzuki": "Suzuki Vitara and Grand Vitara service centre.",
+    "pf_surinsf": "Industrial electrical, automation and instrumentation supplier.",
+    "pf_alefparvaz": "Visa and travel document guide for Iranians.",
+    "pf_kurtviana": "Transport and logistics company in Brazil.",
+    "pf_panahyar": "A platform for managing an immigration journey.",
+    "pf_balerion": "Template for a software product studio.",
+    "pf_dreamfyre": "Portfolio template.",
+    "pf_maddixtools": "A small toolbox for IP and domain checks.",
+    "gate_work": "I design, build and run complete systems: the site people use, the automation behind it and the servers under it.",
+    "gate_work_btn": "See the projects",
+    "gate_arx": "An AI workspace you run with your hands, with a live view of the whole world.",
+    "gate_arx_btn": "Meet ARX",
+    "gate_or": "or"
+});
+  Object.assign(dict.fa, {
+    "arx_eye": "چشم جهان: پرواز، زلزله و رویدادهای طبیعی زنده",
+    "arx_desc": "محیط کار هوشمندی که با دست کنترل می‌شود. دوربین اشاره و نگاه را می‌خواند و کرهٔ زندهٔ زمین، تختهٔ طراحی، ابزار مهندسی و ایجنت در یک صفحه کنار هم هستند.",
+    "arx_note": "روی کامپیوتر خودتان اجرا می‌شود و تشخیص دست و چهره در همان مرورگر می‌ماند.",
+    "arx_xray": "آناتومی سه‌بعدی",
+    "arx_eng": "نقشهٔ مهندسی",
+    "arx_science": "آزمایشگاه علوم",
+    "arx_craft": "ساخت مدل سه‌بعدی از نقشه",
+    "pf_shiktak": "فروشگاه پوشاک با طرح‌های هنری اورجینال.",
+    "pf_valahamrah": "بازار خرید و فروش سیم‌کارت‌های رند.",
+    "pf_baharsystem": "مرکز تعمیر مانیتور و ضبط خودرو در تهران.",
+    "pf_bahartamir": "مجلهٔ تخصصی تعمیرات، قطعات و تکنولوژی خودرو.",
+    "pf_baharaudio": "صوت و تصویر خودرو.",
+    "pf_zabtava": "تعمیر و نصب تخصصی سیستم صوتی و تصویری خودرو.",
+    "pf_nebula": "دانش و مدل‌های زبانی: پاسخ از دل یک پایگاه دانش زنده. لینک‌ها به‌زودی.",
+    "pf_iodeckevolution": "گفتگوی هوشمند فارسی با ابزار وب و دسترسی REST و MCP.",
+    "pf_knowledge": "پایگاه دانشی که مثل نقشه در آن می‌گردید.",
+    "pf_iodeck": "طراحی وب، توسعهٔ پلتفرم و اپ اندروید.",
+    "pf_tradelab": "نمودار، اندیکاتور و میز پژوهش برای معامله‌گران.",
+    "pf_samanjb": "نمونه‌کار یک نقاش، تصویرساز و طراح.",
+    "pf_drkimiah": "سایت مطب طب فیزیکی و توانبخشی.",
+    "pf_drmehrani": "سایت پزشک عمومی در تهران.",
+    "pf_drsam": "سایت آلمانی یک مطب زیبایی.",
+    "pf_soea": "آزمایشگاه معماری امنیت سازمانی و ارزیابی بلوغ.",
+    "pf_faran": "درگاه دانشگاه، از صفحهٔ اصلی تا میز کار آموزش.",
+    "pf_soleimani": "ارزیابی کارایی سیستم‌ها و تصمیم ظرفیت.",
+    "pf_tahabarber": "پیرایش مردانه با رزرو تلفنی.",
+    "pf_malavan": "خبر و نتایج باشگاه ملوان بندرانزلی.",
+    "pf_tehransuzuki": "تعمیرگاه تخصصی سوزوکی ویتارا و گرند ویتارا.",
+    "pf_surinsf": "تأمین تجهیزات برق صنعتی، اتوماسیون و ابزار دقیق.",
+    "pf_alefparvaz": "راهنمای ویزا و مدارک سفر برای ایرانیان.",
+    "pf_kurtviana": "شرکت حمل‌ونقل و لجستیک در برزیل.",
+    "pf_panahyar": "پلتفرم مدیریت مسیر مهاجرت.",
+    "pf_balerion": "قالب استودیوی توسعهٔ محصول نرم‌افزاری.",
+    "pf_dreamfyre": "قالب نمونه‌کار.",
+    "pf_maddixtools": "جعبه‌ابزار بررسی IP و دامنه.",
+    "gate_work": "سیستم کامل طراحی می‌کنم، می‌سازم و نگه می‌دارم: سایت، اتوماسیون پشت آن و سروری که رویش اجرا می‌شود.",
+    "gate_work_btn": "دیدن پروژه‌ها",
+    "gate_arx": "محیط کار هوشمندی که با دست کنترل می‌شود، با نمایی زنده از تمام جهان.",
+    "gate_arx_btn": "آشنایی با ARX",
+    "gate_or": "یا"
+});
+  /* end project copy */
   dict.en.theme_light = "Light";
   dict.en.theme_dark = "Dark";
   dict.en.aria_switch_lang = "Switch language";
@@ -432,498 +518,12 @@
   }
 
   function initThreeBackground() {
-    if (!window.THREE || reduceMotion || saveDataMode || lowPowerDevice) return;
-    const container = document.getElementById("hero3d");
-    if (!container) return;
-    document.body.classList.remove("no-webgl");
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 0, 9);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    const hue = new THREE.Color();
-
-    const ptCanvas = document.createElement("canvas");
-    ptCanvas.width = 32; ptCanvas.height = 32;
-    const ctx = ptCanvas.getContext("2d");
-    const radGrad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    radGrad.addColorStop(0, "rgba(255,255,255,1)");
-    radGrad.addColorStop(0.3, "rgba(255,255,255,0.8)");
-    radGrad.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = radGrad;
-    ctx.fillRect(0, 0, 32, 32);
-    const circleTexture = new THREE.CanvasTexture(ptCanvas);
-
-    if (isLight) {
-      // --- Bright Star Scene (light theme, mouse-follow) ---
-      const starGroup = new THREE.Group();
-
-      // Star body with procedural surface
-      const surfCtx = document.createElement("canvas").getContext("2d");
-      surfCtx.canvas.width = 256; surfCtx.canvas.height = 128;
-      for (let y = 0; y < 128; y++) {
-        for (let x = 0; x < 256; x++) {
-          const v = 140 + Math.sin(x * 0.06 + y * 0.04) * 30 + Math.sin(x * 0.12 + y * 0.08) * 15 + Math.sin(x * 0.25 + y * 0.15) * 8 + (Math.random() - 0.5) * 20;
-          const r = Math.min(255, v + 40);
-          const g = Math.min(255, v + 20);
-          const b = Math.min(255, v - 20);
-          surfCtx.fillStyle = "rgb(" + r + "," + g + "," + b + ")";
-          surfCtx.fillRect(x, y, 1, 1);
-        }
-      }
-      const surfTex = new THREE.CanvasTexture(surfCtx.canvas);
-      const starMat = new THREE.MeshStandardMaterial({ map: surfTex, emissive: 0xffaa44, emissiveIntensity: 0.6 });
-      const starMesh = new THREE.Mesh(new THREE.SphereGeometry(1.1, 48, 48), starMat);
-      starGroup.add(starMesh);
-
-      // Multi-layer corona glow
-      const glowLayers = [];
-      for (let i = 0; i < 4; i++) {
-        const sz = 1.3 + i * 0.4;
-        const col = [0xffcc66, 0xffaa44, 0xff8833, 0xff6622][i];
-        const op = [0.15, 0.1, 0.06, 0.03][i];
-        const g = new THREE.Mesh(new THREE.SphereGeometry(sz, 32, 32),
-          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending }));
-        g.userData = { idx: i, phase: Math.random() * 10 };
-        starGroup.add(g);
-        glowLayers.push(g);
-      }
-
-      // Dense corona particles (disk-like, dense)
-      const cpCount = 10000;
-      const cp = new Float32Array(cpCount * 3);
-      const cc = new Float32Array(cpCount * 3);
-      const cs = new Float32Array(cpCount);
-      for (let i = 0; i < cpCount; i++) {
-        const dist = 0.8 + Math.pow(Math.random(), 0.5) * 2.5;
-        const angle = Math.random() * Math.PI * 2;
-        const height = (Math.random() - 0.5) * 0.5 * (1 + dist * 0.3);
-        cp[i * 3] = Math.cos(angle) * dist;
-        cp[i * 3 + 1] = height;
-        cp[i * 3 + 2] = Math.sin(angle) * dist;
-        const t = Math.random();
-        if (t < 0.4) { hue.setHSL(0.08, 1, 0.6 + Math.random() * 0.3); }
-        else if (t < 0.7) { hue.setHSL(0.1, 0.8, 0.5 + Math.random() * 0.3); }
-        else { hue.setHSL(0.04, 0.9, 0.7 + Math.random() * 0.2); }
-        cc[i*3]=hue.r; cc[i*3+1]=hue.g; cc[i*3+2]=hue.b;
-        cs[i] = 0.03 + Math.random() * 0.05;
-      }
-      const coronaPts = new THREE.Points(
-        new THREE.BufferGeometry()
-          .setAttribute("position", new THREE.BufferAttribute(cp, 3))
-          .setAttribute("color", new THREE.BufferAttribute(cc, 3)),
-        new THREE.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, opacity: 0.8, map: circleTexture, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true })
-      );
-      starGroup.add(coronaPts);
-
-      // Scatter rays (long particles radiating in all directions)
-      const rayCount = 3000;
-      const rp = new Float32Array(rayCount * 3);
-      const rc = new Float32Array(rayCount * 3);
-      for (let i = 0; i < rayCount; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const dist = 1.8 + Math.random() * 4.5;
-        rp[i*3] = Math.sin(phi)*Math.cos(theta)*dist;
-        rp[i*3+1] = Math.sin(phi)*Math.sin(theta)*dist*0.35;
-        rp[i*3+2] = Math.cos(phi)*dist;
-        hue.setHSL(0.08 + Math.random() * 0.06, 0.6, 0.7 + Math.random() * 0.3);
-        rc[i*3]=hue.r; rc[i*3+1]=hue.g; rc[i*3+2]=hue.b;
-      }
-      const rays = new THREE.Points(
-        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(rp, 3)).setAttribute("color", new THREE.BufferAttribute(rc, 3)),
-        new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.25, map: circleTexture, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true })
-      );
-      starGroup.add(rays);
-
-      // Orbital particle ring (wide, scattered)
-      const ringCount = 4000;
-      const rp2 = new Float32Array(ringCount * 3);
-      const rc2 = new Float32Array(ringCount * 3);
-      for (let i = 0; i < ringCount; i++) {
-        const dist = 2.0 + Math.pow(Math.random(), 0.6) * 3.0;
-        const angle = Math.random() * Math.PI * 2;
-        const height = (Math.random() - 0.5) * 0.6;
-        rp2[i*3] = Math.cos(angle)*dist;
-        rp2[i*3+1] = height;
-        rp2[i*3+2] = Math.sin(angle)*dist;
-        const t = Math.random();
-        if (t < 0.33) hue.setHSL(0.08, 0.7, 0.5 + Math.random()*0.3);
-        else if (t < 0.66) hue.setHSL(0.15, 0.6, 0.4 + Math.random()*0.3);
-        else hue.setHSL(0.04, 0.8, 0.6 + Math.random()*0.2);
-        rc2[i*3]=hue.r; rc2[i*3+1]=hue.g; rc2[i*3+2]=hue.b;
-      }
-      const orbitalRing = new THREE.Points(
-        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(rp2, 3)).setAttribute("color", new THREE.BufferAttribute(rc2, 3)),
-        new THREE.PointsMaterial({ size: 0.04, vertexColors: true, transparent: true, opacity: 0.4, map: circleTexture, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true })
-      );
-      starGroup.add(orbitalRing);
-
-      // Orbiting small bodies (moons/rocks)
-      const moonGroup = new THREE.Group();
-      for (let i = 0; i < 12; i++) {
-        const dist = 1.8 + Math.random() * 2.5;
-        const ang = Math.random() * Math.PI * 2;
-        const sz = 0.03 + Math.random() * 0.07;
-        const m = new THREE.Mesh(
-          new THREE.SphereGeometry(sz, 6, 6),
-          new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.08, 0.4, 0.5 + Math.random()*0.3), emissive: 0x442200, emissiveIntensity: 0.2 })
-        );
-        m.userData = { dist, ang, speed: 0.15 + Math.random() * 0.3, yOff: (Math.random() - 0.5) * 0.2 };
-        m.position.set(Math.cos(ang)*dist, m.userData.yOff, Math.sin(ang)*dist);
-        moonGroup.add(m);
-      }
-      starGroup.add(moonGroup);
-
-      scene.add(starGroup);
-
-      // Subtle background stars
-      const sCount = 1500;
-      const sp = new Float32Array(sCount * 3);
-      for (let i = 0; i < sCount; i++) {
-        const theta = Math.random()*Math.PI*2, phi = Math.acos(2*Math.random()-1), r = 20+Math.random()*40;
-        sp[i*3]=Math.sin(phi)*Math.cos(theta)*r;
-        sp[i*3+1]=Math.sin(phi)*Math.sin(theta)*r*0.45;
-        sp[i*3+2]=Math.cos(phi)*r;
-      }
-      scene.add(new THREE.Points(
-        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(sp, 3)),
-        new THREE.PointsMaterial({ size: 0.015, color: 0x997755, transparent: true, opacity: 0.12, map: circleTexture, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true })
-      ));
-
-      // Lights
-      scene.add(new THREE.AmbientLight(0x443322));
-      const dl = new THREE.DirectionalLight(0xffeedd, 2);
-      dl.position.set(5, 5, 5);
-      scene.add(dl);
-
-      // Mouse tracking
-      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
-      const onMouse = (x, y) => {
-        mouseX = (x / window.innerWidth) * 2 - 1;
-        mouseY = -(y / window.innerHeight) * 2 + 1;
-      };
-      window.addEventListener("mousemove", (e) => onMouse(e.clientX, e.clientY));
-      window.addEventListener("touchmove", (e) => {
-        if (e.touches.length) onMouse(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: true });
-
-      let resize = () => {
-        const w = container.clientWidth, h = container.clientHeight;
-        camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
-      };
-      window.addEventListener("resize", resize);
-
-      const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
-        const delta = clock.getDelta();
-        const t = clock.getElapsedTime();
-
-        targetX += (mouseX - targetX) * 0.03;
-        targetY += (mouseY - targetY) * 0.03;
-        starGroup.rotation.y = targetX * 0.6;
-        starGroup.rotation.x = 0.2 + targetY * 0.25;
-
-        starMesh.rotation.y += delta * 0.05;
-        coronaPts.rotation.y += delta * 0.03;
-        rays.rotation.y += delta * 0.008;
-        orbitalRing.rotation.y += delta * 0.04;
-
-        moonGroup.children.forEach((m, i) => {
-          const ang = m.userData.ang + t * m.userData.speed;
-          m.position.x = Math.cos(ang) * m.userData.dist;
-          m.position.z = Math.sin(ang) * m.userData.dist;
-          m.position.y = m.userData.yOff + Math.sin(t * 0.5 + i) * 0.04;
-        });
-
-        glowLayers.forEach((g, i) => {
-          const ph = g.userData.phase;
-          g.scale.setScalar(1 + Math.sin(t * (0.12 + i * 0.03) + ph) * (0.03 + i * 0.015));
-          g.material.opacity = [0.12, 0.08, 0.05, 0.025][i] + Math.sin(t * (0.18 - i * 0.02) + ph) * 0.03;
-        });
-
-        renderer.render(scene, camera);
-      }
-      animate();
-      return;
-    }
-
-    // --- Saturn-like Planet Scene (full-view, multi-color) ---
-    const planetGroup = new THREE.Group();
-    planetGroup.rotation.x = 0.3;
-
-    // Planet body (realistic with banding)
-    const planetGeo = new THREE.SphereGeometry(1.0, 48, 48);
-    const planetMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a06a, metalness: 0.2, roughness: 0.8
+    if (saveDataMode || !window.THREE || !window.MaddixScenes) return;
+    window.MaddixScenes.init(document.getElementById("hero3d"), {
+      theme: currentTheme,
+      low: lowPowerDevice,
+      still: reduceMotion
     });
-    const planet = new THREE.Mesh(planetGeo, planetMat);
-
-    // Banding overlay
-    const bandCtx = document.createElement("canvas").getContext("2d");
-    bandCtx.canvas.width = 256; bandCtx.canvas.height = 128;
-    for (let y = 0; y < 128; y++) {
-      const bandVal = 60 + Math.sin(y * 0.25) * 25 + Math.sin(y * 0.6) * 12 + Math.sin(y * 1.3) * 6;
-      bandCtx.fillStyle = "rgb(" + (140 + bandVal) + "," + (100 + bandVal) + "," + (60 + bandVal * 0.6) + ")";
-      bandCtx.fillRect(0, y, 256, 1);
-    }
-    const bandTex = new THREE.CanvasTexture(bandCtx.canvas);
-    const bandMat = new THREE.MeshStandardMaterial({
-      map: bandTex, transparent: true, opacity: 0.35, blending: THREE.MultiplyBlending
-    });
-    const bandMesh = new THREE.Mesh(new THREE.SphereGeometry(1.005, 48, 48), bandMat);
-
-    // Atmosphere glow
-    const atmoGlow = new THREE.Mesh(new THREE.SphereGeometry(1.1, 32, 32),
-      new THREE.MeshBasicMaterial({ color: 0xe8c88a, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending }));
-    const atmoGlow2 = new THREE.Mesh(new THREE.SphereGeometry(1.25, 32, 32),
-      new THREE.MeshBasicMaterial({ color: 0xd4a06a, transparent: true, opacity: 0.04, blending: THREE.AdditiveBlending }));
-
-    planetGroup.add(planet);
-    planetGroup.add(bandMesh);
-    planetGroup.add(atmoGlow);
-    planetGroup.add(atmoGlow2);
-
-    // Saturn Rings (realistic scale with gaps)
-    function makeRing(inner, outer, color, opacity, tex) {
-      const ringGeo = new THREE.RingGeometry(inner, outer, 80);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color, side: THREE.DoubleSide, transparent: true, opacity, depthWrite: false,
-        map: tex || null
-      });
-      const ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = -Math.PI / 2;
-      return ring;
-    }
-    // Ring texture (subtle variation)
-    const ringCtx = document.createElement("canvas").getContext("2d");
-    ringCtx.canvas.width = 512; ringCtx.canvas.height = 16;
-    for (let x = 0; x < 512; x++) {
-      const v = 100 + Math.sin(x * 0.08) * 40 + Math.sin(x * 0.2) * 20 + Math.sin(x * 0.5) * 10;
-      const gap = (x > 180 && x < 200) || (x > 320 && x < 340);
-      const g = gap ? 20 : v;
-      ringCtx.fillStyle = "rgb(" + (g + 60) + "," + (g + 40) + "," + (g + 20) + ")";
-      ringCtx.fillRect(x, 0, 1, 16);
-    }
-    const ringTex = new THREE.CanvasTexture(ringCtx.canvas);
-    ringTex.wrapS = THREE.ClampToEdgeWrapping;
-
-    const ring1 = makeRing(1.3, 2.8, 0xc8a87a, 0.35, ringTex);
-    const ring2 = makeRing(1.5, 3.2, 0xb8956a, 0.2, ringTex);
-    const ring3 = makeRing(1.1, 1.25, 0x988060, 0.1);
-    const ring4 = makeRing(3.0, 3.8, 0xa08060, 0.08, ringTex);
-    planetGroup.add(ring1, ring2, ring3, ring4);
-
-    // Multi-color orbital particle cloud (like old galaxy but around planet)
-    const cloudCount = 14000;
-    const cPos = new Float32Array(cloudCount * 3);
-    const cCol = new Float32Array(cloudCount * 3);
-    const colCore = new THREE.Color(0xffcc66);
-    const colInner = new THREE.Color(0xdd88ff);
-    const colMid = new THREE.Color(0x5588ff);
-    const colOuter = new THREE.Color(0x44ddcc);
-    const cloudRadius = 4.5;
-    for (let i = 0; i < cloudCount; i++) {
-      const dist = Math.pow(Math.random(), 0.9) * cloudRadius;
-      const angle = Math.random() * Math.PI * 2;
-      const height = (Math.random() - 0.5) * 0.4 * (1 + dist * 0.2);
-      cPos[i * 3] = Math.cos(angle) * dist;
-      cPos[i * 3 + 1] = height;
-      cPos[i * 3 + 2] = Math.sin(angle) * dist;
-      const df = dist / cloudRadius;
-      const c = new THREE.Color().lerpColors(colCore, colInner, Math.min(1, df * 0.6));
-      if (df > 0.3) c.lerp(colMid, (df - 0.3) * 1.2);
-      if (df > 0.6) c.lerp(colOuter, (df - 0.6) * 1.8);
-      const br = 0.7 + Math.random() * 0.3;
-      cCol[i * 3] = c.r * br;
-      cCol[i * 3 + 1] = c.g * br;
-      cCol[i * 3 + 2] = c.b * br;
-    }
-    const cloudGeo = new THREE.BufferGeometry();
-    cloudGeo.setAttribute("position", new THREE.BufferAttribute(cPos, 3));
-    cloudGeo.setAttribute("color", new THREE.BufferAttribute(cCol, 3));
-    const cloud = new THREE.Points(cloudGeo, new THREE.PointsMaterial({
-      size: 0.055, vertexColors: true, transparent: true, opacity: 0.85, map: circleTexture,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
-    }));
-    planetGroup.add(cloud);
-
-    // Dense inner belt (smaller, closer particles)
-    const innerCount = 6000;
-    const iPos = new Float32Array(innerCount * 3);
-    const iCol = new Float32Array(innerCount * 3);
-    for (let i = 0; i < innerCount; i++) {
-      const dist = 0.5 + Math.pow(Math.random(), 0.4) * 1.5;
-      const angle = Math.random() * Math.PI * 2;
-      const height = (Math.random() - 0.5) * 0.15;
-      iPos[i * 3] = Math.cos(angle) * dist;
-      iPos[i * 3 + 1] = height;
-      iPos[i * 3 + 2] = Math.sin(angle) * dist;
-      const t = Math.random();
-      if (t < 0.33) { hue.setHSL(0.08, 0.6, 0.5 + Math.random() * 0.3); }
-      else if (t < 0.66) { hue.setHSL(0.12, 0.5, 0.4 + Math.random() * 0.3); }
-      else { hue.setHSL(0.04, 0.7, 0.5 + Math.random() * 0.3); }
-      iCol[i*3]=hue.r; iCol[i*3+1]=hue.g; iCol[i*3+2]=hue.b;
-    }
-    const innerGeo = new THREE.BufferGeometry();
-    innerGeo.setAttribute("position", new THREE.BufferAttribute(iPos, 3));
-    innerGeo.setAttribute("color", new THREE.BufferAttribute(iCol, 3));
-    const innerBelt = new THREE.Points(innerGeo, new THREE.PointsMaterial({
-      size: 0.035, vertexColors: true, transparent: true, opacity: 0.6, map: circleTexture,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
-    }));
-    planetGroup.add(innerBelt);
-
-    // Orbiting moons
-    const moonGroup = new THREE.Group();
-    for (let i = 0; i < 10; i++) {
-      const dist = 1.5 + Math.random() * 2.0;
-      const ang = Math.random() * Math.PI * 2;
-      const sz = 0.04 + Math.random() * 0.06;
-      const moonHue = Math.random();
-      const moon = new THREE.Mesh(
-        new THREE.SphereGeometry(sz, 8, 8),
-        new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.08 + moonHue * 0.1, 0.4, 0.4 + Math.random() * 0.3) })
-      );
-      moon.userData = { dist, ang, speed: 0.1 + Math.random() * 0.25, yOff: (Math.random() - 0.5) * 0.2 };
-      moon.position.set(Math.cos(ang) * dist, moon.userData.yOff, Math.sin(ang) * dist);
-      moonGroup.add(moon);
-    }
-    planetGroup.add(moonGroup);
-
-    // --- Background stars (multi-color) ---
-    const starCount = 4000;
-    const sPos = new Float32Array(starCount * 3);
-    const sCol = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 10 + Math.random() * 40;
-      sPos[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
-      sPos[i * 3 + 1] = Math.sin(phi) * Math.sin(theta) * r * 0.45;
-      sPos[i * 3 + 2] = Math.cos(phi) * r;
-      const t = Math.random();
-      if (t < 0.4) { sCol[i * 3]=1; sCol[i*3+1]=1; sCol[i*3+2]=1; }
-      else if (t < 0.6) { sCol[i*3]=1; sCol[i*3+1]=0.85; sCol[i*3+2]=0.6; }
-      else if (t < 0.8) { sCol[i*3]=0.6; sCol[i*3+1]=0.8; sCol[i*3+2]=1; }
-      else { sCol[i*3]=0.85; sCol[i*3+1]=0.6; sCol[i*3+2]=1; }
-      const br = 0.3 + Math.random() * 0.7;
-      sCol[i*3]*=br; sCol[i*3+1]*=br; sCol[i*3+2]*=br;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(sPos, 3));
-    starGeo.setAttribute("color", new THREE.BufferAttribute(sCol, 3));
-    const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
-      size: 0.025, vertexColors: true, transparent: true, opacity: 0.5, map: circleTexture,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
-    }));
-
-    // --- Floating circular orbs (multi-color, scattered around) ---
-    const orbCount = 900;
-    const oPos = new Float32Array(orbCount * 3);
-    const oCol = new Float32Array(orbCount * 3);
-    const oSiz = new Float32Array(orbCount);
-    for (let i = 0; i < orbCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 3 + Math.random() * 10;
-      oPos[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
-      oPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
-      oPos[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
-      const hh = (i / orbCount) * 0.8 + 0.55;
-      hue.setHSL(hh % 1, 0.8, 0.5 + Math.random() * 0.3);
-      oCol[i*3]=hue.r; oCol[i*3+1]=hue.g; oCol[i*3+2]=hue.b;
-      oSiz[i] = 0.04 + Math.random() * 0.08;
-    }
-    const orbGeo = new THREE.BufferGeometry();
-    orbGeo.setAttribute("position", new THREE.BufferAttribute(oPos, 3));
-    orbGeo.setAttribute("color", new THREE.BufferAttribute(oCol, 3));
-    const orbs = new THREE.Points(orbGeo, new THREE.PointsMaterial({
-      size: 0.06, vertexColors: true, transparent: true, opacity: 0.45, map: circleTexture,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
-    }));
-
-    // --- Tiny haze particles (depth layer) ---
-    const hazeCount = 3000;
-    const hPos = new Float32Array(hazeCount * 3);
-    for (let i = 0; i < hazeCount; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 8 + Math.random() * 30;
-      hPos[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
-      hPos[i * 3 + 1] = (Math.random() - 0.5) * 12;
-      hPos[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
-    }
-    const hazeGeo = new THREE.BufferGeometry();
-    hazeGeo.setAttribute("position", new THREE.BufferAttribute(hPos, 3));
-    const haze = new THREE.Points(hazeGeo, new THREE.PointsMaterial({
-      size: 0.015, color: 0xaabbee, transparent: true, opacity: 0.08,
-      blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, map: circleTexture
-    }));
-
-    scene.add(planetGroup);
-    scene.add(stars);
-    scene.add(orbs);
-    scene.add(haze);
-
-    // Lights
-    const ambientLight = new THREE.AmbientLight(0x404060);
-    scene.add(ambientLight);
-    const dirLight = new THREE.DirectionalLight(0xffeedd, 1.5);
-    dirLight.position.set(5, 5, 5);
-    scene.add(dirLight);
-    const fillLight = new THREE.DirectionalLight(0x8888ff, 0.4);
-    fillLight.position.set(-5, -3, -5);
-    scene.add(fillLight);
-
-    function resize() {
-      const w = container.clientWidth, h = container.clientHeight;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-    }
-    window.addEventListener("resize", resize);
-
-    const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const t = clock.getElapsedTime();
-
-      planetGroup.rotation.y += delta * 0.02;
-
-      cloud.rotation.y += delta * 0.035;
-      innerBelt.rotation.y += delta * 0.05;
-
-      moonGroup.children.forEach((m, i) => {
-        const d = m.userData.dist;
-        const ang = m.userData.ang + t * m.userData.speed;
-        m.position.x = Math.cos(ang) * d;
-        m.position.z = Math.sin(ang) * d;
-        m.position.y = m.userData.yOff + Math.sin(t * 0.6 + i * 1.2) * 0.04;
-      });
-
-      planet.rotation.y += delta * 0.1;
-      bandMesh.rotation.y += delta * 0.08;
-
-      atmoGlow.material.opacity = 0.08 + Math.sin(t * 0.3) * 0.04;
-      atmoGlow.scale.setScalar(1 + Math.sin(t * 0.25 + 0.5) * 0.03);
-
-      stars.rotation.y += delta * 0.001;
-      orbs.rotation.y += delta * 0.005;
-      orbs.rotation.x = Math.sin(t * 0.003) * 0.02;
-      haze.rotation.y += delta * 0.002;
-
-      renderer.render(scene, camera);
-    }
-    animate();
   }
 
   function initMiniThree(id, opts) {
@@ -977,7 +577,14 @@
       renderer.setSize(w, h);
     }
     let clock = new THREE.Clock();
+    let visible = false;
+    new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      if (visible && !was) { clock.getDelta(); animate(); }
+    }).observe(container);
     function animate() {
+      if (!visible) return;
       requestAnimationFrame(animate);
       const delta = clock.getDelta();
       const t = clock.getElapsedTime();
@@ -990,7 +597,6 @@
       });
       renderer.render(scene, camera);
     }
-    animate();
   }
 
   function initClock() {
@@ -1203,7 +809,7 @@
 
   function initPortfolioModal() {
     const cards = Array.from(document.querySelectorAll(".portfolio-card"));
-    const clickable = cards.filter((c) => c.dataset.url);
+    const clickable = cards.concat(Array.from(document.querySelectorAll(".arx-shot"))).filter((c) => c.dataset.url || c.dataset.img);
     const modal = document.getElementById("portfolioModal");
     const previewImg = document.getElementById("portfolioPreviewImg");
     const loading = document.getElementById("portfolioLoading");
@@ -1221,8 +827,12 @@
     const loadImage = (card) => {
       const url = card.dataset.url;
       const local = card.dataset.img;
-      urlText.textContent = url;
-      if (externalBtn) externalBtn.href = url;
+      urlText.textContent = url || card.dataset.label || "";
+      previewImg.alt = urlText.textContent;
+      if (externalBtn) {
+        externalBtn.style.visibility = url ? "" : "hidden";
+        if (url) externalBtn.href = url;
+      }
       if (loading) loading.classList.remove("hidden");
       if (local) {
         previewImg.src = local;
@@ -1257,7 +867,7 @@
     };
 
     clickable.forEach((card, index) => {
-      card.addEventListener("click", () => openModal(index));
+      card.addEventListener("click", (e) => { if (!e.target.closest("a")) openModal(index); });
     });
 
     prevBtn?.addEventListener("click", (e) => { e.stopPropagation(); step(-1); });
@@ -1279,9 +889,7 @@
   initClock();
   try { initThreeBackground(); } catch (e) { console.warn("3D bg error:", e); }
   window.addEventListener("themechange", () => {
-    const c = document.querySelector("#hero3d");
-    if (c) { c.innerHTML = ""; }
-    try { initThreeBackground(); } catch (e) { console.warn("3D bg error:", e); }
+    if (window.MaddixScenes) window.MaddixScenes.setTheme(currentTheme);
   });
   try { initMiniThree("mini3dSkills", { shape: "ico", color: 0x7c3aed, ring: true, ringColor: 0x1fe0b5, ringColor2: 0x1ba5ff, particles: 25, speed: 0.3 }); } catch (e) {}
   try { initMiniThree("mini3dReport", { shape: "dode", color: 0x1ba5ff, ring: false, particles: 15, speed: 0.5 }); } catch (e) {}

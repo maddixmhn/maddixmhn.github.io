@@ -22,7 +22,6 @@
 .mzpet-svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
 .mzpet-shadow { fill: rgba(0, 0, 0, 0.28); }
-html[data-theme="light"] .mzpet-shadow { fill: rgba(120, 70, 30, 0.22); }
 
 .mzpet-body { fill: url(#mzBody); filter: drop-shadow(0 10px 18px rgba(31, 224, 181, 0.35)); }
 
@@ -126,7 +125,6 @@ html[data-theme="light"] .mzpet-shadow { fill: rgba(120, 70, 30, 0.22); }
   background: linear-gradient(135deg, rgba(31, 224, 181, 0.16), rgba(27, 165, 255, 0.14));
   border-bottom: 1px solid var(--stroke);
 }
-html[data-theme="light"] .mzpet-head { background: linear-gradient(135deg, rgba(224, 96, 48, 0.14), rgba(48, 144, 192, 0.12)); }
 
 .mzpet-head-avatar {
   width: 42px;
@@ -184,7 +182,6 @@ html[data-theme="light"] .mzpet-head { background: linear-gradient(135deg, rgba(
   background: rgba(31, 224, 181, 0.08);
   border-color: var(--stroke);
 }
-html[data-theme="light"] .mzpet-tab.active { color: #b04a1e; background: rgba(224, 96, 48, 0.07); }
 /* konami party mode */
 .mzpet-root.party .mzpet-body { animation: mz-bob 0.5s ease-in-out infinite, mz-hop 0.9s ease-in-out infinite; }
 .mzpet-root.party .mzpet-face-grad,
@@ -243,7 +240,6 @@ html[dir="rtl"] .mzpet-tabs { direction: rtl; }
   transition: border-color 0.2s;
   resize: vertical;
 }
-html[data-theme="light"] .mzpet-field { background: rgba(255, 255, 255, 0.65); }
 .mzpet-field::placeholder { color: var(--muted); }
 .mzpet-field:focus { border-color: var(--accent); }
 .mzpet-area { min-height: 96px; line-height: 1.55; }
@@ -261,7 +257,6 @@ html[data-theme="light"] .mzpet-field { background: rgba(255, 255, 255, 0.65); }
   box-shadow: 0 4px 14px rgba(31, 224, 181, 0.35);
   transition: transform 0.15s, opacity 0.2s;
 }
-html[data-theme="light"] .mzpet-send-wide { color: #fff; }
 .mzpet-send-wide:hover { transform: translateY(-1px); }
 .mzpet-send-wide:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
@@ -300,7 +295,6 @@ html[data-theme="light"] .mzpet-send-wide { color: #fff; }
   color: var(--text);
   border-bottom-right-radius: 4px;
 }
-html[data-theme="light"] .mzpet-tbubble.visitor { background: rgba(224, 96, 48, 0.1); border-color: rgba(224, 96, 48, 0.22); }
 .mzpet-tbubble.maddix {
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.08);
@@ -340,7 +334,6 @@ html[data-theme="light"] .mzpet-tbubble.visitor { background: rgba(224, 96, 48, 
   border-bottom-right-radius: 5px;
   font-weight: 500;
 }
-html[data-theme="light"] .mzpet-msg-user { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
 .mzpet-msg-assistant {
   align-self: flex-start;
   background: rgba(255, 255, 255, 0.06);
@@ -348,7 +341,6 @@ html[data-theme="light"] .mzpet-msg-user { color: #fff; text-shadow: 0 1px 2px r
   color: var(--text);
   border-bottom-left-radius: 5px;
 }
-html[data-theme="light"] .mzpet-msg-assistant { background: rgba(255, 255, 255, 0.55); }
 
 /* typing dots */
 .mzpet-typing { display: flex; gap: 4px; align-items: center; padding: 13px 15px; }
@@ -383,8 +375,6 @@ html[data-theme="light"] .mzpet-msg-assistant { background: rgba(255, 255, 255, 
   transition: background 0.2s, transform 0.15s;
 }
 .mzpet-chip:hover { background: rgba(31, 224, 181, 0.2); transform: translateY(-1px); }
-html[data-theme="light"] .mzpet-chip { color: #b04a1e; background: rgba(224, 96, 48, 0.08); border-color: rgba(224, 96, 48, 0.35); }
-html[data-theme="light"] .mzpet-chip:hover { background: rgba(224, 96, 48, 0.16); }
 
 /* input */
 .mzpet-form {
@@ -405,7 +395,6 @@ html[data-theme="light"] .mzpet-chip:hover { background: rgba(224, 96, 48, 0.16)
   outline: none;
   transition: border-color 0.2s;
 }
-html[data-theme="light"] .mzpet-input { background: rgba(255, 255, 255, 0.65); }
 .mzpet-input::placeholder { color: var(--muted); }
 .mzpet-input:focus { border-color: var(--accent); }
 
@@ -423,7 +412,6 @@ html[data-theme="light"] .mzpet-input { background: rgba(255, 255, 255, 0.65); }
   box-shadow: 0 4px 12px rgba(31, 224, 181, 0.4);
   transition: transform 0.15s, box-shadow 0.2s;
 }
-html[data-theme="light"] .mzpet-send { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
 .mzpet-send:hover { transform: scale(1.08); }
 .mzpet-send:active { transform: scale(0.95); }
 
