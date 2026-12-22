@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Bring back the globe and block design with full resume, black dark theme and light galaxy theme
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Connect the dashboard login to the site database
 
 ### 2026-12-22
@@ -194,11 +202,3 @@ chore: update repo stats
 ### 2026-11-22
 
 chore: update CI status
-
-### 2026-11-22
-
-chore: update repo stats
-
-### 2026-11-22
-
-generated: profile-3d-contrib [skip ci]
