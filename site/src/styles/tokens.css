@@ -61,3 +61,29 @@ html[data-variant="galaxy"] {
   --nav-bg: rgb(7 18 33 / 0.7);
   --o-iii: #1fe0b5;
 }
+
+/* Cube: dark purple, the lit block core. */
+html[data-variant="cube"] {
+  --void: #0b0718;
+  --void-2: #140c28;
+  --starlight: #f1edff;
+  --soft: #cfc6ec;
+  --dust: #9d92c4;
+  --glass: rgb(30 18 60 / 0.5);
+  --glass-strong: rgb(30 18 60 / 0.78);
+  --glass-line: rgb(170 150 255 / 0.2);
+  --nav-bg: rgb(11 7 24 / 0.7);
+  --o-iii: #a78bfa;
+}
+/* Aurora: black with moving purple, teal and blue light. */
+html[data-variant="aurora"] {
+  --void: #05040c;
+  --nav-bg: rgb(5 4 12 / 0.65);
+  --o-iii: #1fe0b5;
+}
+/* Godseye: pure black, zinc lines, white. */
+html[data-variant="godseye"] {
+  --void: #000; --void-2: #09090b; --starlight: #fafafa; --soft: #d4d4d8; --dust: #a1a1aa;
+  --glass: rgb(9 9 11 / 0.6); --glass-strong: rgb(24 24 27 / 0.85); --glass-line: rgb(39 39 42);
+  --nav-bg: rgb(0 0 0 / 0.55); --o-iii: #fafafa;
+}

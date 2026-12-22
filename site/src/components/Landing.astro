@@ -227,7 +227,7 @@ const planes = [
 <script>
   import "../scripts/motion";
   document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-    const order = ["dark", "eye", "galaxy", "light"];
+    const order = ["dark", "eye", "galaxy", "cube", "aurora", "godseye", "light"];
     const now = document.documentElement.dataset.variant || "dark";
     const next = order[(order.indexOf(now) + 1) % order.length];
     document.documentElement.dataset.variant = next;
