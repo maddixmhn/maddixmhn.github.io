@@ -5,7 +5,7 @@ export type Query = Record<string, string | number>;
 
 /** Thin PostgREST client. Kept to plain fetch so the Worker stays inside the free plan's CPU limit. */
 export function createDb(env: Env, fetcher: typeof fetch = fetch) {
-  const key = env.SUPABASE_SERVICE_KEY;
+  const key = env.SUPABASE_SERVICE_KEY ?? "";
   const headers: Record<string, string> = { apikey: key, "Content-Type": "application/json" };
   // Legacy service keys are JWTs; the newer sb_secret_ keys must only travel in `apikey`.
   if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
