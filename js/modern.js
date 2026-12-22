@@ -372,11 +372,15 @@
 });
   /* end project copy */
   dict.en.theme_light = "Light";
-  dict.en.theme_dark = "Dark";
+  dict.en.theme_dark = "Globe";
+  dict.en.theme_eye = "Eye";
+  dict.en.theme_galaxy = "Galaxy";
   dict.en.aria_switch_lang = "Switch language";
   dict.en.aria_toggle_theme = "Toggle theme";
   dict.fa.theme_light = "\u0631\u0648\u0634\u0646";
-  dict.fa.theme_dark = "\u062a\u0627\u0631\u06cc\u06a9";
+  dict.fa.theme_dark = "کره";
+  dict.fa.theme_eye = "چشم";
+  dict.fa.theme_galaxy = "کهکشان";
   dict.fa.aria_switch_lang = "\u062a\u063a\u06cc\u06cc\u0631 \u0632\u0628\u0627\u0646";
   dict.fa.aria_toggle_theme = "\u062a\u063a\u06cc\u06cc\u0631 \u062a\u0645";
 
@@ -396,6 +400,9 @@
   const meters = Array.from(document.querySelectorAll(".meter span"));
   const LANG_KEY = "site_lang";
   const THEME_KEY = "site_theme";
+  // Each theme has its own full-screen scene: globe, eye, ringed planet, block cube.
+  const THEMES = ["dark", "eye", "galaxy", "light"];
+  const THEME_ICONS = { dark: "bi bi-globe2", eye: "bi bi-eye", galaxy: "bi bi-stars", light: "bi bi-sun" };
   let currentLang = "en";
   let currentTheme = "dark";
 
@@ -442,10 +449,10 @@
       langToggleText.textContent = currentLang === "fa" ? "EN" : "FA";
     }
     if (themeToggleText) {
-      themeToggleText.textContent = currentTheme === "dark" ? tr.theme_light : tr.theme_dark;
+      themeToggleText.textContent = tr["theme_" + currentTheme] || currentTheme;
     }
     if (themeIcon) {
-      themeIcon.className = currentTheme === "dark" ? "bi bi-sun" : "bi bi-moon-stars";
+      themeIcon.className = THEME_ICONS[currentTheme] || "bi bi-palette";
     }
     if (langToggle && tr.aria_switch_lang) {
       langToggle.setAttribute("aria-label", tr.aria_switch_lang);
@@ -456,8 +463,10 @@
   }
 
   function applyTheme(theme) {
-    currentTheme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", currentTheme);
+    currentTheme = THEMES.includes(theme) ? theme : "dark";
+    // eye shares the black styles; galaxy uses the base (blue) styles.
+    document.documentElement.setAttribute("data-theme", currentTheme === "eye" ? "dark" : currentTheme);
+    document.documentElement.setAttribute("data-variant", currentTheme);
     if (getStored(THEME_KEY) !== currentTheme) {
       setStored(THEME_KEY, currentTheme);
     }
@@ -504,7 +513,7 @@
     applyLanguage(currentLang === "en" ? "fa" : "en");
   });
   themeToggle?.addEventListener("click", () => {
-    applyTheme(currentTheme === "dark" ? "light" : "dark");
+    applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
   });
 
   const preferredTheme = getStored(THEME_KEY) || "dark";

@@ -415,6 +415,65 @@
     return fullScreen(core);
   }
 
+  /* ---------- eye theme: an iris of light on pure black ---------- */
+  function eyeScene(q) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 0, 9);
+    const root = new THREE.Group(); scene.add(root);
+    const dot = dotTexture();
+    const rings = [];
+    const layers = q.low ? 26 : 46;
+    for (let i = 0; i < layers; i++) {
+      const r = 1.05 + (i / layers) * 2.6;
+      const count = Math.floor(90 + r * 120);
+      const pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+      const c = new THREE.Color();
+      for (let k = 0; k < count; k++) {
+        const a = (k / count) * Math.PI * 2 + Math.random() * 0.04;
+        const rr = r + (Math.random() - 0.5) * 0.05;
+        pos[k * 3] = Math.cos(a) * rr; pos[k * 3 + 1] = Math.sin(a) * rr; pos[k * 3 + 2] = (Math.random() - 0.5) * 0.12;
+        const f = i / layers;
+        c.setHSL(0.52 - f * 0.45, 0.9, 0.55 + 0.3 * (1 - f) * Math.random());
+        col[k * 3] = c.r; col[k * 3 + 1] = c.g; col[k * 3 + 2] = c.b;
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      const m = new THREE.PointsMaterial({ size: 0.075 + (i / layers) * 0.04, map: dot, vertexColors: true, transparent: true,
+        opacity: 1 - (i / layers) * 0.35, depthWrite: false, blending: THREE.AdditiveBlending });
+      const pts = new THREE.Points(g, m);
+      pts.userData.speed = (i % 2 ? 1 : -1) * (0.02 + Math.random() * 0.05);
+      root.add(pts); rings.push(pts);
+    }
+    // Radial fibres from the pupil outward.
+    const fibres = q.low ? 140 : 260, fp = new Float32Array(fibres * 6);
+    for (let k = 0; k < fibres; k++) {
+      const a = Math.random() * Math.PI * 2, r0 = 1.0 + Math.random() * 0.3, r1 = 2.4 + Math.random() * 1.3;
+      fp.set([Math.cos(a) * r0, Math.sin(a) * r0, 0, Math.cos(a) * r1, Math.sin(a) * r1, 0], k * 6);
+    }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.BufferAttribute(fp, 3));
+    const fibre = new THREE.LineSegments(fg, new THREE.LineBasicMaterial({ color: 0x46d8e6, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false }));
+    root.add(fibre);
+    const stars = starField(q.low ? 500 : 1100, 12, 40, [0xffffff, 0x9fb4ff], 0.06, 0.5, dot);
+    scene.add(stars);
+    return {
+      scene, camera,
+      update(dt, t, w, h, view) {
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        const side = w > 900 ? 2.3 : 0;
+        root.position.x += ((view.rtl ? -side : side) - root.position.x) * 0.05;
+        rings.forEach((r) => { r.rotation.z += r.userData.speed * dt; });
+        fibre.rotation.z += 0.01 * dt;
+        const pulse = 1 + Math.sin(t * 0.8) * 0.015;
+        root.scale.setScalar(pulse);
+        root.rotation.x += ((view.my || 0) * 0.25 - root.rotation.x) * 0.05;
+        root.rotation.y += ((view.mx || 0) * 0.35 - root.rotation.y) * 0.05;
+        stars.rotation.y += 0.004 * dt;
+      }
+    };
+  }
+
   /* ---------- lifecycle ---------- */
   let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false;
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
@@ -461,7 +520,8 @@
     if (!renderer) return;
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
-    current = theme === "light" ? cubeTheme({ low }) : globeTheme({ low });
+    const q = { low };
+    current = theme === "light" ? cubeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
