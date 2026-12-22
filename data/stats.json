@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-21T14:00:50Z",
+  "date": "2026-12-22T13:21:24Z",
   "stars": 1,
   "forks": 1,
   "open_issues": 1,
   "watchers": 1,
-  "size": 45753,
-  "last_commit": "2026-12-22T13:04:14Z",
+  "size": 47614,
+  "last_commit": "2026-12-22T13:21:24Z",
   "user": {
-    "public_repos": 21,
-    "followers": 57,
+    "public_repos": 23,
+    "followers": 58,
     "following": 311,
     "total_stars": 24,
     "total_forks": 5,
     "pull_requests": 19,
     "contributed_to": 10,
-    "best_streak": 311,
-    "last_year_contributions": 5406
+    "best_streak": 312,
+    "last_year_contributions": 5456
   },
   "languages": [
     [
@@ -28,11 +28,11 @@
     ],
     [
       "JavaScript",
-      14
+      13
     ],
     [
       "PowerShell",
-      9
+      8
     ],
     [
       "Ruby",
@@ -40,11 +40,10 @@
     ],
     [
       "TypeScript",
-      19
+      26
     ]
   ],
   "contribution_days": [
-    51,
     85,
     74,
     115,
@@ -74,9 +73,22 @@
     6,
     66,
     33,
-    15
+    35,
+    29
   ],
   "repos": [
+    {
+      "name": "arx-ai",
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript"
+    },
+    {
+      "name": "arx-plugins",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript"
+    },
     {
       "name": "balerion",
       "stars": 5,
@@ -153,7 +165,7 @@
       "name": "maddixmhn.github.io",
       "stars": 1,
       "forks": 1,
-      "language": "JavaScript"
+      "language": "TypeScript"
     },
     {
       "name": "MaddixSuite",
