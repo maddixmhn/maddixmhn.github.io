@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Point the site at the API on Vercel
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Run the API on Vercel
 
 ### 2026-12-22
@@ -194,11 +202,3 @@ chore: update CI status
 ### 2026-11-19
 
 chore: update repo stats
-
-### 2026-11-19
-
-generated: profile-3d-contrib [skip ci]
-
-### 2026-11-18
-
-chore: update CI status
