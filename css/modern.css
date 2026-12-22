@@ -883,3 +883,8 @@ html[data-theme="light"] .bg-grid { background-image: linear-gradient(rgba(20, 4
 @media (max-width: 991px) { .arx-top { grid-template-columns: 1fr; } .arx-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .btn-metal, html[data-theme="dark"] .btn-accent { animation: none; } .gate-panel, .gate-or { transition: none; } }
 html[data-theme="light"] #mainNav { background: linear-gradient(rgba(246, 247, 252, 0.92), rgba(246, 247, 252, 0)); }
+
+/* Each theme has one full-screen scene behind the page: globe on black, block cube on light. */
+.gate-visual::before { display: none; }
+html[data-theme="light"] .hero-3d { opacity: 0.3 !important; }
+html[data-theme="dark"] .hero-3d { opacity: 0.9; }

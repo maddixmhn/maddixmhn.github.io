@@ -397,6 +397,24 @@
     };
   }
 
+  /* ---------- one full-screen scene per theme ---------- */
+  function fullScreen(part) {
+    return {
+      render(renderer, w, h, dt, t, view) {
+        renderer.setViewport(0, 0, w, h);
+        part.update(dt, t, w, h, view, false);
+        renderer.render(part.scene, part.camera);
+      },
+      scenes: [part.scene]
+    };
+  }
+  function globeTheme(q) { return fullScreen(globeScene(q, dotTexture())); }
+  function cubeTheme(q) {
+    const core = coreScene(q, dotTexture());
+    if (core.scene.fog) core.scene.fog.color.set(0xf6f7fc);
+    return fullScreen(core);
+  }
+
   /* ---------- lifecycle ---------- */
   let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false;
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
@@ -443,7 +461,7 @@
     if (!renderer) return;
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
-    current = theme === "light" ? planetScene({ low }) : darkScene({ low });
+    current = theme === "light" ? cubeTheme({ low }) : globeTheme({ low });
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
