@@ -4,6 +4,10 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Redeploy with the site folder
+
+### 2026-12-22
+
 Move the site to React with reactbits: globe, eye, galaxy and light cube themes
 
 ### 2026-12-22
@@ -196,9 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-11-29
-
-chore: update repo stats
-
-### 2026-11-28
 
 chore: update repo stats
