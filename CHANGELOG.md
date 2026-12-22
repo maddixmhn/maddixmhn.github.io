@@ -4,6 +4,10 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Redeploy the static site on Vercel
+
+### 2026-12-22
+
 Restore GitHub Pages to the original site; static site gets maddix, ARX, eye, godseye, galaxy and light themes
 
 ### 2026-12-22
@@ -196,9 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-12-07
-
-chore: update repo stats
-
-### 2026-12-06
 
 chore: update repo stats
