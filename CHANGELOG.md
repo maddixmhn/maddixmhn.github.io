@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Keep the API up when no database is set
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Run the API on the Vercel edge runtime
 
 ### 2026-12-22
@@ -194,11 +202,3 @@ chore: update CI status
 ### 2026-11-21
 
 chore: update repo stats
-
-### 2026-11-21
-
-generated: profile-3d-contrib [skip ci]
-
-### 2026-11-20
-
-chore: update CI status
