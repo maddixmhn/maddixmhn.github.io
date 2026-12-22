@@ -4,6 +4,18 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Link ARX OS on its own domain
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Redeploy the static site on Vercel
 
 ### 2026-12-22
@@ -188,17 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-12-10
-
-chore: update repo stats
-
-### 2026-12-09
-
-chore: update repo stats
-
-### 2026-12-08
-
-chore: update repo stats
-
-### 2026-12-07
 
 chore: update repo stats
