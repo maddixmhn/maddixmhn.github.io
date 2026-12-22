@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Send arxproman.vercel.app to the ARX site
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Two themes only: ARX 3D cube and ARXProman anime
 
 ### 2026-12-22
@@ -193,12 +202,3 @@ chore: update repo stats
 
 ### 2026-12-16
 
-chore: update repo stats
-
-### 2026-12-16
-
-chore: update repo stats
-
-### 2026-12-15
-
-chore: update repo stats
