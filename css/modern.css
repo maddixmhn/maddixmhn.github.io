@@ -811,45 +811,52 @@ html[data-theme="dark"] .contact-form :is(input, textarea) { background: rgba(0,
 .btn-metal:hover, html[data-theme="dark"] .btn-accent:hover { color: #fff; box-shadow: 0 0 26px rgba(142, 162, 255, 0.35); }
 @keyframes spin-edge { to { --spin: 360deg; } }
 
-/* Split entrance, dark theme only */
+/* Entrance, dark theme only: live globe and lit block on either side of the name */
 .gate { display: none; }
-html[data-theme="dark"] .gate { display: flex; position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 560px; }
-.gate-panel {
-  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding: 0 1.5rem clamp(3rem, 9vh, 5.5rem); text-align: center;
-  transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.gate-panel::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 5, 6, 0.35), rgba(5, 5, 6, 0.05) 35%, rgba(5, 5, 6, 0.88) 88%);
-  transition: opacity 0.5s ease;
-}
-.gate-panel::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; transition: border-color 0.4s ease; pointer-events: none; }
-.gate-panel > * { position: relative; z-index: 1; }
-.gate-panel h2 { font-size: clamp(3rem, 7vw, 6rem); font-weight: 900 !important; line-height: 0.95; letter-spacing: -0.045em; margin: 0 0 1rem; color: #fff; }
-html[dir="rtl"] .gate-panel h2 { letter-spacing: 0; }
-.gate-panel p { max-width: 21rem; color: #cdd2dd; margin: 0 0 1.8rem; line-height: 1.5; }
-.gate-or {
-  position: absolute; z-index: 3; top: 50%; left: 50%; width: 56px; height: 56px; transform: translate(-50%, -50%);
-  display: grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700;
-  background: rgba(16, 17, 21, 0.9); border: 1px solid rgba(255, 255, 255, 0.22);
-  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@media (hover: hover) and (min-width: 768px) {
-  .gate-panel:is(:hover, :focus-within) { flex-grow: 2.06; }
-  .gate-panel:is(:hover, :focus-within)::after { border-color: rgba(255, 255, 255, 0.32); }
-  .gate-panel:is(:hover, :focus-within)::before { opacity: 0.75; }
-  .gate:has(#gateWork:hover) .gate-or { left: 67.3%; }
-  .gate:has(#gateArx:hover) .gate-or { left: 32.7%; }
-  html[dir="rtl"] .gate:has(#gateWork:hover) .gate-or { left: 32.7%; }
-  html[dir="rtl"] .gate:has(#gateArx:hover) .gate-or { left: 67.3%; }
-}
+html[data-theme="dark"] .gate { display: flex; position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 600px; }
+.gate-visual { flex: 1 1 0; min-width: 0; position: relative; }
+.gate-visual::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.2), rgba(5, 5, 6, 0) 40%, rgba(5, 5, 6, 0.9) 95%); }
+.gate-center { position: absolute; z-index: 2; left: 50%; bottom: clamp(3rem, 10vh, 6rem); transform: translateX(-50%);
+  width: min(44rem, 92vw); text-align: center; }
+.gate-eyebrow { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.78rem; letter-spacing: 0.32em; text-transform: uppercase; color: #8a8f9b; margin: 0 0 1rem; }
+html[dir="rtl"] .gate-eyebrow { letter-spacing: 0; font-family: inherit; }
+.gate-title { font-size: clamp(3.6rem, 11vw, 8.5rem); font-weight: 900 !important; line-height: 0.9; letter-spacing: -0.05em; margin: 0 0 1rem; color: #fff; }
+.gate-role { color: #fff; font-weight: 600; margin: 0 0 0.8rem; }
+.gate-desc { color: #c2c7d2; margin: 0 auto 1.8rem; max-width: 34rem; line-height: 1.55; }
+.gate-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+html[data-theme="dark"] #home .display-title { font-size: clamp(2rem, 4vw, 3.2rem); }
 @media (max-width: 767px) {
-  html[data-theme="dark"] .gate { flex-direction: column; height: auto; }
-  .gate-panel { flex: none; height: 62svh; min-height: 400px; padding-bottom: 2.4rem; }
-  .gate-panel p { font-size: 0.92rem; margin-bottom: 1.1rem; }
+  html[data-theme="dark"] .gate { flex-direction: column; height: auto; min-height: 0; }
+  .gate-visual { flex: none; height: 38svh; }
+  .gate-center { position: relative; left: auto; bottom: auto; transform: none; margin: 0 auto; padding: 1rem 0 3rem; }
 }
+
+/* Light theme: the galaxy palette in daylight */
+html[data-theme="light"] {
+  --bg: #f6f7fc; --bg-2: #eef1fa; --text: #0d1526; --muted: #4c5873;
+  --card: rgba(255, 255, 255, 0.78); --stroke: rgba(70, 90, 160, 0.18);
+  --accent: #0e9f86; --accent-2: #2677d9; --warm: #d98a1c; --shadow: 0 18px 44px rgba(40, 60, 120, 0.1);
+}
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1000px 600px at 0% 0%, rgba(124, 58, 237, 0.13), transparent 60%),
+    radial-gradient(900px 500px at 100% 20%, rgba(31, 224, 181, 0.14), transparent 60%),
+    radial-gradient(800px 400px at 50% 100%, rgba(27, 165, 255, 0.12), transparent 60%),
+    linear-gradient(150deg, #f6f7fc, #eef1fa, #f8f4ff);
+}
+html[data-theme="light"] #mainNav.scrolled { background: rgba(246, 247, 252, 0.88); }
+html[data-theme="light"] .bg-grid { background-image: linear-gradient(rgba(20, 40, 90, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 40, 90, 0.04) 1px, transparent 1px); }
+
+/* Resume details */
+.timeline-wide { grid-column: 1 / -1; }
+.exp-points { margin: 0.6rem 0 0; padding-inline-start: 1.1rem; color: var(--muted); }
+.exp-points li + li { margin-top: 0.3rem; }
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.skill-group { border: 1px solid var(--stroke); border-radius: 1.1rem; background: var(--card); padding: 1.2rem; }
+.skill-group h3 { font-size: 1.05rem; margin: 0 0 0.8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span { padding: 0.25rem 0.7rem; border: 1px solid var(--stroke); border-radius: 999px; font-size: 0.85rem; }
 
 /* ——— ARX feature block ——— */
 .arx { border: 1px solid var(--stroke); border-radius: 1.4rem; background: var(--card); box-shadow: var(--shadow); padding: clamp(1rem, 2.4vw, 1.8rem); margin-bottom: 1.6rem; }
@@ -875,3 +882,4 @@ html[dir="rtl"] .gate-panel h2 { letter-spacing: 0; }
 
 @media (max-width: 991px) { .arx-top { grid-template-columns: 1fr; } .arx-strip { grid-template-columns: repeat(2, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .btn-metal, html[data-theme="dark"] .btn-accent { animation: none; } .gate-panel, .gate-or { transition: none; } }
+html[data-theme="light"] #mainNav { background: linear-gradient(rgba(246, 247, 252, 0.92), rgba(246, 247, 252, 0)); }

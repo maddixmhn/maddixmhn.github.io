@@ -132,17 +132,18 @@
 
   <main>
     <section id="gate" class="gate">
-      <div class="gate-panel" id="gateWork">
-        <h2>maddix</h2>
-        <p data-i18n="gate_work">I design, build and run complete systems: the site people use, the automation behind it and the servers under it.</p>
-        <a class="btn-metal" href="#portfolio" data-i18n="gate_work_btn">See the projects</a>
+      <div class="gate-visual" id="gateWork" aria-hidden="true"></div>
+      <div class="gate-center">
+        <p class="gate-eyebrow" data-i18n="gate_eyebrow">01 — Mohammad Mehrani</p>
+        <h1 class="gate-title">maddix</h1>
+        <p class="gate-role" data-i18n="gate_role">DevOps engineer · System designer · Security</p>
+        <p class="gate-desc" data-i18n="gate_desc">I design, build and run complete systems: the site people use, the automation and AI behind it, the servers under it and the security around it.</p>
+        <div class="gate-actions">
+          <a class="btn-metal" href="#experience" data-i18n="gate_btn_resume">Read the resume</a>
+          <a class="btn-metal" href="#portfolio" data-i18n="gate_btn_work">See the projects</a>
+        </div>
       </div>
-      <div class="gate-panel" id="gateArx">
-        <h2>ARX</h2>
-        <p data-i18n="gate_arx">An AI workspace you run with your hands, with a live view of the whole world.</p>
-        <a class="btn-metal" href="#arx" data-i18n="gate_arx_btn">Meet ARX</a>
-      </div>
-      <span class="gate-or" aria-hidden="true" data-i18n="gate_or">or</span>
+      <div class="gate-visual" id="gateArx" aria-hidden="true"></div>
     </section>
 
     <section id="home" class="hero section-pad">
@@ -252,6 +253,37 @@
           <span>Ansible</span><span>Prometheus</span><span>Datadog</span><span>Vault</span>
           <span>Cloudflare</span><span>Nginx</span><span>Python</span><span>Networking</span>
         </div>
+        <div class="skill-groups">
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_devops">DevOps and cloud</h3>
+            <div class="chips" dir="ltr"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>GitHub Actions</span><span>GitLab CI</span><span>Argo CD</span><span>Terraform</span><span>Ansible</span><span>AWS</span><span>Azure</span><span>Cloudflare</span><span>Vercel</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_ops">Observability and operations</h3>
+            <div class="chips" dir="ltr"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Uptime Kuma</span><span>Linux</span><span>Nginx</span><span>PostgreSQL</span><span>Redis</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_code">Programming</h3>
+            <div class="chips" dir="ltr"><span>Go</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Bash</span><span>React</span><span>Next.js</span><span>Astro</span><span>Vue</span><span>ASP.NET</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_ai">Automation and AI</h3>
+            <div class="chips" dir="ltr"><span>n8n</span><span>Telegram bots</span><span>Webhooks</span><span>MCP</span><span>Agent harnesses</span><span>Obsidian knowledge bases</span><span>RAG</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_sec">Security and hardening</h3>
+            <div class="chips" dir="ltr"><span>Firewalls</span><span>WireGuard</span><span>Cloudflare Tunnel</span><span>Vault</span><span>Secrets management</span><span>Image scanning</span><span>Runtime policy</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_pentest">Penetration testing</h3>
+            <div class="chips" dir="ltr"><span>Kali Linux</span><span>Nmap</span><span>Burp Suite</span><span>OWASP Top 10</span><span>Metasploit</span><span>Wireshark</span></div>
+          </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_forensics">Forensics and incident response</h3>
+            <div class="chips" dir="ltr"><span>Log analysis</span><span>Disk and memory imaging</span><span>Autopsy</span><span>Volatility</span><span>Timeline reconstruction</span></div>
+          </article>
+        </div>
+
       </div>
     </section>
 
@@ -262,6 +294,21 @@
           <p data-i18n="exp_desc">Professional history in infrastructure, support, and software delivery.</p>
         </div>
         <div class="timeline-grid">
+          <article class="timeline-card timeline-wide reveal">
+            <div class="timeline-meta">
+              <span data-i18n="exp_0_period">2020 - Present</span>
+              <strong data-i18n="exp_0_company">Freelance and IODECK studio</strong>
+            </div>
+            <h3 data-i18n="exp_0_role">DevOps Engineer and System Designer</h3>
+            <ul class="exp-points">
+              <li data-i18n="exp_0_p1">Designed multi-stage CI/CD pipelines with quality gates, rollback and audit trails.</li>
+              <li data-i18n="exp_0_p2">Built and hardened container platforms with policy enforcement, runtime controls and image scanning.</li>
+              <li data-i18n="exp_0_p3">Set up metrics, logs and alerts so failures are seen and fixed sooner.</li>
+              <li data-i18n="exp_0_p4">Automated infrastructure with Terraform and Ansible across bare metal, VPS and managed cloud.</li>
+              <li data-i18n="exp_0_p5">Delivered more than 25 client sites, from clinics and repair centres to stores and logistics companies.</li>
+              <li data-i18n="exp_0_p6">Built ARX AI, n8n automations, Telegram bots and AI agents that answer from maintained knowledge bases.</li>
+            </ul>
+          </article>
           <article class="timeline-card reveal">
             <div class="timeline-meta">
               <span data-i18n="exp_1_period">May 2023 - Present</span>

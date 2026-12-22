@@ -1,5 +1,5 @@
 # Simple workflow for deploying static content to GitHub Pages
-name: Build and deploy the site to Pages
+name: Deploy static content to Pages
 
 on:
   push:
@@ -24,17 +24,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm, cache-dependency-path: site/package-lock.json }
-      - name: Build site
-        working-directory: site
-        run: npm ci && npm run build
+      - name: Remove build artifacts
+        run: rm -rf site worker supabase infra org docs node_modules .next out .vercel *_cache public/components data/app workers settings .eslintrc.json .stylelintrc.json .htmlhintrc lighthouserc.json next.config.mjs package.json package-lock.json vercel.json CHANGELOG.md SECURITY.md LICENSE-free.txt _config.yml profile-3d-contrib
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
