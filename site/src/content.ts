@@ -188,6 +188,7 @@ export const featured: Project[] = [
 const same = (value: string): Text => ({ en: value, fa: value });
 
 export const more: Project[] = [
+  { id: "arx", name: same("ARX AI"), url: "https://arxai.vercel.app", note: { en: "AI workspace you run with your hands, with a live globe and 3D anatomy", fa: "محیط کار هوشمند با کنترل دست، کرهٔ زنده و آناتومی سه‌بعدی" } },
   { id: "valahamrah", name: { en: "Vala Hamrah", fa: "والا همراه" }, url: "https://valahamrah.com", note: { en: "Marketplace for premium SIM numbers", fa: "بازار خرید و فروش سیم‌کارت رند" } },
   { id: "baharsystem", name: { en: "Bahar System repair centre", fa: "مرکز تعمیرات بهار سیستم" }, url: "https://baharsystem.com", note: { en: "Car monitor and stereo repair in Tehran", fa: "تعمیر مانیتور و پخش خودرو در تهران" } },
   { id: "zabtava", name: { en: "Zabt Ava", fa: "ضبط آوا" }, url: "https://zabtava.com", note: { en: "Car audio and video installation", fa: "نصب و تعمیر سیستم صوتی و تصویری خودرو" } },

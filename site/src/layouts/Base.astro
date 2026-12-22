@@ -81,7 +81,7 @@ const person = {
         </>
       )
     }
-    <script is:inline>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+    <script is:inline>document.documentElement.classList.add("js");var d=document.documentElement,v="dark";try{var t=localStorage.getItem("theme");if(["dark","eye","galaxy","light"].indexOf(t)>=0)v=t}catch(e){}d.dataset.variant=v;d.dataset.theme=v==="light"?"light":"dark";</script>
     <slot name="head" />
   </head>
   <body class={bodyClass}>

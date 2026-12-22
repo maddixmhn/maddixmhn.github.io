@@ -222,3 +222,25 @@ html[lang="fa"] .resume h3 { font-family: var(--font-fa); letter-spacing: 0; fon
 .more-card small { display: block; padding: 0 1rem 0.8rem; color: var(--dust); font-size: 0.88rem; }
 .more-card span { padding-block-end: 0.2rem; }
 html[lang="fa"] .role-when { font-family: var(--font-fa); }
+
+/* Theme backgrounds */
+.theme-bg { position: fixed; inset: 0; z-index: -1; background: var(--void); }
+.theme-bg > div, .theme-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene-three { position: absolute; inset: 0; }
+.scene-three canvas { display: block; }
+html[data-variant="light"] .scene-three { opacity: 0.32; }
+html[data-variant="light"] .theme-bg { background:
+  radial-gradient(1000px 600px at 0% 0%, rgb(124 58 237 / 0.12), transparent 60%),
+  radial-gradient(900px 500px at 100% 20%, rgb(31 224 181 / 0.14), transparent 60%),
+  radial-gradient(800px 500px at 50% 100%, rgb(27 165 255 / 0.1), transparent 60%), var(--void); }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+
+/* Intro */
+.intro { min-height: 100svh; display: grid; place-content: end center; text-align: center; gap: 0.2rem; padding: 7rem var(--gutter) clamp(3rem, 10vh, 6rem); }
+.intro .eyebrow { margin: 0 0 0.6rem; }
+.intro-name { font-size: clamp(4rem, 13vw, 10rem); font-weight: 850; line-height: 0.88; letter-spacing: -0.055em; text-shadow: 0 6px 40px rgb(0 0 0 / 0.45); }
+html[data-theme="light"] .intro-name { text-shadow: none; }
+.intro-role { font-weight: 650; margin-block: 1rem 0.6rem; }
+.intro-lead { max-width: 36rem; margin-inline: auto; color: var(--soft); }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; margin-top: 1.8rem; }
+html[data-variant="eye"] .theme-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 68%, rgb(0 0 0 / 0.75), transparent 75%); }

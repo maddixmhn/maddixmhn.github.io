@@ -4,7 +4,7 @@ import type { ImageMetadata } from "astro";
 import { copy, featured, more, resume, type Lang } from "../content";
 import ChatWidget from "./ChatWidget";
 import CollabForm from "./CollabForm";
-import NebulaBackground from "./NebulaBackground";
+import ThemeBackground from "./ThemeBackground";
 import Words from "./Words.astro";
 
 const { lang } = Astro.props as { lang: Lang };
@@ -20,7 +20,7 @@ const planes = [
 ];
 ---
 
-<NebulaBackground client:idle />
+<ThemeBackground client:only="react" />
 
 <header class="nav">
   <a class="nav-brand" href={lang === "fa" ? "/fa/" : "/"}>maddix</a>
@@ -39,10 +39,20 @@ const planes = [
 </header>
 
 <main>
+  <section class="intro">
+    <p class="eyebrow">{lang === "fa" ? "۰۱ — محمد مهرانی" : "01 — Mohammad Mehrani"}</p>
+    <h1 class="intro-name">maddix</h1>
+    <p class="intro-role">{lang === "fa" ? "مهندس DevOps · طراح سیستم · امنیت" : "DevOps engineer · System designer · Security"}</p>
+    <p class="intro-lead">{t.lead}</p>
+    <div class="intro-actions">
+      <a class="btn" href="#resume">{lang === "fa" ? "دیدن رزومه" : "Read the resume"}</a>
+      <a class="btn btn-quiet" href="#work">{t.ctaWork}</a>
+    </div>
+  </section>
   <section class="journey" data-hue="0">
     <div class="journey-pin">
       <div class="hero-copy">
-        <h1 class="hero-title"><Words text={t.hero} /></h1>
+        <h2 class="hero-title"><Words text={t.hero} /></h2>
         <p class="hero-lead">{t.lead}</p>
         <div class="hero-actions">
           <a class="btn" href="#work">{t.ctaWork}</a>
@@ -217,8 +227,12 @@ const planes = [
 <script>
   import "../scripts/motion";
   document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
+    const order = ["dark", "eye", "galaxy", "light"];
+    const now = document.documentElement.dataset.variant || "dark";
+    const next = order[(order.indexOf(now) + 1) % order.length];
+    document.documentElement.dataset.variant = next;
+    document.documentElement.dataset.theme = next === "light" ? "light" : "dark";
     try { localStorage.setItem("theme", next); } catch {}
+    dispatchEvent(new Event("themechange"));
   });
 </script>

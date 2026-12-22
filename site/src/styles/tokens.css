@@ -47,3 +47,17 @@ html[data-theme="light"] {
     #fcf4ea;
   --nebula-opacity: 0;
 }
+
+/* Galaxy: the old blue galaxy of the first site. */
+html[data-variant="galaxy"] {
+  --void: #040b16;
+  --void-2: #081224;
+  --starlight: #e8f0ff;
+  --soft: #c3d1ea;
+  --dust: #a8bbd9;
+  --glass: rgb(13 27 45 / 0.55);
+  --glass-strong: rgb(13 27 45 / 0.8);
+  --glass-line: rgb(160 197 255 / 0.22);
+  --nav-bg: rgb(7 18 33 / 0.7);
+  --o-iii: #1fe0b5;
+}
