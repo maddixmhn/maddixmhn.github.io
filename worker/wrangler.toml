@@ -4,7 +4,7 @@ compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-ALLOWED_ORIGINS = "https://maddixmhn.github.io,http://localhost:4321"
+ALLOWED_ORIGINS = "https://maddixmhn.github.io,https://maddixmhn.vercel.app,http://localhost:4321"
 GROQ_MODEL = "openai/gpt-oss-20b"
 GEMINI_MODEL = "gemini-flash-latest"
 
