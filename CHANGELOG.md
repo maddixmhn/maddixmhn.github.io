@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Run the API on Vercel
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Update vitest and css-what to fixed versions
 
 ### 2026-12-21
@@ -194,11 +202,3 @@ generated: profile-3d-contrib [skip ci]
 ### 2026-11-18
 
 chore: update CI status
-
-### 2026-11-18
-
-chore: update repo stats
-
-### 2026-11-18
-
-generated: profile-3d-contrib [skip ci]
