@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Move the site to React with reactbits: globe, eye, galaxy and light cube themes
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Add four themes: globe, eye, old galaxy and light cube
 
 ### 2026-12-22
@@ -192,13 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-11-28
-
-chore: update repo stats
-
-### 2026-11-27
-
-chore: update repo stats
-
-### 2026-11-26
 
 chore: update repo stats
