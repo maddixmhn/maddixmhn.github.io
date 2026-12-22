@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Update vitest and css-what to fixed versions
+
+### 2026-12-21
+
+chore: update changelog
+
+### 2026-12-22
+
 Build the Astro site for GitHub Pages
 
 ### 2026-12-21
@@ -194,11 +202,3 @@ chore: update repo stats
 ### 2026-11-18
 
 generated: profile-3d-contrib [skip ci]
-
-### 2026-11-17
-
-chore: update CI status
-
-### 2026-11-17
-
-chore: update repo stats
