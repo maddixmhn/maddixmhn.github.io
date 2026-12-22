@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Proxy arxproman.vercel.app before static files
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Send arxproman.vercel.app to the ARX site
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-12-18
-
-chore: update repo stats
-
-### 2026-12-17
-
-chore: update repo stats
-
-### 2026-12-16
-
