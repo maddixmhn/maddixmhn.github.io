@@ -1,7 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "rewrites": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "arxproman.vercel.app" }], "destination": "https://arxai.vercel.app/:path*" }
+  "routes": [
+    { "src": "/(.*)", "has": [{ "type": "host", "value": "arxproman.vercel.app" }], "dest": "https://arxai.vercel.app/$1" }
   ]
 }
