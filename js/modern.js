@@ -290,6 +290,7 @@
     "arx_eye": "God's Eye: live flights, earthquakes and natural events",
     "arx_desc": "An AI workspace you run with your hands. The camera reads gestures and gaze, and one screen holds a live globe, a drawing board, engineering tools and an agent.",
     "arx_note": "Runs on your own computer. Hand and face tracking stay in the browser.",
+    "arx_ai_desc": "ARX AI is the desktop app for coding agents that carries these screens.",
     "arx_xray": "3D anatomy",
     "arx_eng": "Engineering blueprints",
     "arx_science": "Science lab",
@@ -332,6 +333,7 @@
     "arx_eye": "چشم جهان: پرواز، زلزله و رویدادهای طبیعی زنده",
     "arx_desc": "محیط کار هوشمندی که با دست کنترل می‌شود. دوربین اشاره و نگاه را می‌خواند و کرهٔ زندهٔ زمین، تختهٔ طراحی، ابزار مهندسی و ایجنت در یک صفحه کنار هم هستند.",
     "arx_note": "روی کامپیوتر خودتان اجرا می‌شود و تشخیص دست و چهره در همان مرورگر می‌ماند.",
+    "arx_ai_desc": "‏ARX AI برنامه‌ی دسکتاپ برای ایجنت‌های برنامه‌نویسی است و همین صفحه‌ها را در خودش دارد.",
     "arx_xray": "آناتومی سه‌بعدی",
     "arx_eng": "نقشهٔ مهندسی",
     "arx_science": "آزمایشگاه علوم",
@@ -372,13 +374,17 @@
 });
   /* end project copy */
   dict.en.theme_light = "Light";
-  dict.en.theme_dark = "Globe";
+  dict.en.theme_dark = "maddix";
+  dict.en.theme_arx = "ARX";
+  dict.en.theme_godseye = "Godseye";
   dict.en.theme_eye = "Eye";
   dict.en.theme_galaxy = "Galaxy";
   dict.en.aria_switch_lang = "Switch language";
   dict.en.aria_toggle_theme = "Toggle theme";
   dict.fa.theme_light = "\u0631\u0648\u0634\u0646";
-  dict.fa.theme_dark = "کره";
+  dict.fa.theme_dark = "مدیکس";
+  dict.fa.theme_arx = "ARX";
+  dict.fa.theme_godseye = "گادزآی";
   dict.fa.theme_eye = "چشم";
   dict.fa.theme_galaxy = "کهکشان";
   dict.fa.aria_switch_lang = "\u062a\u063a\u06cc\u06cc\u0631 \u0632\u0628\u0627\u0646";
@@ -401,8 +407,8 @@
   const LANG_KEY = "site_lang";
   const THEME_KEY = "site_theme";
   // Each theme has its own full-screen scene: globe, eye, ringed planet, block cube.
-  const THEMES = ["dark", "eye", "galaxy", "light"];
-  const THEME_ICONS = { dark: "bi bi-globe2", eye: "bi bi-eye", galaxy: "bi bi-stars", light: "bi bi-sun" };
+  const THEMES = ["dark", "arx", "eye", "godseye", "galaxy", "light"];
+  const THEME_ICONS = { dark: "bi bi-globe2", arx: "bi bi-box", eye: "bi bi-eye", godseye: "bi bi-asterisk", galaxy: "bi bi-stars", light: "bi bi-sun" };
   let currentLang = "en";
   let currentTheme = "dark";
 
@@ -465,7 +471,7 @@
   function applyTheme(theme) {
     currentTheme = THEMES.includes(theme) ? theme : "dark";
     // eye shares the black styles; galaxy uses the base (blue) styles.
-    document.documentElement.setAttribute("data-theme", currentTheme === "eye" ? "dark" : currentTheme);
+    document.documentElement.setAttribute("data-theme", ["eye", "arx", "godseye"].includes(currentTheme) ? "dark" : currentTheme);
     document.documentElement.setAttribute("data-variant", currentTheme);
     if (getStored(THEME_KEY) !== currentTheme) {
       setStored(THEME_KEY, currentTheme);
@@ -927,7 +933,9 @@
   try { initThreeBackground(); } catch (e) { console.warn("3D bg error:", e); }
   window.addEventListener("themechange", () => {
     if (window.MaddixScenes) window.MaddixScenes.setTheme(currentTheme);
+    warp(currentTheme === "godseye");
   });
+  warp(currentTheme === "godseye");
   try { initMiniThree("mini3dSkills", { shape: "ico", color: 0x7c3aed, ring: true, ringColor: 0x1fe0b5, ringColor2: 0x1ba5ff, particles: 25, speed: 0.3 }); } catch (e) {}
   try { initMiniThree("mini3dReport", { shape: "dode", color: 0x1ba5ff, ring: false, particles: 15, speed: 0.5 }); } catch (e) {}
   initGitHubReport();
@@ -1027,3 +1035,34 @@
     });
   })();
 })();
+
+/* Godseye theme: grey star streaks flying toward the viewer. */
+var warpRun = 0;
+function warp(on) {
+  let c = document.getElementById("warpStars");
+  if (!on) { if (c) c.style.display = "none"; cancelAnimationFrame(warpRun); return; }
+  if (!c) { c = document.createElement("canvas"); c.id = "warpStars"; c.setAttribute("aria-hidden", "true"); document.body.prepend(c); }
+  c.style.display = "block";
+  const ctx = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stars = Array.from({ length: 1400 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
+  let w, h;
+  const fit = () => { w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  fit(); addEventListener("resize", fit);
+  cancelAnimationFrame(warpRun);
+  const frame = () => {
+    ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, f = Math.max(w, h) / 2;
+    for (const s of stars) {
+      const pz = s.z + 0.008;
+      if (!still) s.z -= 0.0016;
+      if (s.z <= 0.02) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 1; continue; }
+      const a = 1 - s.z;
+      ctx.strokeStyle = "rgba(210,215,225," + (a * 0.75) + ")";
+      ctx.lineWidth = a * 1.6 + 0.2;
+      ctx.beginPath(); ctx.moveTo(cx + s.x / pz * f, cy + s.y / pz * f); ctx.lineTo(cx + s.x / s.z * f, cy + s.y / s.z * f); ctx.stroke();
+    }
+    warpRun = requestAnimationFrame(frame);
+  };
+  frame();
+}

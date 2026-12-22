@@ -491,6 +491,7 @@
     const host = renderer.domElement.parentElement;
     view.scroll = Math.min(1, Math.max(0, (window.scrollY || 0) / (window.innerHeight * 1.1)));
     view.rtl = document.documentElement.dir === "rtl";
+    if (!current) { renderer.clear(); return; }
     current.render(renderer, host.clientWidth, host.clientHeight, dt, time, view);
   }
   // Slow machine: step the resolution down until frames are smooth again.
@@ -521,7 +522,7 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    current = theme === "light" ? cubeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "godseye" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 

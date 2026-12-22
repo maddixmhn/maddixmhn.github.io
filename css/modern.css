@@ -888,3 +888,21 @@ html[data-theme="light"] #mainNav { background: linear-gradient(rgba(246, 247, 2
 .gate-visual::before { display: none; }
 html[data-theme="light"] .hero-3d { opacity: 0.3 !important; }
 html[data-theme="dark"] .hero-3d { opacity: 0.9; }
+
+/* ARX theme: dark purple behind the cube. Godseye theme: pure black with star streaks. */
+html[data-variant="arx"] body { background: radial-gradient(80% 60% at 60% 30%, #23124a 0%, #0b0718 70%) fixed; }
+html[data-variant="godseye"] { background: #000; }
+html[data-variant="godseye"] body { background: transparent !important; }
+#warpStars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.arx-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+
+/* Godseye-style buttons and menu. */
+.btn, .btn-metal { border-radius: 24px; padding: 0.95rem 2rem; font-weight: 600; }
+html body .btn-accent, html body .gate .btn-accent { background: #fafafa !important; color: #09090b !important; border: 0; box-shadow: none; }
+.btn-accent:hover, html[data-theme="dark"] .btn-accent:hover { background: #e4e4e7; color: #09090b; box-shadow: none; }
+.btn-accent::after { content: " →"; }
+html[dir="rtl"] .btn-accent::after { content: " ←"; }
+.btn-outline-light, .btn-ghost, .btn-metal { background: transparent; border: 1px solid rgba(250, 250, 250, 0.3); }
+html[data-theme="light"] body .btn-accent { background: #18181b !important; color: #fafafa !important; }
+html[data-theme="light"] .btn-outline-light, html[data-theme="light"] .btn-ghost, html[data-theme="light"] .btn-metal { border-color: rgba(24, 24, 27, 0.3); }
+.navbar .nav-link { border-radius: 8px; }
