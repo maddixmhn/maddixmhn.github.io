@@ -906,3 +906,12 @@ html[dir="rtl"] .btn-accent::after { content: " ←"; }
 html[data-theme="light"] body .btn-accent { background: #18181b !important; color: #fafafa !important; }
 html[data-theme="light"] .btn-outline-light, html[data-theme="light"] .btn-ghost, html[data-theme="light"] .btn-metal { border-color: rgba(24, 24, 27, 0.3); }
 .navbar .nav-link { border-radius: 8px; }
+
+/* ARXProman theme: the anime poster world behind the page. */
+html[data-variant="arxproman"] { background: #07041a; }
+html[data-variant="arxproman"] body { background: transparent !important; }
+html[data-variant="arxproman"] body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../images/arxproman-poster.jpg) center top / cover no-repeat; animation: anime-drift 40s ease-in-out infinite alternate; }
+html[data-variant="arxproman"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(7 4 26 / 0.35) 0%, rgb(7 4 26 / 0.7) 45%, rgb(7 4 26 / 0.92) 100%), radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #ffe6ff, transparent), radial-gradient(1.5px 1.5px at 45% 75%, #dfe9ff, transparent); background-size: auto, 280px 280px, 280px 280px, 280px 280px; }
+@keyframes anime-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateY(-2%); } }
+html[data-variant="arxproman"] h1, html[data-variant="arxproman"] h2 { text-shadow: 0 0 28px rgb(200 140 255 / 0.5); }
+@media (prefers-reduced-motion: reduce) { html[data-variant="arxproman"] body::before { animation: none; } }

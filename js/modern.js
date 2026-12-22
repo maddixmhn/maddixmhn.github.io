@@ -376,6 +376,7 @@
   dict.en.theme_light = "Light";
   dict.en.theme_dark = "maddix";
   dict.en.theme_arx = "ARX";
+  dict.en.theme_arxproman = "ARXProman";
   dict.en.theme_godseye = "Godseye";
   dict.en.theme_eye = "Eye";
   dict.en.theme_galaxy = "Galaxy";
@@ -384,6 +385,7 @@
   dict.fa.theme_light = "\u0631\u0648\u0634\u0646";
   dict.fa.theme_dark = "مدیکس";
   dict.fa.theme_arx = "ARX";
+  dict.fa.theme_arxproman = "ARXProman";
   dict.fa.theme_godseye = "گادزآی";
   dict.fa.theme_eye = "چشم";
   dict.fa.theme_galaxy = "کهکشان";
@@ -407,8 +409,8 @@
   const LANG_KEY = "site_lang";
   const THEME_KEY = "site_theme";
   // Each theme has its own full-screen scene: globe, eye, ringed planet, block cube.
-  const THEMES = ["dark", "arx", "eye", "godseye", "galaxy", "light"];
-  const THEME_ICONS = { dark: "bi bi-globe2", arx: "bi bi-box", eye: "bi bi-eye", godseye: "bi bi-asterisk", galaxy: "bi bi-stars", light: "bi bi-sun" };
+  const THEMES = ["arx", "arxproman"];
+  const THEME_ICONS = { arx: "bi bi-box", arxproman: "bi bi-stars", eye: "bi bi-eye", godseye: "bi bi-asterisk", galaxy: "bi bi-stars", light: "bi bi-sun" };
   let currentLang = "en";
   let currentTheme = "dark";
 
@@ -469,9 +471,9 @@
   }
 
   function applyTheme(theme) {
-    currentTheme = THEMES.includes(theme) ? theme : "dark";
+    currentTheme = THEMES.includes(theme) ? theme : "arx";
     // eye shares the black styles; galaxy uses the base (blue) styles.
-    document.documentElement.setAttribute("data-theme", ["eye", "arx", "godseye"].includes(currentTheme) ? "dark" : currentTheme);
+    document.documentElement.setAttribute("data-theme", "dark");
     document.documentElement.setAttribute("data-variant", currentTheme);
     if (getStored(THEME_KEY) !== currentTheme) {
       setStored(THEME_KEY, currentTheme);
@@ -933,9 +935,9 @@
   try { initThreeBackground(); } catch (e) { console.warn("3D bg error:", e); }
   window.addEventListener("themechange", () => {
     if (window.MaddixScenes) window.MaddixScenes.setTheme(currentTheme);
-    warp(currentTheme === "godseye");
+    warp(false);
   });
-  warp(currentTheme === "godseye");
+  warp(false);
   try { initMiniThree("mini3dSkills", { shape: "ico", color: 0x7c3aed, ring: true, ringColor: 0x1fe0b5, ringColor2: 0x1ba5ff, particles: 25, speed: 0.3 }); } catch (e) {}
   try { initMiniThree("mini3dReport", { shape: "dode", color: 0x1ba5ff, ring: false, particles: 15, speed: 0.5 }); } catch (e) {}
   initGitHubReport();
