@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Run the API on the Vercel edge runtime
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Let Vercel load the API as CommonJS
 
 ### 2026-12-22
@@ -194,11 +202,3 @@ generated: profile-3d-contrib [skip ci]
 ### 2026-11-20
 
 chore: update CI status
-
-### 2026-11-20
-
-chore: update repo stats
-
-### 2026-11-20
-
-generated: profile-3d-contrib [skip ci]
