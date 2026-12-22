@@ -4,6 +4,18 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Add godseye, aurora and purple cube themes; godseye-style buttons and menu
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 Redeploy with the site folder
 
 ### 2026-12-22
@@ -188,17 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-12-03
-
-chore: update repo stats
-
-### 2026-12-02
-
-chore: update repo stats
-
-### 2026-11-30
-
-chore: update repo stats
-
-### 2026-11-29
 
 chore: update repo stats
