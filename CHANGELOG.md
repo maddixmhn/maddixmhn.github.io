@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-22
 
+Add four themes: globe, eye, old galaxy and light cube
+
+### 2026-12-22
+
+chore: update changelog
+
+### 2026-12-22
+
 One full-screen scene per theme: globe on black, block cube on light
 
 ### 2026-12-22
@@ -192,13 +200,5 @@ chore: update repo stats
 chore: update repo stats
 
 ### 2026-11-26
-
-chore: update repo stats
-
-### 2026-11-25
-
-chore: update repo stats
-
-### 2026-11-24
 
 chore: update repo stats
