@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-22T13:21:24Z",
+  "date": "2026-12-23T12:59:28Z",
   "stars": 1,
   "forks": 1,
   "open_issues": 1,
   "watchers": 1,
-  "size": 47614,
-  "last_commit": "2026-12-22T17:06:10Z",
+  "size": 47986,
+  "last_commit": "2026-12-23T12:59:28Z",
   "user": {
-    "public_repos": 23,
-    "followers": 58,
-    "following": 311,
+    "public_repos": 24,
+    "followers": 56,
+    "following": 312,
     "total_stars": 24,
-    "total_forks": 5,
+    "total_forks": 6,
     "pull_requests": 19,
     "contributed_to": 10,
-    "best_streak": 312,
-    "last_year_contributions": 5456
+    "best_streak": 313,
+    "last_year_contributions": 5504
   },
   "languages": [
     [
@@ -28,7 +28,7 @@
     ],
     [
       "JavaScript",
-      13
+      12
     ],
     [
       "PowerShell",
@@ -39,12 +39,15 @@
       4
     ],
     [
+      "Rust",
+      4
+    ],
+    [
       "TypeScript",
-      26
+      25
     ]
   ],
   "contribution_days": [
-    85,
     74,
     115,
     38,
@@ -74,13 +77,14 @@
     66,
     33,
     35,
-    29
+    59,
+    18
   ],
   "repos": [
     {
       "name": "arx-ai",
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "language": "TypeScript"
     },
     {
@@ -88,6 +92,12 @@
       "stars": 0,
       "forks": 0,
       "language": "JavaScript"
+    },
+    {
+      "name": "arxcode",
+      "stars": 0,
+      "forks": 0,
+      "language": "Rust"
     },
     {
       "name": "balerion",
