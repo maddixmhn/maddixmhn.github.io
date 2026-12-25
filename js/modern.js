@@ -431,8 +431,14 @@
     return { group: rGroup, dot, radius, speed, offset, tilt, angle: offset };
   }
 
+  // The background runs everywhere. Phones and small machines get fewer points
+  // and a lower resolution; reduced motion gets one still frame.
+  let stopBackground = null;
   function initThreeBackground() {
-    if (!window.THREE || reduceMotion || saveDataMode || lowPowerDevice) return;
+    if (!window.THREE) return;
+    if (stopBackground) stopBackground();
+    const low = lowPowerDevice || saveDataMode, share = low ? 0.35 : 1;
+    let running = true, lastFrame = 0;
     const container = document.getElementById("hero3d");
     if (!container) return;
     document.body.classList.remove("no-webgl");
@@ -442,10 +448,17 @@
     const camera = new THREE.PerspectiveCamera(55, container.clientWidth / container.clientHeight, 0.1, 100);
     camera.position.set(0, 0, 9);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1.25 : 2));
     container.appendChild(renderer.domElement);
+    stopBackground = () => { running = false; renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); };
+    // Phones drop the GPU context in the background; build the scene again when it returns.
+    renderer.domElement.addEventListener("webglcontextlost", (e) => {
+      if (!running) return;
+      e.preventDefault(); running = false; stopBackground = null;
+      window.setTimeout(() => { renderer.domElement.remove(); initThreeBackground(); }, 500);
+    });
 
     const hue = new THREE.Color();
 
@@ -496,7 +509,7 @@
       }
 
       // Dense corona particles (disk-like, dense)
-      const cpCount = 10000;
+      const cpCount = Math.round(10000 * share);
       const cp = new Float32Array(cpCount * 3);
       const cc = new Float32Array(cpCount * 3);
       const cs = new Float32Array(cpCount);
@@ -523,7 +536,7 @@
       starGroup.add(coronaPts);
 
       // Scatter rays (long particles radiating in all directions)
-      const rayCount = 3000;
+      const rayCount = Math.round(3000 * share);
       const rp = new Float32Array(rayCount * 3);
       const rc = new Float32Array(rayCount * 3);
       for (let i = 0; i < rayCount; i++) {
@@ -543,7 +556,7 @@
       starGroup.add(rays);
 
       // Orbital particle ring (wide, scattered)
-      const ringCount = 4000;
+      const ringCount = Math.round(4000 * share);
       const rp2 = new Float32Array(ringCount * 3);
       const rc2 = new Float32Array(ringCount * 3);
       for (let i = 0; i < ringCount; i++) {
@@ -584,7 +597,7 @@
       scene.add(starGroup);
 
       // Subtle background stars
-      const sCount = 1500;
+      const sCount = Math.round(1500 * share);
       const sp = new Float32Array(sCount * 3);
       for (let i = 0; i < sCount; i++) {
         const theta = Math.random()*Math.PI*2, phi = Math.acos(2*Math.random()-1), r = 20+Math.random()*40;
@@ -621,8 +634,11 @@
       window.addEventListener("resize", resize);
 
       const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
+      function animate(now) {
+        if (!running) return;
+        if (!reduceMotion) requestAnimationFrame(animate);
+        if (low && now - lastFrame < 30) return;
+        lastFrame = now || 0;
         const delta = clock.getDelta();
         const t = clock.getElapsedTime();
 
@@ -722,7 +738,7 @@
     planetGroup.add(ring1, ring2, ring3, ring4);
 
     // Multi-color orbital particle cloud (like old galaxy but around planet)
-    const cloudCount = 14000;
+    const cloudCount = Math.round(14000 * share);
     const cPos = new Float32Array(cloudCount * 3);
     const cCol = new Float32Array(cloudCount * 3);
     const colCore = new THREE.Color(0xffcc66);
@@ -756,7 +772,7 @@
     planetGroup.add(cloud);
 
     // Dense inner belt (smaller, closer particles)
-    const innerCount = 6000;
+    const innerCount = Math.round(6000 * share);
     const iPos = new Float32Array(innerCount * 3);
     const iCol = new Float32Array(innerCount * 3);
     for (let i = 0; i < innerCount; i++) {
@@ -799,7 +815,7 @@
     planetGroup.add(moonGroup);
 
     // --- Background stars (multi-color) ---
-    const starCount = 4000;
+    const starCount = Math.round(4000 * share);
     const sPos = new Float32Array(starCount * 3);
     const sCol = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
@@ -826,7 +842,7 @@
     }));
 
     // --- Floating circular orbs (multi-color, scattered around) ---
-    const orbCount = 900;
+    const orbCount = Math.round(900 * share);
     const oPos = new Float32Array(orbCount * 3);
     const oCol = new Float32Array(orbCount * 3);
     const oSiz = new Float32Array(orbCount);
@@ -851,7 +867,7 @@
     }));
 
     // --- Tiny haze particles (depth layer) ---
-    const hazeCount = 3000;
+    const hazeCount = Math.round(3000 * share);
     const hPos = new Float32Array(hazeCount * 3);
     for (let i = 0; i < hazeCount; i++) {
       const theta = Math.random() * Math.PI * 2;
@@ -892,8 +908,11 @@
     window.addEventListener("resize", resize);
 
     const clock = new THREE.Clock();
-    function animate() {
-      requestAnimationFrame(animate);
+    function animate(now) {
+      if (!running) return;
+      if (!reduceMotion) requestAnimationFrame(animate);
+      if (low && now - lastFrame < 30) return;
+      lastFrame = now || 0;
       const delta = clock.getDelta();
       const t = clock.getElapsedTime();
 
