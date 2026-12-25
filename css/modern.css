@@ -907,11 +907,49 @@ html[data-theme="light"] body .btn-accent { background: #18181b !important; colo
 html[data-theme="light"] .btn-outline-light, html[data-theme="light"] .btn-ghost, html[data-theme="light"] .btn-metal { border-color: rgba(24, 24, 27, 0.3); }
 .navbar .nav-link { border-radius: 8px; }
 
-/* ARXProman theme: the anime poster world behind the page. */
-html[data-variant="arxproman"] { background: #07041a; }
-html[data-variant="arxproman"] body { background: transparent !important; }
-html[data-variant="arxproman"] body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(../images/arxproman-poster.jpg) center top / cover no-repeat; animation: anime-drift 40s ease-in-out infinite alternate; }
-html[data-variant="arxproman"] body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(7 4 26 / 0.35) 0%, rgb(7 4 26 / 0.7) 45%, rgb(7 4 26 / 0.92) 100%), radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #ffe6ff, transparent), radial-gradient(1.5px 1.5px at 45% 75%, #dfe9ff, transparent); background-size: auto, 280px 280px, 280px 280px, 280px 280px; }
-@keyframes anime-drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateY(-2%); } }
-html[data-variant="arxproman"] h1, html[data-variant="arxproman"] h2 { text-shadow: 0 0 28px rgb(200 140 255 / 0.5); }
-@media (prefers-reduced-motion: reduce) { html[data-variant="arxproman"] body::before { animation: none; } }
+/* Backdrop per theme. It also stands in when WebGL is missing. */
+html[data-variant="maddix"] body { background: radial-gradient(70% 60% at 72% 45%, #101a38 0%, #050506 70%) fixed; }
+html[data-variant="nebula"] body { background: radial-gradient(60% 60% at 30% 30%, #0e3a7a 0%, transparent 60%), radial-gradient(50% 50% at 75% 65%, #5a3a10 0%, transparent 60%), #040817; }
+html[data-variant="github"] body { background: radial-gradient(60% 50% at 50% 45%, #241b45 0%, #06070d 72%) fixed; }
+html[data-variant="saturn"] body { background: radial-gradient(70% 60% at 30% 20%, #12305c 0%, #050b18 70%) fixed; }
+html[data-variant="aurora"] body { background: linear-gradient(180deg, #160f33, #06352f 55%, #03080e) fixed; }
+html[data-variant="nebula"], html[data-variant="aurora"] { --card: rgba(8, 13, 28, 0.82); }
+html[data-variant="nebula"] { --accent: #f2c14e; --accent-2: #5aa8ff; --warm: #f2c14e; }
+html[data-variant="aurora"] { --accent: #4be8ad; --accent-2: #a58bff; }
+html[data-variant="github"] { --accent: #ffcc66; --accent-2: #8fb0ff; }
+html[data-variant="light"] .gate-title { color: var(--text); }
+
+/* Theme picker */
+.theme-picker { position: relative; }
+.theme-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 0.6rem); z-index: 20; width: 21rem; padding: 0.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; border: 1px solid var(--stroke); border-radius: 1rem; background: rgba(9, 10, 14, 0.96); box-shadow: var(--shadow); }
+.theme-menu[hidden] { display: none; }
+.theme-menu button { display: grid; gap: 0.35rem; justify-items: center; min-height: 44px; padding: 0.5rem 0.2rem; border: 1px solid transparent; border-radius: 0.7rem; background: none; color: #e8eaf0; font-size: 0.78rem; line-height: 1.25; }
+.theme-menu button i { width: 100%; height: 2.6rem; border-radius: 0.5rem; }
+.theme-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+.theme-menu button[aria-checked="true"] { border-color: var(--accent); }
+.theme-menu button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+@media (max-width: 991px) { .theme-menu { position: static; width: 100%; margin-top: 0.6rem; } .top-controls { flex-wrap: wrap; border-radius: 1rem; } .theme-picker { flex: 1 1 100%; } .navbar-collapse { max-height: 82vh; overflow-y: auto; } }
+
+/* Practice areas, process steps and briefs */
+.practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.practice, .brief, .step, .callout { border: 1px solid var(--stroke); border-radius: 1.1rem; background: var(--card); padding: 1.35rem; }
+.practice > i { font-size: 1.6rem; color: var(--accent); }
+.practice h3, .brief h3, .step h3, .callout h3 { font-size: 1.12rem; margin: 0.7rem 0 0.45rem; }
+.brief h3, .callout h3 { margin-top: 0; }
+.practice p, .brief p, .step p, .callout p, .fine { color: var(--muted); margin: 0; line-height: 1.65; }
+.practice ul { margin: 0.9rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid var(--stroke); list-style: none; display: grid; gap: 0.5rem; font-size: 0.93rem; }
+.steps { list-style: none; margin: 0 0 1rem; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.step { counter-increment: s; }
+.step::before { content: counter(s); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+html[dir="rtl"] .step::before { content: counter(s, persian); }
+.step h3 { margin-top: 0.3rem; }
+.brief-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); gap: 1rem; }
+.brief-grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.sub { font-size: 1.3rem; margin: 0 0 1rem; }
+.fine { font-size: 0.88rem; margin-top: 1.1rem; }
+
+/* ARX Agent tools */
+.tool-list { list-style: none; margin: 1.2rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--stroke); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.4rem; }
+.tool-list li { display: grid; grid-template-columns: 1.8rem 1fr; column-gap: 0.6rem; }
+.tool-list i { grid-row: span 2; font-size: 1.2rem; color: var(--accent); }
+.tool-list span { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }

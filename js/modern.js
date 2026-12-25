@@ -299,7 +299,6 @@
     "pf_valahamrah": "Marketplace for buying and selling premium SIM numbers.",
     "pf_baharsystem": "Car monitor and stereo repair centre in Tehran.",
     "pf_bahartamir": "Magazine on car electronics repair, parts and technology.",
-    "pf_baharaudio": "Car audio and video.",
     "pf_zabtava": "Repair and installation of car audio and video systems.",
     "pf_nebula": "Knowledge and language models: answers that come from a maintained vault. Links are on the way.",
     "pf_iodeckevolution": "Persian-first AI chat with web tools and REST and MCP access.",
@@ -342,7 +341,6 @@
     "pf_valahamrah": "بازار خرید و فروش سیم‌کارت‌های رند.",
     "pf_baharsystem": "مرکز تعمیر مانیتور و ضبط خودرو در تهران.",
     "pf_bahartamir": "مجلهٔ تخصصی تعمیرات، قطعات و تکنولوژی خودرو.",
-    "pf_baharaudio": "صوت و تصویر خودرو.",
     "pf_zabtava": "تعمیر و نصب تخصصی سیستم صوتی و تصویری خودرو.",
     "pf_nebula": "دانش و مدل‌های زبانی: پاسخ از دل یک پایگاه دانش زنده. لینک‌ها به‌زودی.",
     "pf_iodeckevolution": "گفتگوی هوشمند فارسی با ابزار وب و دسترسی REST و MCP.",
@@ -373,24 +371,338 @@
     "gate_or": "یا"
 });
   /* end project copy */
-  dict.en.theme_light = "Light";
-  dict.en.theme_dark = "maddix";
-  dict.en.theme_arx = "ARX";
-  dict.en.theme_arxproman = "ARXProman";
-  dict.en.theme_godseye = "Godseye";
-  dict.en.theme_eye = "Eye";
-  dict.en.theme_galaxy = "Galaxy";
-  dict.en.aria_switch_lang = "Switch language";
-  dict.en.aria_toggle_theme = "Toggle theme";
-  dict.fa.theme_light = "\u0631\u0648\u0634\u0646";
-  dict.fa.theme_dark = "مدیکس";
-  dict.fa.theme_arx = "ARX";
-  dict.fa.theme_arxproman = "ARXProman";
-  dict.fa.theme_godseye = "گادزآی";
-  dict.fa.theme_eye = "چشم";
-  dict.fa.theme_galaxy = "کهکشان";
+  /* Profile, services and project copy. Overrides the older entries above. */
+  Object.assign(dict.en, {
+    "site_title": "Mohammad Mehrani | Systems and Security Architect",
+    "meta_description": "Mohammad Mehrani (maddix): system design, enterprise security architecture, AI agents and workflow automation, platform engineering, RWA tokenization and mining pool engines.",
+    "gate_role": "Systems and security architect · AI automation",
+    "gate_desc": "I design, build and run complete systems: the product people use, the agents and automation behind it, the platform under it and the security around it.",
+    "hero_eyebrow": "System design | Security architecture | AI automation",
+    "hero_title": "I design systems that hold up under load, failure and attack.",
+    "hero_desc": "From the first architecture decision to production: threat model, data flow, services, agents, pipelines, monitoring and the runbook your team keeps.",
+    "about_p1": "I work as a systems and security architect. I map how a business actually runs, find where it is slow, fragile or exposed, and design the system that fixes it: services, data, access, automation and the controls around them.",
+    "about_p2": "My background is infrastructure: Linux, containers, CI/CD and cloud operations. That is why my designs come with deployment, monitoring, backup and an incident plan, and not only a diagram.",
+    "quick_role_val": "Systems and Security Architect",
+    "quick_exp_val": "Infrastructure, web platforms, AI",
+    "quick_focus_val": "Security, agents, automation, RWA",
+    "skills_title": "What I design and build",
+    "skills_desc": "Six areas of work. Each one ends with something running and documented.",
+    "pa_sys": "System design",
+    "pa_sys_d": "Architecture for new products and for systems that have outgrown their first version.",
+    "pa_sys_0": "Service boundaries, API contracts and event flows",
+    "pa_sys_1": "Data models, caching, queues and idempotent processing",
+    "pa_sys_2": "Capacity, failure modes and recovery targets (RTO, RPO)",
+    "pa_sec": "Enterprise security architecture",
+    "pa_sec_d": "Security designed into the organization: people, access, data, network and code.",
+    "pa_sec_0": "Zero trust access: SSO, MFA, least privilege, segmentation",
+    "pa_sec_1": "Threat modelling with STRIDE and MITRE ATT&CK",
+    "pa_sec_2": "Control mapping to ISO 27001, NIST CSF and CIS Controls",
+    "pa_auto": "Automation engineering",
+    "pa_auto_d": "Repeated work turned into a process that runs, logs and recovers by itself.",
+    "pa_auto_0": "Integration of CRM, accounting, messaging and internal tools",
+    "pa_auto_1": "Orchestration with n8n, webhooks, queues and schedulers",
+    "pa_auto_2": "Retries, approvals and a full audit trail",
+    "pa_ai": "AI models and agents",
+    "pa_ai_d": "Assistants that answer from your own data and act inside limits you set.",
+    "pa_ai_0": "Retrieval (RAG), fine-tuning and private model serving",
+    "pa_ai_1": "Tool-using agents over MCP and internal APIs",
+    "pa_ai_2": "Evaluation sets, guardrails and cost control",
+    "pa_ops": "Platform engineering",
+    "pa_ops_d": "The base everything runs on, defined in code.",
+    "pa_ops_0": "Kubernetes and Docker, Terraform and Ansible",
+    "pa_ops_1": "CI/CD with quality gates, signed images and rollback",
+    "pa_ops_2": "Metrics, logs, traces and alerts that mean something",
+    "pa_web3": "Tokenization and blockchain systems",
+    "pa_web3_d": "Token contracts, custody and the back office that keeps chain and books equal.",
+    "pa_web3_0": "RWA tokenization with transfer rules on chain",
+    "pa_web3_1": "Token and coin design: supply, vesting, treasury",
+    "pa_web3_2": "Mining pool engine and payout ledger",
+    "sg_chain": "Blockchain and cryptography",
+    "sp_0": "Map",
+    "sp_0_d": "Assets, data classes, trust boundaries and identities. Attack surface from outside and inside.",
+    "sp_1": "Model",
+    "sp_1_d": "Attack paths ranked by impact and likelihood, tied to ATT&CK techniques and business processes.",
+    "sp_2": "Harden",
+    "sp_2_d": "Identity, segmentation, encryption, secrets, baseline images and egress control.",
+    "sp_3": "Test",
+    "sp_3_d": "Authorized penetration tests of web, API, network and cloud. Findings with proof, severity and fix.",
+    "sp_4": "Detect",
+    "sp_4_d": "Central logs, detection rules and alerts mapped to the threat model, with noise removed.",
+    "sp_5": "Respond",
+    "sp_5_d": "Runbooks, evidence handling, forensics and restore drills with measured recovery time.",
+    "sp_ai": "AI security",
+    "sp_ai_d": "Agents get the same treatment as staff accounts: scoped credentials, tool allow-lists, human approval for risky actions, defence against prompt injection and data leakage, and a log of every call.",
+    "security_title": "Security practice",
+    "security_desc": "How an engagement runs, from the first map of the attack surface to the drill that proves the response works.",
+    "ag_0": "Sales",
+    "ag_0_d": "Qualifies leads, drafts quotes from the price list and keeps the CRM current.",
+    "ag_1": "Support",
+    "ag_1_d": "Answers from approved documents, opens tickets and hands over with full context.",
+    "ag_2": "Finance",
+    "ag_2_d": "Reads invoices, matches them with orders and flags exceptions before payment.",
+    "ag_3": "Human resources",
+    "ag_3_d": "Runs onboarding steps, answers policy questions and prepares access requests.",
+    "ag_4": "Marketing",
+    "ag_4_d": "Turns one brief into drafts per channel, checks brand rules and reports results.",
+    "ag_5": "Operations",
+    "ag_5_d": "Watches stock, orders and service levels, and proposes the next action.",
+    "ag_6": "IT and security",
+    "ag_6_d": "Triages alerts, collects evidence and runs approved runbooks.",
+    "ag_7": "Management",
+    "ag_7_d": "Daily brief with sources: what changed, what is late and what needs a decision.",
+    "agents_title": "Agentic workflows by department",
+    "agents_desc": "One shared knowledge base and one permission model, with a separate agent for each team. People approve what matters.",
+    "rw_h": "RWA tokenization, end to end",
+    "rw_0": "Asset and legal wrapper",
+    "rw_0_d": "Title, valuation and the entity (SPV) whose claim the token represents. Counsel signs off per jurisdiction.",
+    "rw_1": "Token standard",
+    "rw_1_d": "ERC-3643 for permissioned securities, ERC-4626 for yield vaults, ERC-20 for utility, ERC-1155 for fractions.",
+    "rw_2": "Identity and compliance",
+    "rw_2_d": "KYC and AML claims checked inside the transfer function, plus freeze, recovery and holder limits.",
+    "rw_3": "Custody and keys",
+    "rw_3_d": "MPC or HSM signing, multisig treasury, timelocks and separated issuer, agent and admin roles.",
+    "rw_4": "Oracles and proof of reserve",
+    "rw_4_d": "Signed valuation and reserve attestations. Minting stops when the feed is stale or reserves fall short.",
+    "rw_5": "Issue, service, redeem",
+    "rw_5_d": "Primary issuance, distributions by snapshot, burn on redemption and daily reconciliation of chain and ledger.",
+    "ch_0": "Token and coin engineering",
+    "ch_0_d": "Supply schedule, vesting, fees and governance. For a separate chain: consensus choice, genesis, difficulty retarget, node, wallet, explorer and seed peers.",
+    "ch_1": "Applied cryptography",
+    "ch_1_d": "Hash functions, Merkle commitments, ECDSA and Ed25519 signatures, HD key derivation (BIP-32, BIP-39), threshold signing and zero-knowledge proofs.",
+    "ch_2": "Mining pool core",
+    "ch_2_d": "Builds block templates from a full node, serves jobs over Stratum V1 and V2, splits extranonce space, adjusts share difficulty per worker (vardiff) and validates every share.",
+    "ch_3": "Rewards and payout",
+    "ch_3_d": "PPLNS, PPS+ or FPPS accounting on an append-only ledger, orphan handling, coinbase maturity, batched payouts and a statement each miner can verify.",
+    "ch_4": "Pool resilience",
+    "ch_4_d": "Regional Stratum endpoints, DDoS protection, duplicate and stale share rejection, and detection of block withholding.",
+    "ch_5": "Contract assurance",
+    "ch_5_d": "Invariant and fuzz tests, static analysis, an upgrade policy, an independent audit before mainnet and live monitoring after it.",
+    "rw_note": "Token issuance and mining are regulated differently in each country. Legal review is part of the plan, and nothing here is an investment offer.",
+    "rwa_title": "Real-world assets, tokens and mining engines",
+    "rwa_desc": "Scope of work for RWA tokenization, token issuance and proof-of-work pool infrastructure.",
+    "nav_security": "Security",
+    "nav_agents": "AI",
+    "nav_rwa": "RWA",
+    "exp_0_role": "Systems and Security Architect",
+    "exp_0_p1": "Design systems end to end: requirements, architecture, data flow, security controls, delivery and handover.",
+    "exp_0_p2": "Build and harden container platforms with policy enforcement, runtime controls and image scanning.",
+    "exp_0_p3": "Run multi-stage CI/CD with quality gates, rollback and audit trails, and infrastructure in Terraform and Ansible.",
+    "exp_0_p4": "Set up metrics, logs and alerts so failures are seen and fixed sooner.",
+    "exp_0_p6": "Built ARX, n8n automations, Telegram bots and AI agents that answer from maintained knowledge bases.",
+    "exp_1_period": "May 2023 - 2024",
+    "exp_1_text": "Technical support for infrastructure and cloud services at ParsPack (Abrha), Tehran.",
+    "arx_agent_t": "ARX Agent",
+    "arx_agent_d": "A camera-first workspace in the browser. Point, pinch or speak, and work with live maps, drawings, engineering and science tools on one screen.",
+    "at_0": "Hand and gaze control",
+    "at_0_d": "Point, pinch, drag or look to click. Tracking stays in your browser.",
+    "at_1": "Live world map",
+    "at_1_d": "Flights, earthquakes and natural events on a 3D globe.",
+    "at_2": "Cosmos",
+    "at_2_d": "A sky you turn and explore with your hands.",
+    "at_3": "Engineering board",
+    "at_3_d": "Blueprints, shapes and measurements in 3D.",
+    "at_4": "Craft studio",
+    "at_4_d": "Turns drawings into 3D models for Blender.",
+    "at_5": "Glass X-Ray",
+    "at_5_d": "Interactive 3D anatomy for learning.",
+    "at_6": "ARX Control",
+    "at_6_d": "Control-room screens built from widgets.",
+    "at_7": "Knowledge graph",
+    "at_7_d": "Notes and sources shown as a map of links.",
+    "at_8": "MindLab",
+    "at_8_d": "Experiments for focus and thinking.",
+    "at_9": "Market terminal",
+    "at_9_d": "Prices and research tools in one panel.",
+    "at_10": "Voice and chat",
+    "at_10_d": "Persian voice commands and an agent that uses the tools.",
+    "at_11": "Live avatar",
+    "at_11_d": "Portrait effects and background blur from the camera.",
+    "arx_agent_btn": "Open ARX Agent",
+    "arx_desc": "ARX AI is an agent workspace for desktop and web. It plans, uses tools, checks its own work and keeps a record of what it did.",
+    "arx_ai_desc": "The screens below are ARX modules: live globe, anatomy, engineering and science.",
+    "pf_nebulaclassic": "A knowledge universe in 3D. Every star is a real source, and the chat answers from it.",
+    "pf_nebulamod": "The open atlas edition of Nebula, with guided paths through AI courses.",
+    "pf_globe": "More than 700 linked notes on a globe you can search and turn.",
+    "pf_tamirmonitor": "Car audio journal: buying guides, comparisons and repair knowledge.",
+    "pf_whisker": "Self-hosted live chat and CRM in Persian and English, built on Chatwoot.",
+    "pf_tradelab": "Market terminal built from live widgets: charts, watchlist, technical rating, news and a trade journal.",
+    "theme_maddix": "maddix",
+    "theme_arx": "ARX",
+    "theme_nebula": "Nebula",
+    "theme_github": "GitHub Galaxy",
+    "theme_saturn": "Saturn",
+    "theme_eye": "Eye",
+    "theme_godseye": "Warp",
+    "theme_aurora": "Aurora",
+    "theme_light": "Light"
+  });
+  Object.assign(dict.fa, {
+    "site_title": "محمد مهرانی | معمار سیستم و امنیت",
+    "meta_description": "محمد مهرانی: طراحی سیستم، معماری امنیت سازمانی، ایجنت هوش مصنوعی و اتوماسیون، زیرساخت، توکنایز دارایی واقعی و موتور استخر استخراج.",
+    "gate_role": "معمار سیستم و امنیت · اتوماسیون هوش مصنوعی",
+    "gate_desc": "سیستم کامل طراحی می‌کنم، می‌سازم و نگه می‌دارم: محصولی که مردم با آن کار می‌کنند، ایجنت و اتوماسیون پشت آن، زیرساخت زیر آن و امنیت دور آن.",
+    "hero_eyebrow": "طراحی سیستم | معماری امنیت | اتوماسیون هوش مصنوعی",
+    "hero_title": "سیستمی طراحی می‌کنم که زیر بار، خطا و حمله سر پا بماند.",
+    "hero_desc": "از اولین تصمیم معماری تا محیط واقعی: مدل تهدید، جریان داده، سرویس‌ها، ایجنت‌ها، پایپ‌لاین، مانیتورینگ و دستورالعملی که دست تیم شما می‌ماند.",
+    "about_p1": "کار من معماری سیستم و امنیت است. اول می‌بینم کسب‌وکار واقعا چطور کار می‌کند و کجا کند، شکننده یا بی‌حفاظ است؛ بعد سیستمی طراحی می‌کنم که آن را درست کند: سرویس، داده، دسترسی، اتوماسیون و کنترل‌های دور آن.",
+    "about_p2": "پشتوانهٔ من زیرساخت است: لینوکس، کانتینر، CI/CD و عملیات کلاد. برای همین طرح من فقط نمودار نیست؛ استقرار، مانیتورینگ، بکاپ و برنامهٔ حادثه هم دارد.",
+    "quick_role_val": "معمار سیستم و امنیت",
+    "quick_exp_val": "زیرساخت، پلتفرم وب، هوش مصنوعی",
+    "quick_focus_val": "امنیت، ایجنت، اتوماسیون، RWA",
+    "skills_title": "چه چیزی طراحی می‌کنم و می‌سازم",
+    "skills_desc": "شش حوزهٔ کار. هر کدام به چیزی می‌رسد که اجرا شده و مستند است.",
+    "pa_sys": "طراحی سیستم",
+    "pa_sys_d": "معماری محصول تازه، یا سیستمی که از نسخهٔ اولش بزرگ‌تر شده.",
+    "pa_sys_0": "مرز سرویس‌ها، قرارداد API و جریان رویداد",
+    "pa_sys_1": "مدل داده، کش، صف و پردازش بدون اثر تکراری",
+    "pa_sys_2": "ظرفیت، حالت‌های خرابی و هدف بازیابی (RTO و RPO)",
+    "pa_sec": "معماری امنیت سازمانی",
+    "pa_sec_d": "امنیتی که در خود سازمان طراحی شده: افراد، دسترسی، داده، شبکه و کد.",
+    "pa_sec_0": "دسترسی Zero Trust: ورود یکپارچه، MFA، حداقل دسترسی، بخش‌بندی شبکه",
+    "pa_sec_1": "مدل تهدید با STRIDE و MITRE ATT&CK",
+    "pa_sec_2": "تطبیق کنترل‌ها با ISO 27001، NIST CSF و CIS Controls",
+    "pa_auto": "مهندسی اتوماسیون",
+    "pa_auto_d": "کار تکراری تبدیل به فرایندی که خودش اجرا می‌شود، ثبت می‌کند و از خطا برمی‌گردد.",
+    "pa_auto_0": "اتصال CRM، حسابداری، پیام‌رسان و ابزار داخلی",
+    "pa_auto_1": "ارکستریشن با n8n، وب‌هوک، صف و زمان‌بند",
+    "pa_auto_2": "تلاش دوباره، تایید انسانی و ثبت کامل رویداد",
+    "pa_ai": "مدل و ایجنت هوش مصنوعی",
+    "pa_ai_d": "دستیاری که از دادهٔ خود شما جواب می‌دهد و در محدوده‌ای که تعیین کرده‌اید عمل می‌کند.",
+    "pa_ai_0": "بازیابی دانش (RAG)، تنظیم دقیق مدل و اجرای خصوصی مدل",
+    "pa_ai_1": "ایجنت ابزاردار روی MCP و API داخلی",
+    "pa_ai_2": "مجموعهٔ ارزیابی، حفاظ خروجی و کنترل هزینه",
+    "pa_ops": "مهندسی پلتفرم",
+    "pa_ops_d": "پایه‌ای که همه چیز روی آن اجرا می‌شود و با کد تعریف شده.",
+    "pa_ops_0": "کوبرنتیز و داکر، Terraform و Ansible",
+    "pa_ops_1": "CI/CD با گیت کیفیت، ایمیج امضاشده و بازگشت",
+    "pa_ops_2": "متریک، لاگ، تریس و هشدار معنادار",
+    "pa_web3": "توکنایز و سیستم‌های بلاکچین",
+    "pa_web3_d": "قرارداد توکن، نگهداری کلید و پشتیبانی که زنجیره و دفتر حساب را یکی نگه می‌دارد.",
+    "pa_web3_0": "توکنایز دارایی واقعی با قواعد انتقال روی زنجیره",
+    "pa_web3_1": "طراحی توکن و کوین: عرضه، آزادسازی، خزانه",
+    "pa_web3_2": "موتور استخر استخراج و دفتر پرداخت",
+    "sg_chain": "بلاکچین و رمزنگاری",
+    "sp_0": "نقشه",
+    "sp_0_d": "دارایی‌ها، طبقه‌بندی داده، مرز اعتماد و هویت‌ها. سطح حمله از بیرون و داخل.",
+    "sp_1": "مدل تهدید",
+    "sp_1_d": "مسیرهای حمله به ترتیب اثر و احتمال، وصل به تکنیک‌های ATT&CK و فرایند کسب‌وکار.",
+    "sp_2": "مقاوم‌سازی",
+    "sp_2_d": "هویت، بخش‌بندی، رمزگذاری، مدیریت اسرار، ایمیج پایه و کنترل ترافیک خروجی.",
+    "sp_3": "آزمون",
+    "sp_3_d": "تست نفوذ با مجوز روی وب، API، شبکه و کلاد. هر یافته با مدرک، شدت و راه رفع.",
+    "sp_4": "تشخیص",
+    "sp_4_d": "لاگ متمرکز، قانون تشخیص و هشدار متناسب با مدل تهدید، بدون سروصدای اضافه.",
+    "sp_5": "پاسخ",
+    "sp_5_d": "دستورالعمل، نگهداری مدرک، فارنزیک و تمرین بازیابی با زمان اندازه‌گیری‌شده.",
+    "sp_ai": "امنیت هوش مصنوعی",
+    "sp_ai_d": "با ایجنت مثل حساب کارمند رفتار می‌شود: دسترسی محدود، فهرست ابزار مجاز، تایید انسان برای کار پرخطر، دفاع در برابر تزریق پرامپت و نشت داده، و ثبت همهٔ فراخوانی‌ها.",
+    "security_title": "کار امنیت",
+    "security_desc": "روند کار، از اولین نقشهٔ سطح حمله تا تمرینی که نشان می‌دهد پاسخ به حادثه جواب می‌دهد.",
+    "ag_0": "فروش",
+    "ag_0_d": "سرنخ‌ها را ارزیابی می‌کند، از روی لیست قیمت پیش‌فاکتور می‌نویسد و CRM را به‌روز نگه می‌دارد.",
+    "ag_1": "پشتیبانی",
+    "ag_1_d": "از سند تاییدشده جواب می‌دهد، تیکت باز می‌کند و با سابقهٔ کامل به انسان تحویل می‌دهد.",
+    "ag_2": "مالی",
+    "ag_2_d": "فاکتور را می‌خواند، با سفارش تطبیق می‌دهد و مغایرت را پیش از پرداخت نشان می‌دهد.",
+    "ag_3": "منابع انسانی",
+    "ag_3_d": "مراحل شروع به کار را پیش می‌برد، به سوال‌های آیین‌نامه جواب می‌دهد و درخواست دسترسی آماده می‌کند.",
+    "ag_4": "مارکتینگ",
+    "ag_4_d": "از یک بریف، پیش‌نویس هر کانال را می‌سازد، قواعد برند را چک می‌کند و نتیجه را گزارش می‌دهد.",
+    "ag_5": "عملیات",
+    "ag_5_d": "موجودی، سفارش و سطح خدمت را زیر نظر دارد و قدم بعدی را پیشنهاد می‌دهد.",
+    "ag_6": "IT و امنیت",
+    "ag_6_d": "هشدارها را اولویت‌بندی می‌کند، مدرک جمع می‌کند و دستورالعمل تاییدشده را اجرا می‌کند.",
+    "ag_7": "مدیریت",
+    "ag_7_d": "گزارش روزانه با منبع: چه عوض شده، چه عقب است و چه تصمیمی لازم است.",
+    "agents_title": "گردش کار ایجنتی برای هر بخش سازمان",
+    "agents_desc": "یک پایگاه دانش و یک مدل دسترسی مشترک، با ایجنت جدا برای هر تیم. کار مهم را انسان تایید می‌کند.",
+    "rw_h": "توکنایز دارایی واقعی، از اول تا آخر",
+    "rw_0": "دارایی و پوشش حقوقی",
+    "rw_0_d": "مالکیت، ارزش‌گذاری و نهاد حقوقی (SPV) که توکن نمایندهٔ حق آن است. وکیل هر حوزهٔ قضایی تایید می‌کند.",
+    "rw_1": "استاندارد توکن",
+    "rw_1_d": "ERC-3643 برای اوراق با دسترسی کنترل‌شده، ERC-4626 برای خزانهٔ بازده، ERC-20 برای کاربردی و ERC-1155 برای سهم‌های خرد.",
+    "rw_2": "هویت و انطباق",
+    "rw_2_d": "احراز هویت و ضدپولشویی در خود تابع انتقال بررسی می‌شود؛ همراه با توقف، بازیابی و سقف دارنده.",
+    "rw_3": "نگهداری و کلید",
+    "rw_3_d": "امضا با MPC یا HSM، خزانهٔ چندامضایی، قفل زمانی و جدایی نقش ناشر، کارگزار و مدیر.",
+    "rw_4": "اوراکل و اثبات ذخیره",
+    "rw_4_d": "گواهی امضاشدهٔ ارزش و ذخیره. اگر داده کهنه یا ذخیره کم باشد، ضرب توکن متوقف می‌شود.",
+    "rw_5": "انتشار، خدمت، بازخرید",
+    "rw_5_d": "عرضهٔ اولیه، توزیع سود با اسنپ‌شات، سوزاندن هنگام بازخرید و تطبیق روزانهٔ زنجیره با دفتر حساب.",
+    "ch_0": "مهندسی توکن و کوین",
+    "ch_0_d": "برنامهٔ عرضه، آزادسازی، کارمزد و حاکمیت. برای زنجیرهٔ مستقل: انتخاب اجماع، بلاک آغازین، تنظیم سختی، نود، کیف پول، اکسپلورر و نودهای اولیه.",
+    "ch_1": "رمزنگاری کاربردی",
+    "ch_1_d": "تابع درهم‌ساز، تعهد مرکل، امضای ECDSA و Ed25519، مشتق‌سازی کلید (BIP-32 و BIP-39)، امضای آستانه‌ای و اثبات دانش صفر.",
+    "ch_2": "هستهٔ استخر استخراج",
+    "ch_2_d": "از نود کامل قالب بلاک می‌سازد، کار را با Stratum V1 و V2 پخش می‌کند، فضای extranonce را تقسیم می‌کند، سختی سهم هر ماینر را تنظیم می‌کند (vardiff) و هر سهم را اعتبارسنجی می‌کند.",
+    "ch_3": "پاداش و پرداخت",
+    "ch_3_d": "حسابداری PPLNS، PPS+ یا FPPS روی دفتر فقط‌افزودنی، مدیریت بلاک یتیم، بلوغ کوین‌بیس، پرداخت گروهی و صورت‌حسابی که هر ماینر می‌تواند بررسی کند.",
+    "ch_4": "پایداری استخر",
+    "ch_4_d": "نقطهٔ اتصال Stratum در چند منطقه، دفاع DDoS، رد سهم تکراری و دیررس و تشخیص مخفی‌کردن بلاک.",
+    "ch_5": "اطمینان از قرارداد",
+    "ch_5_d": "آزمون ناوردا و فاز، تحلیل ایستا، سیاست ارتقا، ممیزی مستقل پیش از شبکهٔ اصلی و پایش زنده بعد از آن.",
+    "rw_note": "قانون انتشار توکن و استخراج در هر کشور فرق دارد. بررسی حقوقی بخشی از کار است و این صفحه پیشنهاد سرمایه‌گذاری نیست.",
+    "rwa_title": "دارایی واقعی، توکن و موتور استخراج",
+    "rwa_desc": "دامنهٔ کار در توکنایز دارایی واقعی (RWA)، انتشار توکن و زیرساخت استخر اثبات کار.",
+    "nav_security": "امنیت",
+    "nav_agents": "هوش مصنوعی",
+    "nav_rwa": "RWA",
+    "exp_0_role": "معمار سیستم و امنیت",
+    "exp_0_p1": "طراحی سیستم از اول تا آخر: نیازمندی، معماری، جریان داده، کنترل امنیتی، تحویل و آموزش تیم.",
+    "exp_0_p2": "ساخت و مقاوم‌سازی پلتفرم کانتینری با سیاست امنیتی، کنترل زمان اجرا و اسکن ایمیج.",
+    "exp_0_p3": "CI/CD چندمرحله‌ای با گیت کیفیت، بازگشت و ثبت تغییرات، و زیرساخت با Terraform و Ansible.",
+    "exp_0_p4": "راه‌اندازی متریک، لاگ و هشدار تا خطا زودتر دیده و رفع شود.",
+    "exp_0_p6": "ساخت ARX، اتوماسیون n8n، ربات تلگرام و ایجنت‌هایی که از پایگاه دانش جواب می‌دهند.",
+    "exp_1_period": "می ۲۰۲۳ تا ۲۰۲۴",
+    "exp_1_text": "پشتیبانی فنی زیرساخت و سرویس‌های ابری در پارس‌پک (ابرها)، تهران.",
+    "arx_agent_t": "ARX Agent",
+    "arx_agent_d": "محیط کاری در مرورگر که با دوربین کار می‌کند. اشاره کنید، انگشت‌ها را به هم بزنید یا حرف بزنید و با نقشهٔ زنده، ترسیم و ابزار مهندسی و علمی روی یک صفحه کار کنید.",
+    "at_0": "کنترل با دست و نگاه",
+    "at_0_d": "اشاره، پینچ، کشیدن یا نگاه برای کلیک. ردیابی در مرورگر شما می‌ماند.",
+    "at_1": "نقشهٔ زندهٔ جهان",
+    "at_1_d": "پروازها، زمین‌لرزه و رویدادهای طبیعی روی کرهٔ سه‌بعدی.",
+    "at_2": "کیهان",
+    "at_2_d": "آسمانی که با دست می‌چرخانید و کشف می‌کنید.",
+    "at_3": "تختهٔ مهندسی",
+    "at_3_d": "نقشهٔ فنی، شکل و اندازه‌گیری سه‌بعدی.",
+    "at_4": "کارگاه ساخت",
+    "at_4_d": "ترسیم را به مدل سه‌بعدی برای Blender تبدیل می‌کند.",
+    "at_5": "ایکس‌ری شیشه‌ای",
+    "at_5_d": "آناتومی سه‌بعدی تعاملی برای آموزش.",
+    "at_6": "ARX Control",
+    "at_6_d": "صفحهٔ اتاق کنترل با ویجت.",
+    "at_7": "گراف دانش",
+    "at_7_d": "یادداشت و منبع به شکل نقشهٔ ارتباط‌ها.",
+    "at_8": "MindLab",
+    "at_8_d": "آزمایش‌هایی برای تمرکز و فکر کردن.",
+    "at_9": "ترمینال بازار",
+    "at_9_d": "قیمت و ابزار تحلیل در یک پنل.",
+    "at_10": "صدا و گفتگو",
+    "at_10_d": "فرمان صوتی فارسی و ایجنتی که از ابزارها استفاده می‌کند.",
+    "at_11": "آواتار زنده",
+    "at_11_d": "جلوهٔ چهره و محو پس‌زمینه از دوربین.",
+    "arx_agent_btn": "باز کردن ARX Agent",
+    "arx_desc": "ARX AI محیط کار ایجنتی برای دسکتاپ و وب است. برنامه می‌ریزد، ابزار به کار می‌برد، کار خودش را بررسی می‌کند و سابقه نگه می‌دارد.",
+    "arx_ai_desc": "صفحه‌های زیر ماژول‌های ARX هستند: کرهٔ زنده، آناتومی، مهندسی و علم.",
+    "pf_nebulaclassic": "جهان دانش سه‌بعدی. هر ستاره یک منبع واقعی است و گفتگو از همان جواب می‌دهد.",
+    "pf_nebulamod": "نسخهٔ اطلس باز نبولا، با مسیر راهنما بین دوره‌های هوش مصنوعی.",
+    "pf_globe": "بیش از ۷۰۰ یادداشت پیوندخورده روی کره‌ای که می‌چرخد و جستجو می‌شود.",
+    "pf_tamirmonitor": "مجلهٔ تخصصی صوت خودرو: راهنمای خرید، مقایسه و دانش تعمیر.",
+    "pf_whisker": "چت آنلاین و CRM روی سرور خودتان، فارسی و انگلیسی، بر پایهٔ Chatwoot.",
+    "pf_tradelab": "ترمینال بازار با ویجت زنده: چارت، دیده‌بان، تحلیل تکنیکال، خبر و دفتر معاملات.",
+    "theme_maddix": "مدیکس",
+    "theme_arx": "ARX",
+    "theme_nebula": "سحابی",
+    "theme_github": "کهکشان گیت‌هاب",
+    "theme_saturn": "زحل",
+    "theme_eye": "چشم",
+    "theme_godseye": "سفر نوری",
+    "theme_aurora": "شفق",
+    "theme_light": "روشن"
+  });
+  dict.en.aria_toggle_theme = "Choose theme";
   dict.fa.aria_switch_lang = "\u062a\u063a\u06cc\u06cc\u0631 \u0632\u0628\u0627\u0646";
-  dict.fa.aria_toggle_theme = "\u062a\u063a\u06cc\u06cc\u0631 \u062a\u0645";
+  dict.fa.aria_toggle_theme = "انتخاب پوسته";
 
   const clockTime = document.getElementById("clockTime");
   const clockDate = document.getElementById("clockDate");
@@ -408,11 +720,20 @@
   const meters = Array.from(document.querySelectorAll(".meter span"));
   const LANG_KEY = "site_lang";
   const THEME_KEY = "site_theme";
-  // Each theme has its own full-screen scene: globe, eye, ringed planet, block cube.
-  const THEMES = ["arx", "arxproman"];
-  const THEME_ICONS = { arx: "bi bi-box", arxproman: "bi bi-stars", eye: "bi bi-eye", godseye: "bi bi-asterisk", galaxy: "bi bi-stars", light: "bi bi-sun" };
+  // name: [icon, swatch]. 3D scenes for these names are in scenes.js (SCENES).
+  const THEMES = {
+    maddix: ["globe-americas", "radial-gradient(circle at 60% 40%, #9db8ff, #14203f 55%, #050506)"],
+    arx: ["box", "linear-gradient(135deg, #8aa0ff, #4a5cff 45%, #0b0718)"],
+    nebula: ["cloud-haze2", "linear-gradient(135deg, #f2b23f, #1b6bdc 55%, #050b20)"],
+    github: ["github", "linear-gradient(135deg, #ffcc66, #dd88ff 40%, #5588ff 70%, #44ddcc)"],
+    saturn: ["circle", "linear-gradient(160deg, #ffe6b3, #b8743a 50%, #10192c)"],
+    eye: ["eye", "radial-gradient(circle, #000 25%, #46d8e6 30%, #0b2b33 80%)"],
+    godseye: ["asterisk", "repeating-conic-gradient(#000 0 14deg, #9aa0ad 15deg 16deg)"],
+    aurora: ["moisture", "linear-gradient(180deg, #7a4bf0, #18e19a 60%, #04101a)"],
+    light: ["sun", "linear-gradient(135deg, #ffffff, #cfd8ff)"]
+  };
   let currentLang = "en";
-  let currentTheme = "dark";
+  let currentTheme = "maddix";
 
   const getStored = (key) => {
     try {
@@ -460,7 +781,7 @@
       themeToggleText.textContent = tr["theme_" + currentTheme] || currentTheme;
     }
     if (themeIcon) {
-      themeIcon.className = THEME_ICONS[currentTheme] || "bi bi-palette";
+      themeIcon.className = "bi bi-" + THEMES[currentTheme][0];
     }
     if (langToggle && tr.aria_switch_lang) {
       langToggle.setAttribute("aria-label", tr.aria_switch_lang);
@@ -468,12 +789,37 @@
     if (themeToggle && tr.aria_toggle_theme) {
       themeToggle.setAttribute("aria-label", tr.aria_toggle_theme);
     }
+    drawThemeMenu(tr);
+  }
+
+  const themeMenu = document.getElementById("themeMenu");
+  function drawThemeMenu(tr) {
+    if (!themeMenu) return;
+    themeMenu.setAttribute("aria-label", tr.aria_toggle_theme);
+    if (!themeMenu.children.length) {
+      Object.entries(THEMES).forEach(([name, [, swatch]]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.theme = name; b.setAttribute("role", "radio");
+        const dot = document.createElement("i"); dot.style.background = swatch;
+        b.append(dot, document.createElement("span"));
+        b.addEventListener("click", () => { applyTheme(name); openThemeMenu(false); themeToggle.focus(); });
+        themeMenu.append(b);
+      });
+    }
+    Array.from(themeMenu.children).forEach((b) => {
+      b.lastChild.textContent = tr["theme_" + b.dataset.theme];
+      b.setAttribute("aria-checked", String(b.dataset.theme === currentTheme));
+    });
+  }
+  function openThemeMenu(open) {
+    themeMenu.hidden = !open;
+    themeToggle.setAttribute("aria-expanded", String(open));
+    if (open) themeMenu.querySelector('[aria-checked="true"]')?.focus();
   }
 
   function applyTheme(theme) {
-    currentTheme = THEMES.includes(theme) ? theme : "arx";
-    // eye shares the black styles; galaxy uses the base (blue) styles.
-    document.documentElement.setAttribute("data-theme", "dark");
+    currentTheme = Object.hasOwn(THEMES, theme) ? theme : "maddix";
+    document.documentElement.setAttribute("data-theme", currentTheme === "light" ? "light" : "dark");
     document.documentElement.setAttribute("data-variant", currentTheme);
     if (getStored(THEME_KEY) !== currentTheme) {
       setStored(THEME_KEY, currentTheme);
@@ -520,11 +866,15 @@
   langToggle?.addEventListener("click", () => {
     applyLanguage(currentLang === "en" ? "fa" : "en");
   });
-  themeToggle?.addEventListener("click", () => {
-    applyTheme(THEMES[(THEMES.indexOf(currentTheme) + 1) % THEMES.length]);
+  themeToggle?.addEventListener("click", () => openThemeMenu(themeMenu.hidden));
+  themeMenu?.addEventListener("keydown", (e) => {
+    const all = Array.from(themeMenu.children), step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (e.key === "Escape") { openThemeMenu(false); themeToggle.focus(); }
+    if (step) { e.preventDefault(); all[(all.indexOf(document.activeElement) + step + all.length) % all.length].focus(); }
   });
+  document.addEventListener("click", (e) => { if (themeMenu && !themeMenu.hidden && !e.target.closest(".theme-picker")) openThemeMenu(false); });
 
-  const preferredTheme = getStored(THEME_KEY) || "dark";
+  const preferredTheme = new URLSearchParams(location.search).get("theme") || getStored(THEME_KEY) || "maddix";
   applyTheme(preferredTheme);
 
   const preferredLang = getStored(LANG_KEY) || "en";
@@ -563,10 +913,10 @@
   }
 
   function initThreeBackground() {
-    if (saveDataMode || !window.THREE || !window.MaddixScenes) return;
+    if (!window.THREE || !window.MaddixScenes) return;
     window.MaddixScenes.init(document.getElementById("hero3d"), {
       theme: currentTheme,
-      low: lowPowerDevice,
+      low: lowPowerDevice || saveDataMode,
       still: reduceMotion
     });
   }
@@ -935,9 +1285,9 @@
   try { initThreeBackground(); } catch (e) { console.warn("3D bg error:", e); }
   window.addEventListener("themechange", () => {
     if (window.MaddixScenes) window.MaddixScenes.setTheme(currentTheme);
-    warp(false);
+    warp(currentTheme === "godseye");
   });
-  warp(false);
+  warp(currentTheme === "godseye");
   try { initMiniThree("mini3dSkills", { shape: "ico", color: 0x7c3aed, ring: true, ringColor: 0x1fe0b5, ringColor2: 0x1ba5ff, particles: 25, speed: 0.3 }); } catch (e) {}
   try { initMiniThree("mini3dReport", { shape: "dode", color: 0x1ba5ff, ring: false, particles: 15, speed: 0.5 }); } catch (e) {}
   initGitHubReport();
@@ -1047,16 +1397,16 @@ function warp(on) {
   c.style.display = "block";
   const ctx = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const stars = Array.from({ length: 1400 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
+  const stars = Array.from({ length: innerWidth < 992 ? 600 : 1400 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() }));
   let w, h;
   const fit = () => { w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-  fit(); addEventListener("resize", fit);
+  fit(); onresize = fit;
   cancelAnimationFrame(warpRun);
   const frame = () => {
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, f = Math.max(w, h) / 2;
     for (const s of stars) {
-      const pz = s.z + 0.008;
+      const pz = s.z + 0.03;
       if (!still) s.z -= 0.0016;
       if (s.z <= 0.02) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 1; continue; }
       const a = 1 - s.z;
@@ -1064,7 +1414,7 @@ function warp(on) {
       ctx.lineWidth = a * 1.6 + 0.2;
       ctx.beginPath(); ctx.moveTo(cx + s.x / pz * f, cy + s.y / pz * f); ctx.lineTo(cx + s.x / s.z * f, cy + s.y / s.z * f); ctx.stroke();
     }
-    warpRun = requestAnimationFrame(frame);
+    if (!still) warpRun = requestAnimationFrame(frame);
   };
   frame();
 }

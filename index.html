@@ -3,9 +3,9 @@
   <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>maddix | DevOps Engineer - maddix</title>
-  <meta id="metaDescription" name="description" content="maddix (madi / maddix) - DevOps Engineer, Cloud & Platform Specialist. Over 5 years of experience in CI/CD, Kubernetes, infrastructure automation, and production-grade Linux environments." />
-  <meta name="keywords" content="maddix, maddix, madi, maddix, DevOps Engineer, Cloud Platform, Kubernetes, CI/CD, Infrastructure as Code, Terraform, Linux" />
+  <title>Mohammad Mehrani | Systems and Security Architect</title>
+  <meta id="metaDescription" name="description" content="Mohammad Mehrani (maddix): system design, enterprise security architecture, AI agents and workflow automation, platform engineering, RWA tokenization and mining pool engines." />
+  <meta name="keywords" content="maddix, Mohammad Mehrani, system design, security architecture, AI agents, workflow automation, DevOps, RWA tokenization, mining pool" />
   <meta name="author" content="maddix (madi)" />
   <meta name="theme-color" content="#0e1a2b" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
@@ -20,8 +20,8 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="maddix (madi) | DevOps Engineer" />
-  <meta property="og:description" content="maddix - DevOps Engineer with expertise in CI/CD, Kubernetes, Cloud platforms, and infrastructure automation." />
+  <meta property="og:title" content="Mohammad Mehrani (maddix) | Systems and Security Architect" />
+  <meta property="og:description" content="Mohammad Mehrani (maddix): system design, enterprise security architecture, AI agents and workflow automation, platform engineering, RWA tokenization and mining pool engines." />
   <meta property="og:url" content="https://maddixmhn.github.io/" />
   <meta property="og:image" content="https://maddixmhn.github.io/images/maddix.jpg" />
   <meta property="og:image:width" content="640" />
@@ -31,8 +31,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="maddix (madi) | DevOps Engineer" />
-  <meta name="twitter:description" content="DevOps Engineer specializing in cloud infrastructure, CI/CD, and Kubernetes." />
+  <meta name="twitter:title" content="Mohammad Mehrani (maddix) | Systems and Security Architect" />
+  <meta name="twitter:description" content="Mohammad Mehrani (maddix): system design, enterprise security architecture, AI agents and workflow automation, platform engineering, RWA tokenization and mining pool engines." />
   <meta name="twitter:image" content="https://maddixmhn.github.io/images/maddix.jpg" />
   <meta name="twitter:creator" content="@maddixmhn" />
 
@@ -50,7 +50,7 @@
     "alternateName": ["madi", "maddix", "maddix"],
     "givenName": "Mohammad",
     "familyName": "Mehrani",
-    "jobTitle": "DevOps Engineer",
+    "jobTitle": "Systems and Security Architect",
     "url": "https://maddixmhn.github.io",
     "email": ["mohammad@iodeck.ir", "admin@iodeck.ir"],
     "image": "https://maddixmhn.github.io/images/maddix.jpg",
@@ -60,7 +60,7 @@
       "https://t.me/mohammad_mehrani",
       "https://instagram.com/madi_mehrani"
     ],
-    "knowsAbout": ["DevOps", "Kubernetes", "CI/CD", "Cloud Computing", "Infrastructure as Code", "Terraform", "Linux"],
+    "knowsAbout": ["System design", "Security architecture", "AI agents", "Workflow automation", "DevOps", "Kubernetes", "RWA tokenization", "Mining pools"],
     "alumniOf": ["Faran Mehr University"],
     "gender": "male",
     "nationality": "Iranian"
@@ -102,9 +102,10 @@
           <ul class="navbar-nav ms-auto">
             <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav_about">About</a></li>
             <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav_skills">Skills</a></li>
+            <li class="nav-item"><a class="nav-link" href="#security" data-i18n="nav_security">Security</a></li>
+            <li class="nav-item"><a class="nav-link" href="#agents" data-i18n="nav_agents">AI</a></li>
+            <li class="nav-item"><a class="nav-link" href="#rwa" data-i18n="nav_rwa">RWA</a></li>
             <li class="nav-item"><a class="nav-link" href="#experience" data-i18n="nav_experience">Experience</a></li>
-            <li class="nav-item"><a class="nav-link" href="#education" data-i18n="nav_education">Education</a></li>
-            <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav_projects">Projects</a></li>
             <li class="nav-item"><a class="nav-link" href="#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
             <li class="nav-item"><a class="nav-link" href="#certifications" data-i18n="nav_certs">Certifications</a></li>
             <li class="nav-item"><a class="nav-link" href="#report" data-i18n="nav_report">GR</a></li>
@@ -120,10 +121,13 @@
               <i class="bi bi-translate"></i>
               <span id="langToggleText">FA</span>
             </button>
-            <button id="themeToggle" class="tool-btn" type="button" aria-label="Toggle theme">
-              <i id="themeIcon" class="bi bi-sun"></i>
-              <span id="themeToggleText">Light</span>
-            </button>
+            <div class="theme-picker">
+              <button id="themeToggle" class="tool-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" aria-label="Choose theme">
+                <i id="themeIcon" class="bi bi-palette"></i>
+                <span id="themeToggleText">maddix</span>
+              </button>
+              <div id="themeMenu" class="theme-menu" role="radiogroup" hidden></div>
+            </div>
           </div>
         </div>
       </div>
@@ -136,8 +140,8 @@
       <div class="gate-center">
         <p class="gate-eyebrow" data-i18n="gate_eyebrow">01 — Mohammad Mehrani</p>
         <h1 class="gate-title">maddix</h1>
-        <p class="gate-role" data-i18n="gate_role">DevOps engineer · System designer · Security</p>
-        <p class="gate-desc" data-i18n="gate_desc">I design, build and run complete systems: the site people use, the automation and AI behind it, the servers under it and the security around it.</p>
+        <p class="gate-role" data-i18n="gate_role">Systems and security architect · AI automation</p>
+        <p class="gate-desc" data-i18n="gate_desc">I design, build and run complete systems: the product people use, the agents and automation behind it, the platform under it and the security around it.</p>
         <div class="gate-actions">
           <a class="btn-metal btn-accent" href="#experience" data-i18n="gate_btn_resume">Read the resume</a>
           <a class="btn-metal" href="#portfolio" data-i18n="gate_btn_work">See the projects</a>
@@ -150,14 +154,11 @@
       <div class="container">
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
-            <p class="eyebrow reveal" data-i18n="hero_eyebrow">DevOps Engineer | Platform & Cloud</p>
-            <h1 class="display-title delay-1" data-i18n="hero_title">I build fast, secure, and reliable cloud platforms.</h1>
-            <p class="lead reveal delay-2" data-i18n="hero_desc">
-              maddix with hands-on experience in CI/CD, Kubernetes, infrastructure automation,
-              observability, and production-grade Linux environments.
-            </p>
+            <p class="eyebrow reveal" data-i18n="hero_eyebrow">System design | Security architecture | AI automation</p>
+            <h1 class="display-title delay-1" data-i18n="hero_title">I design systems that hold up under load, failure and attack.</h1>
+            <p class="lead reveal delay-2" data-i18n="hero_desc">From the first architecture decision to production: threat model, data flow, services, agents, pipelines, monitoring and the runbook your team keeps.</p>
             <div class="hero-actions reveal delay-3">
-              <a class="btn btn-accent" href="pdf/maddix.pdf" target="_blank" rel="noopener" data-i18n="hero_resume">Download Resume</a>
+              <a class="btn btn-accent" href="pdf/mohammad-mehrani-resume.pdf" target="_blank" rel="noopener" data-i18n="hero_resume">Download Resume</a>
               <a class="btn btn-accent" href="#contact" data-i18n="hero_hire">Hire Me</a>
             </div>
             <div class="hero-meta reveal delay-4">
@@ -188,24 +189,17 @@
           <div class="col-lg-7 reveal">
             <div class="panel">
               <h2 data-i18n="about_title">About Me</h2>
-              <p data-i18n="about_p1">
-                I focus on improving software delivery quality by designing dependable deployment workflows,
-                secure infrastructure, and scalable cloud services. My core strengths include automation,
-                cross-team collaboration, and incident-resistant platform design.
-              </p>
-              <p data-i18n="about_p2">
-                I have practical experience with Linux systems, GitOps-style workflows, container platforms,
-                and infrastructure as code across modern cloud environments.
-              </p>
+              <p data-i18n="about_p1">I work as a systems and security architect. I map how a business actually runs, find where it is slow, fragile or exposed, and design the system that fixes it: services, data, access, automation and the controls around them.</p>
+              <p data-i18n="about_p2">My background is infrastructure: Linux, containers, CI/CD and cloud operations. That is why my designs come with deployment, monitoring, backup and an incident plan, and not only a diagram.</p>
             </div>
           </div>
           <div class="col-lg-5 reveal delay-1">
             <div class="panel list-panel">
               <h3 data-i18n="quick_title">Quick Facts</h3>
               <ul>
-                <li><span data-i18n="quick_role">Role</span><strong data-i18n="quick_role_val">DevOps Engineer</strong></li>
-                <li><span data-i18n="quick_exp">Experience</span><strong data-i18n="quick_exp_val">Production Platforms</strong></li>
-                <li><span data-i18n="quick_focus">Focus</span><strong data-i18n="quick_focus_val">CI/CD, K8s, Cloud, Security</strong></li>
+                <li><span data-i18n="quick_role">Role</span><strong data-i18n="quick_role_val">Systems and Security Architect</strong></li>
+                <li><span data-i18n="quick_exp">Experience</span><strong data-i18n="quick_exp_val">Infrastructure, web platforms, AI</strong></li>
+                <li><span data-i18n="quick_focus">Focus</span><strong data-i18n="quick_focus_val">Security, agents, automation, RWA</strong></li>
               </ul>
             </div>
           </div>
@@ -217,41 +211,47 @@
       <div id="mini3dSkills" class="mini-3d" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal">
-          <h2 data-i18n="skills_title">Core Skills</h2>
-          <p data-i18n="skills_desc">Tools and capabilities used in real-world delivery pipelines.</p>
+          <h2 data-i18n="skills_title">What I design and build</h2>
+          <p data-i18n="skills_desc">Six areas of work. Each one ends with something running and documented.</p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-card reveal">
-            <div class="skill-head"><span data-i18n="skill_1">DevOps Engineering</span><strong>90%</strong></div>
-            <div class="meter"><span data-level="90"></span></div>
+        <div class="practice-grid">
+          <article class="practice reveal">
+            <i class="bi bi-diagram-3" aria-hidden="true"></i>
+            <h3 data-i18n="pa_sys">System design</h3>
+            <p data-i18n="pa_sys_d">Architecture for new products and for systems that have outgrown their first version.</p>
+            <ul><li data-i18n="pa_sys_0">Service boundaries, API contracts and event flows</li><li data-i18n="pa_sys_1">Data models, caching, queues and idempotent processing</li><li data-i18n="pa_sys_2">Capacity, failure modes and recovery targets (RTO, RPO)</li></ul>
           </article>
-          <article class="skill-card reveal delay-1">
-            <div class="skill-head"><span data-i18n="skill_2">Kubernetes & Containers</span><strong>85%</strong></div>
-            <div class="meter"><span data-level="85"></span></div>
+          <article class="practice reveal delay-1">
+            <i class="bi bi-shield-lock" aria-hidden="true"></i>
+            <h3 data-i18n="pa_sec">Enterprise security architecture</h3>
+            <p data-i18n="pa_sec_d">Security designed into the organization: people, access, data, network and code.</p>
+            <ul><li data-i18n="pa_sec_0">Zero trust access: SSO, MFA, least privilege, segmentation</li><li data-i18n="pa_sec_1">Threat modelling with STRIDE and MITRE ATT&amp;CK</li><li data-i18n="pa_sec_2">Control mapping to ISO 27001, NIST CSF and CIS Controls</li></ul>
           </article>
-          <article class="skill-card reveal delay-2">
-            <div class="skill-head"><span data-i18n="skill_3">CI/CD Pipelines</span><strong>88%</strong></div>
-            <div class="meter"><span data-level="88"></span></div>
+          <article class="practice reveal delay-2">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+            <h3 data-i18n="pa_auto">Automation engineering</h3>
+            <p data-i18n="pa_auto_d">Repeated work turned into a process that runs, logs and recovers by itself.</p>
+            <ul><li data-i18n="pa_auto_0">Integration of CRM, accounting, messaging and internal tools</li><li data-i18n="pa_auto_1">Orchestration with n8n, webhooks, queues and schedulers</li><li data-i18n="pa_auto_2">Retries, approvals and a full audit trail</li></ul>
           </article>
-          <article class="skill-card reveal">
-            <div class="skill-head"><span data-i18n="skill_4">Cloud (AWS / Azure / GCP)</span><strong>82%</strong></div>
-            <div class="meter"><span data-level="82"></span></div>
+          <article class="practice reveal">
+            <i class="bi bi-cpu" aria-hidden="true"></i>
+            <h3 data-i18n="pa_ai">AI models and agents</h3>
+            <p data-i18n="pa_ai_d">Assistants that answer from your own data and act inside limits you set.</p>
+            <ul><li data-i18n="pa_ai_0">Retrieval (RAG), fine-tuning and private model serving</li><li data-i18n="pa_ai_1">Tool-using agents over MCP and internal APIs</li><li data-i18n="pa_ai_2">Evaluation sets, guardrails and cost control</li></ul>
           </article>
-          <article class="skill-card reveal delay-1">
-            <div class="skill-head"><span data-i18n="skill_5">Terraform / IaC</span><strong>84%</strong></div>
-            <div class="meter"><span data-level="84"></span></div>
+          <article class="practice reveal delay-1">
+            <i class="bi bi-hdd-network" aria-hidden="true"></i>
+            <h3 data-i18n="pa_ops">Platform engineering</h3>
+            <p data-i18n="pa_ops_d">The base everything runs on, defined in code.</p>
+            <ul><li data-i18n="pa_ops_0">Kubernetes and Docker, Terraform and Ansible</li><li data-i18n="pa_ops_1">CI/CD with quality gates, signed images and rollback</li><li data-i18n="pa_ops_2">Metrics, logs, traces and alerts that mean something</li></ul>
           </article>
-          <article class="skill-card reveal delay-2">
-            <div class="skill-head"><span data-i18n="skill_6">Monitoring & Observability</span><strong>80%</strong></div>
-            <div class="meter"><span data-level="80"></span></div>
+          <article class="practice reveal delay-2">
+            <i class="bi bi-coin" aria-hidden="true"></i>
+            <h3 data-i18n="pa_web3">Tokenization and blockchain systems</h3>
+            <p data-i18n="pa_web3_d">Token contracts, custody and the back office that keeps chain and books equal.</p>
+            <ul><li data-i18n="pa_web3_0">RWA tokenization with transfer rules on chain</li><li data-i18n="pa_web3_1">Token and coin design: supply, vesting, treasury</li><li data-i18n="pa_web3_2">Mining pool engine and payout ledger</li></ul>
           </article>
-        </div>
-
-        <div class="tag-cloud reveal delay-2">
-          <span>Linux</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span>
-          <span>Ansible</span><span>Prometheus</span><span>Datadog</span><span>Vault</span>
-          <span>Cloudflare</span><span>Nginx</span><span>Python</span><span>Networking</span>
         </div>
         <div class="skill-groups">
           <article class="skill-group reveal">
@@ -268,11 +268,11 @@
           </article>
           <article class="skill-group reveal">
             <h3 data-i18n="sg_ai">Automation and AI</h3>
-            <div class="chips" dir="ltr"><span>n8n</span><span>Telegram bots</span><span>Webhooks</span><span>MCP</span><span>Agent harnesses</span><span>Obsidian knowledge bases</span><span>RAG</span></div>
+            <div class="chips" dir="ltr"><span>n8n</span><span>Telegram bots</span><span>Webhooks</span><span>MCP</span><span>Agent orchestration</span><span>RAG</span><span>Vector search</span><span>LoRA fine-tuning</span><span>vLLM</span><span>Ollama</span></div>
           </article>
           <article class="skill-group reveal">
             <h3 data-i18n="sg_sec">Security and hardening</h3>
-            <div class="chips" dir="ltr"><span>Firewalls</span><span>WireGuard</span><span>Cloudflare Tunnel</span><span>Vault</span><span>Secrets management</span><span>Image scanning</span><span>Runtime policy</span></div>
+            <div class="chips" dir="ltr"><span>Firewalls</span><span>WireGuard</span><span>Cloudflare Tunnel</span><span>Vault</span><span>SSO and MFA</span><span>Secrets management</span><span>SAST and DAST</span><span>SBOM</span><span>Image scanning</span><span>Runtime policy</span><span>SIEM</span></div>
           </article>
           <article class="skill-group reveal">
             <h3 data-i18n="sg_pentest">Penetration testing</h3>
@@ -282,8 +282,76 @@
             <h3 data-i18n="sg_forensics">Forensics and incident response</h3>
             <div class="chips" dir="ltr"><span>Log analysis</span><span>Disk and memory imaging</span><span>Autopsy</span><span>Volatility</span><span>Timeline reconstruction</span></div>
           </article>
+          <article class="skill-group reveal">
+            <h3 data-i18n="sg_chain">Blockchain and cryptography</h3>
+            <div class="chips" dir="ltr"><span>Solidity</span><span>ERC-20</span><span>ERC-3643</span><span>ERC-4626</span><span>Foundry</span><span>OpenZeppelin</span><span>Merkle proofs</span><span>ECDSA and Ed25519</span><span>MPC and HSM</span><span>Stratum V1 and V2</span></div>
+          </article>
         </div>
 
+      </div>
+    </section>
+
+    <section id="security" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="security_title">Security practice</h2>
+          <p data-i18n="security_desc">How an engagement runs, from the first map of the attack surface to the drill that proves the response works.</p>
+        </div>
+        <ol class="steps">
+          <li class="step reveal"><h3 data-i18n="sp_0">Map</h3><p data-i18n="sp_0_d">Assets, data classes, trust boundaries and identities. Attack surface from outside and inside.</p></li>
+          <li class="step reveal"><h3 data-i18n="sp_1">Model</h3><p data-i18n="sp_1_d">Attack paths ranked by impact and likelihood, tied to ATT&amp;CK techniques and business processes.</p></li>
+          <li class="step reveal"><h3 data-i18n="sp_2">Harden</h3><p data-i18n="sp_2_d">Identity, segmentation, encryption, secrets, baseline images and egress control.</p></li>
+          <li class="step reveal"><h3 data-i18n="sp_3">Test</h3><p data-i18n="sp_3_d">Authorized penetration tests of web, API, network and cloud. Findings with proof, severity and fix.</p></li>
+          <li class="step reveal"><h3 data-i18n="sp_4">Detect</h3><p data-i18n="sp_4_d">Central logs, detection rules and alerts mapped to the threat model, with noise removed.</p></li>
+          <li class="step reveal"><h3 data-i18n="sp_5">Respond</h3><p data-i18n="sp_5_d">Runbooks, evidence handling, forensics and restore drills with measured recovery time.</p></li>
+        </ol>
+        <div class="callout reveal"><h3 data-i18n="sp_ai">AI security</h3><p data-i18n="sp_ai_d">Agents get the same treatment as staff accounts: scoped credentials, tool allow-lists, human approval for risky actions, defence against prompt injection and data leakage, and a log of every call.</p></div>
+      </div>
+    </section>
+
+    <section id="agents" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="agents_title">Agentic workflows by department</h2>
+          <p data-i18n="agents_desc">One shared knowledge base and one permission model, with a separate agent for each team. People approve what matters.</p>
+        </div>
+        <div class="brief-grid">
+          <article class="brief reveal"><h3 data-i18n="ag_0">Sales</h3><p data-i18n="ag_0_d">Qualifies leads, drafts quotes from the price list and keeps the CRM current.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_1">Support</h3><p data-i18n="ag_1_d">Answers from approved documents, opens tickets and hands over with full context.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_2">Finance</h3><p data-i18n="ag_2_d">Reads invoices, matches them with orders and flags exceptions before payment.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_3">Human resources</h3><p data-i18n="ag_3_d">Runs onboarding steps, answers policy questions and prepares access requests.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_4">Marketing</h3><p data-i18n="ag_4_d">Turns one brief into drafts per channel, checks brand rules and reports results.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_5">Operations</h3><p data-i18n="ag_5_d">Watches stock, orders and service levels, and proposes the next action.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_6">IT and security</h3><p data-i18n="ag_6_d">Triages alerts, collects evidence and runs approved runbooks.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ag_7">Management</h3><p data-i18n="ag_7_d">Daily brief with sources: what changed, what is late and what needs a decision.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rwa" class="section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 data-i18n="rwa_title">Real-world assets, tokens and mining engines</h2>
+          <p data-i18n="rwa_desc">Scope of work for RWA tokenization, token issuance and proof-of-work pool infrastructure.</p>
+        </div>
+        <h3 class="sub reveal" data-i18n="rw_h">RWA tokenization, end to end</h3>
+        <ol class="steps">
+          <li class="step reveal"><h3 data-i18n="rw_0">Asset and legal wrapper</h3><p data-i18n="rw_0_d">Title, valuation and the entity (SPV) whose claim the token represents. Counsel signs off per jurisdiction.</p></li>
+          <li class="step reveal"><h3 data-i18n="rw_1">Token standard</h3><p data-i18n="rw_1_d">ERC-3643 for permissioned securities, ERC-4626 for yield vaults, ERC-20 for utility, ERC-1155 for fractions.</p></li>
+          <li class="step reveal"><h3 data-i18n="rw_2">Identity and compliance</h3><p data-i18n="rw_2_d">KYC and AML claims checked inside the transfer function, plus freeze, recovery and holder limits.</p></li>
+          <li class="step reveal"><h3 data-i18n="rw_3">Custody and keys</h3><p data-i18n="rw_3_d">MPC or HSM signing, multisig treasury, timelocks and separated issuer, agent and admin roles.</p></li>
+          <li class="step reveal"><h3 data-i18n="rw_4">Oracles and proof of reserve</h3><p data-i18n="rw_4_d">Signed valuation and reserve attestations. Minting stops when the feed is stale or reserves fall short.</p></li>
+          <li class="step reveal"><h3 data-i18n="rw_5">Issue, service, redeem</h3><p data-i18n="rw_5_d">Primary issuance, distributions by snapshot, burn on redemption and daily reconciliation of chain and ledger.</p></li>
+        </ol>
+        <div class="brief-grid wide">
+          <article class="brief reveal"><h3 data-i18n="ch_0">Token and coin engineering</h3><p data-i18n="ch_0_d">Supply schedule, vesting, fees and governance. For a separate chain: consensus choice, genesis, difficulty retarget, node, wallet, explorer and seed peers.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ch_1">Applied cryptography</h3><p data-i18n="ch_1_d">Hash functions, Merkle commitments, ECDSA and Ed25519 signatures, HD key derivation (BIP-32, BIP-39), threshold signing and zero-knowledge proofs.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ch_2">Mining pool core</h3><p data-i18n="ch_2_d">Builds block templates from a full node, serves jobs over Stratum V1 and V2, splits extranonce space, adjusts share difficulty per worker (vardiff) and validates every share.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ch_3">Rewards and payout</h3><p data-i18n="ch_3_d">PPLNS, PPS+ or FPPS accounting on an append-only ledger, orphan handling, coinbase maturity, batched payouts and a statement each miner can verify.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ch_4">Pool resilience</h3><p data-i18n="ch_4_d">Regional Stratum endpoints, DDoS protection, duplicate and stale share rejection, and detection of block withholding.</p></article>
+          <article class="brief reveal"><h3 data-i18n="ch_5">Contract assurance</h3><p data-i18n="ch_5_d">Invariant and fuzz tests, static analysis, an upgrade policy, an independent audit before mainnet and live monitoring after it.</p></article>
+        </div>
+        <p class="fine" data-i18n="rw_note">Token issuance and mining are regulated differently in each country. Legal review is part of the plan, and nothing here is an investment offer.</p>
       </div>
     </section>
 
@@ -299,23 +367,23 @@
               <span data-i18n="exp_0_period">2020 - Present</span>
               <strong data-i18n="exp_0_company">Freelance and IODECK studio</strong>
             </div>
-            <h3 data-i18n="exp_0_role">DevOps Engineer and System Designer</h3>
+            <h3 data-i18n="exp_0_role">Systems and Security Architect</h3>
             <ul class="exp-points">
-              <li data-i18n="exp_0_p1">Designed multi-stage CI/CD pipelines with quality gates, rollback and audit trails.</li>
-              <li data-i18n="exp_0_p2">Built and hardened container platforms with policy enforcement, runtime controls and image scanning.</li>
-              <li data-i18n="exp_0_p3">Set up metrics, logs and alerts so failures are seen and fixed sooner.</li>
-              <li data-i18n="exp_0_p4">Automated infrastructure with Terraform and Ansible across bare metal, VPS and managed cloud.</li>
+              <li data-i18n="exp_0_p1">Design systems end to end: requirements, architecture, data flow, security controls, delivery and handover.</li>
+              <li data-i18n="exp_0_p2">Build and harden container platforms with policy enforcement, runtime controls and image scanning.</li>
+              <li data-i18n="exp_0_p3">Run multi-stage CI/CD with quality gates, rollback and audit trails, and infrastructure in Terraform and Ansible.</li>
+              <li data-i18n="exp_0_p4">Set up metrics, logs and alerts so failures are seen and fixed sooner.</li>
               <li data-i18n="exp_0_p5">Delivered more than 25 client sites, from clinics and repair centres to stores and logistics companies.</li>
-              <li data-i18n="exp_0_p6">Built ARX AI, n8n automations, Telegram bots and AI agents that answer from maintained knowledge bases.</li>
+              <li data-i18n="exp_0_p6">Built ARX, n8n automations, Telegram bots and AI agents that answer from maintained knowledge bases.</li>
             </ul>
           </article>
           <article class="timeline-card reveal">
             <div class="timeline-meta">
-              <span data-i18n="exp_1_period">May 2023 - Present</span>
+              <span data-i18n="exp_1_period">May 2023 - 2024</span>
               <strong data-i18n="exp_1_company">ParsPack</strong>
             </div>
             <h3 data-i18n="exp_1_role">Infrastructure Technical Support</h3>
-            <p data-i18n="exp_1_text">PARSPACK (ABRHA), Tehran, Iran - technical support for infrastructure services and cloud operations.</p>
+            <p data-i18n="exp_1_text">Technical support for infrastructure and cloud services at ParsPack (Abrha), Tehran.</p>
           </article>
           <article class="timeline-card reveal delay-1">
             <div class="timeline-meta">
@@ -436,6 +504,32 @@
           <p data-i18n="portfolio_desc">Platforms, websites and applications designed and delivered.</p>
         </div>
         <!-- projects -->
+          <div class="arx reveal" id="arx-agent">
+            <div class="arx-top">
+              <button type="button" class="arx-shot" data-img="images/full-arxagent.webp" data-label="ARX Agent">
+                <img src="images/full-arxagent.webp" alt="ARX Agent workspace" width="1440" height="900" loading="lazy" decoding="async" />
+              </button>
+              <div class="arx-copy">
+                <h3 data-i18n="arx_agent_t">ARX Agent</h3>
+                <p data-i18n="arx_agent_d">A camera-first workspace in the browser. Point, pinch or speak, and work with live maps, drawings, engineering and science tools on one screen.</p>
+                <div class="arx-links"><a class="btn btn-accent" href="https://arx-agent.vercel.app" target="_blank" rel="noopener" data-i18n="arx_agent_btn">Open ARX Agent</a></div>
+              </div>
+            </div>
+            <ul class="tool-list">
+              <li><i class="bi bi-hand-index-thumb" aria-hidden="true"></i><strong data-i18n="at_0">Hand and gaze control</strong><span data-i18n="at_0_d">Point, pinch, drag or look to click. Tracking stays in your browser.</span></li>
+              <li><i class="bi bi-globe-americas" aria-hidden="true"></i><strong data-i18n="at_1">Live world map</strong><span data-i18n="at_1_d">Flights, earthquakes and natural events on a 3D globe.</span></li>
+              <li><i class="bi bi-stars" aria-hidden="true"></i><strong data-i18n="at_2">Cosmos</strong><span data-i18n="at_2_d">A sky you turn and explore with your hands.</span></li>
+              <li><i class="bi bi-rulers" aria-hidden="true"></i><strong data-i18n="at_3">Engineering board</strong><span data-i18n="at_3_d">Blueprints, shapes and measurements in 3D.</span></li>
+              <li><i class="bi bi-box" aria-hidden="true"></i><strong data-i18n="at_4">Craft studio</strong><span data-i18n="at_4_d">Turns drawings into 3D models for Blender.</span></li>
+              <li><i class="bi bi-person-bounding-box" aria-hidden="true"></i><strong data-i18n="at_5">Glass X-Ray</strong><span data-i18n="at_5_d">Interactive 3D anatomy for learning.</span></li>
+              <li><i class="bi bi-sliders" aria-hidden="true"></i><strong data-i18n="at_6">ARX Control</strong><span data-i18n="at_6_d">Control-room screens built from widgets.</span></li>
+              <li><i class="bi bi-share" aria-hidden="true"></i><strong data-i18n="at_7">Knowledge graph</strong><span data-i18n="at_7_d">Notes and sources shown as a map of links.</span></li>
+              <li><i class="bi bi-activity" aria-hidden="true"></i><strong data-i18n="at_8">MindLab</strong><span data-i18n="at_8_d">Experiments for focus and thinking.</span></li>
+              <li><i class="bi bi-graph-up" aria-hidden="true"></i><strong data-i18n="at_9">Market terminal</strong><span data-i18n="at_9_d">Prices and research tools in one panel.</span></li>
+              <li><i class="bi bi-mic" aria-hidden="true"></i><strong data-i18n="at_10">Voice and chat</strong><span data-i18n="at_10_d">Persian voice commands and an agent that uses the tools.</span></li>
+              <li><i class="bi bi-person-badge" aria-hidden="true"></i><strong data-i18n="at_11">Live avatar</strong><span data-i18n="at_11_d">Portrait effects and background blur from the camera.</span></li>
+            </ul>
+          </div>
           <div class="arx reveal" id="arx">
             <div class="arx-top">
           <button type="button" class="arx-shot" data-img="images/arx-eye.webp" data-label="ARX">
@@ -443,13 +537,12 @@
                 <span data-i18n="arx_eye">God's Eye: live flights, earthquakes and natural events</span>
               </button>
           <div class="arx-copy">
-                <h3>ARX</h3>
-                <p data-i18n="arx_desc">An AI workspace you run with your hands. The camera reads gestures and gaze, and one screen holds a live globe, a drawing board, engineering tools and an agent.</p>
+                <h3>ARX AI</h3>
+                <p data-i18n="arx_desc">ARX AI is an agent workspace for desktop and web. It plans, uses tools, checks its own work and keeps a record of what it did.</p>
                 <p class="arx-note" data-i18n="arx_note">Runs on your own computer. Hand and face tracking stay in the browser.</p>
-                <p data-i18n="arx_ai_desc">ARX AI is the desktop app for coding agents that carries these screens.</p>
+                <p data-i18n="arx_ai_desc">The screens below are ARX modules: live globe, anatomy, engineering and science.</p>
                 <div class="arx-links">
                   <a class="btn btn-accent" href="https://arxai.vercel.app" target="_blank" rel="noopener">ARX AI · arxai.vercel.app</a>
-                  <a class="btn-metal" href="https://os.arxproman.com" target="_blank" rel="noopener">ARX OS · os.arxproman.com</a>
                 </div>
               </div>
             </div>
@@ -492,7 +585,7 @@
             <div class="portfolio-info">
               <strong>Vala Hamrah</strong>
               <p data-i18n="pf_valahamrah">Marketplace for buying and selling premium SIM numbers.</p>
-              <div class="portfolio-links"><a href="https://valahamrah.com" target="_blank" rel="noopener">valahamrah.com</a><a href="https://valahamrah-web.vercel.app" target="_blank" rel="noopener">valahamrah-web.vercel.app</a></div>
+              <div class="portfolio-links"><a href="https://valahamrah.com" target="_blank" rel="noopener">valahamrah.com</a></div>
             </div>
           </article>
           <article class="portfolio-card reveal delay-2" data-url="https://baharsystem.com" data-img="images/full-baharsystem.webp" data-label="Bahar System">
@@ -517,17 +610,7 @@
               <div class="portfolio-links"><a href="https://bahartamir.com" target="_blank" rel="noopener">bahartamir.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-img="images/full-baharaudio.png" data-label="BaharAudio">
-            <div class="portfolio-thumb">
-              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">baharaudio</span></div>
-              <div class="portfolio-preview"><img src="images/preview-baharaudio.png" alt="BaharAudio" loading="lazy" decoding="async" /></div>
-            </div>
-            <div class="portfolio-info">
-              <strong>BaharAudio</strong>
-              <p data-i18n="pf_baharaudio">Car audio and video.</p>
-            </div>
-          </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://zabtava.com" data-img="images/full-zabtava.webp" data-label="Zabt Ava">
+          <article class="portfolio-card reveal delay-1" data-url="https://zabtava.com" data-img="images/full-zabtava.webp" data-label="Zabt Ava">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">zabtava.com</span></div>
               <div class="portfolio-preview"><img src="images/preview-zabtava.webp" alt="Zabt Ava" loading="lazy" decoding="async" /></div>
@@ -538,17 +621,51 @@
               <div class="portfolio-links"><a href="https://zabtava.com" target="_blank" rel="noopener">zabtava.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-label="Nebula">
+          <article class="portfolio-card reveal delay-2" data-url="https://tamir-zabt-monitor.com" data-img="images/full-tamirmonitor.webp" data-label="Tamir Zabt Monitor">
             <div class="portfolio-thumb">
-              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">nebula</span></div>
-              <div class="portfolio-preview"><div class="portfolio-fallback"><i class="bi bi-stars"></i></div></div>
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">tamir-zabt-monitor.com</span></div>
+              <div class="portfolio-preview"><img src="images/preview-tamirmonitor.webp" alt="Tamir Zabt Monitor" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="portfolio-info">
+              <strong>Tamir Zabt Monitor</strong>
+              <p data-i18n="pf_tamirmonitor">Car audio journal: buying guides, comparisons and repair knowledge.</p>
+              <div class="portfolio-links"><a href="https://tamir-zabt-monitor.com" target="_blank" rel="noopener">tamir-zabt-monitor.com</a></div>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" data-url="https://nebula-classic.vercel.app" data-img="images/full-nebulaclassic.webp" data-label="Nebula Classic">
+            <div class="portfolio-thumb">
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">nebula-classic.vercel.app</span></div>
+              <div class="portfolio-preview"><img src="images/preview-nebulaclassic.webp" alt="Nebula Classic" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="portfolio-info">
+              <strong>Nebula Classic</strong>
+              <p data-i18n="pf_nebulaclassic">A knowledge universe in 3D. Every star is a real source, and the chat answers from it.</p>
+              <div class="portfolio-links"><a href="https://nebula-classic.vercel.app" target="_blank" rel="noopener">nebula-classic.vercel.app</a></div>
+            </div>
+          </article>
+          <article class="portfolio-card reveal delay-1" data-url="https://nebula-mod.vercel.app" data-img="images/full-nebulamod.webp" data-label="Nebula">
+            <div class="portfolio-thumb">
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">nebula-mod.vercel.app</span></div>
+              <div class="portfolio-preview"><img src="images/preview-nebulamod.webp" alt="Nebula" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Nebula</strong>
-              <p data-i18n="pf_nebula">Knowledge and language models: answers that come from a maintained vault. Links are on the way.</p>
+              <p data-i18n="pf_nebulamod">The open atlas edition of Nebula, with guided paths through AI courses.</p>
+              <div class="portfolio-links"><a href="https://nebula-mod.vercel.app" target="_blank" rel="noopener">nebula-mod.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://io-deck-evolution.vercel.app" data-img="images/full-iodeckevolution.webp" data-label="IODECK Evolution">
+          <article class="portfolio-card reveal delay-2" data-url="https://globe-site-pink.vercel.app" data-img="images/full-globe.webp" data-label="IODECK Globe">
+            <div class="portfolio-thumb">
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">globe-site-pink.vercel.app</span></div>
+              <div class="portfolio-preview"><img src="images/preview-globe.webp" alt="IODECK Globe" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="portfolio-info">
+              <strong>IODECK Globe</strong>
+              <p data-i18n="pf_globe">More than 700 linked notes on a globe you can search and turn.</p>
+              <div class="portfolio-links"><a href="https://globe-site-pink.vercel.app" target="_blank" rel="noopener">globe-site-pink.vercel.app</a></div>
+            </div>
+          </article>
+          <article class="portfolio-card reveal" data-url="https://io-deck-evolution.vercel.app" data-img="images/full-iodeckevolution.webp" data-label="IODECK Evolution">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">io-deck-evolution.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-iodeckevolution.webp" alt="IODECK Evolution" loading="lazy" decoding="async" /></div>
@@ -559,7 +676,7 @@
               <div class="portfolio-links"><a href="https://io-deck-evolution.vercel.app" target="_blank" rel="noopener">io-deck-evolution.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://iodeck-knowledge.vercel.app" data-img="images/full-knowledge.webp" data-label="IODECK Knowledge Atlas">
+          <article class="portfolio-card reveal delay-1" data-url="https://iodeck-knowledge.vercel.app" data-img="images/full-knowledge.webp" data-label="IODECK Knowledge Atlas">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">iodeck-knowledge.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-knowledge.webp" alt="IODECK Knowledge Atlas" loading="lazy" decoding="async" /></div>
@@ -570,10 +687,10 @@
               <div class="portfolio-links"><a href="https://iodeck-knowledge.vercel.app" target="_blank" rel="noopener">iodeck-knowledge.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://iodeck.ir" data-img="images/full-iodeck.png" data-label="IODECK">
+          <article class="portfolio-card reveal delay-2" data-url="https://iodeck.ir" data-img="images/full-iodeck.webp" data-label="IODECK">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">iodeck.ir</span></div>
-              <div class="portfolio-preview"><img src="images/preview-iodeck.png" alt="IODECK" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-iodeck.webp" alt="IODECK" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>IODECK</strong>
@@ -581,18 +698,18 @@
               <div class="portfolio-links"><a href="https://iodeck.ir" target="_blank" rel="noopener">iodeck.ir</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://trade-lab-terminal.vercel.app" data-img="images/full-tradelab.webp" data-label="TradeLab">
+          <article class="portfolio-card reveal" data-url="https://trade-lab-terminal.vercel.app/console.html" data-img="images/full-tradelab.webp" data-label="TradeLab">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">trade-lab-terminal.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-tradelab.webp" alt="TradeLab" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>TradeLab</strong>
-              <p data-i18n="pf_tradelab">Charts, indicators and a research desk for traders.</p>
-              <div class="portfolio-links"><a href="https://trade-lab-terminal.vercel.app" target="_blank" rel="noopener">trade-lab-terminal.vercel.app</a></div>
+              <p data-i18n="pf_tradelab">Market terminal built from live widgets: charts, watchlist, technical rating, news and a trade journal.</p>
+              <div class="portfolio-links"><a href="https://trade-lab-terminal.vercel.app/console.html" target="_blank" rel="noopener">trade-lab-terminal.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://samanjb.com" data-img="images/full-samanjb.webp" data-label="Saman Jahanbakhsh">
+          <article class="portfolio-card reveal delay-1" data-url="https://samanjb.com" data-img="images/full-samanjb.webp" data-label="Saman Jahanbakhsh">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">samanjb.com</span></div>
               <div class="portfolio-preview"><img src="images/preview-samanjb.webp" alt="Saman Jahanbakhsh" loading="lazy" decoding="async" /></div>
@@ -600,13 +717,13 @@
             <div class="portfolio-info">
               <strong>Saman Jahanbakhsh</strong>
               <p data-i18n="pf_samanjb">Portfolio of a painter, illustrator and designer.</p>
-              <div class="portfolio-links"><a href="https://samanjb.com" target="_blank" rel="noopener">samanjb.com</a><a href="https://samanjb-portfolio.vercel.app" target="_blank" rel="noopener">samanjb-portfolio.vercel.app</a></div>
+              <div class="portfolio-links"><a href="https://samanjb.com" target="_blank" rel="noopener">samanjb.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://drkimiah.ir" data-img="images/full-drkimiah.png" data-label="Dr Kimia Habibi">
+          <article class="portfolio-card reveal delay-2" data-url="https://drkimiah.ir" data-img="images/full-drkimiah.webp" data-label="Dr Kimia Habibi">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">drkimiah.ir</span></div>
-              <div class="portfolio-preview"><img src="images/preview-drkimiah.png" alt="Dr Kimia Habibi" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-drkimiah.webp" alt="Dr Kimia Habibi" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Dr Kimia Habibi</strong>
@@ -614,7 +731,7 @@
               <div class="portfolio-links"><a href="https://drkimiah.ir" target="_blank" rel="noopener">drkimiah.ir</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://drmehrani.ir" data-img="images/full-drmehrani.webp" data-label="Dr Abolghasem Mehrani">
+          <article class="portfolio-card reveal" data-url="https://drmehrani.ir" data-img="images/full-drmehrani.webp" data-label="Dr Abolghasem Mehrani">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">drmehrani.ir</span></div>
               <div class="portfolio-preview"><img src="images/preview-drmehrani.webp" alt="Dr Abolghasem Mehrani" loading="lazy" decoding="async" /></div>
@@ -625,7 +742,7 @@
               <div class="portfolio-links"><a href="https://drmehrani.ir" target="_blank" rel="noopener">drmehrani.ir</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://drsam-roan.vercel.app" data-img="images/full-drsam.webp" data-label="Dr. Picasso">
+          <article class="portfolio-card reveal delay-1" data-url="https://drsam-roan.vercel.app" data-img="images/full-drsam.webp" data-label="Dr. Picasso">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">drsam-roan.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-drsam.webp" alt="Dr. Picasso" loading="lazy" decoding="async" /></div>
@@ -636,7 +753,7 @@
               <div class="portfolio-links"><a href="https://drsam-roan.vercel.app" target="_blank" rel="noopener">drsam-roan.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://soeaunigovir.vercel.app" data-img="images/full-soea.webp" data-label="SOEA Laboratory">
+          <article class="portfolio-card reveal delay-2" data-url="https://soeaunigovir.vercel.app" data-img="images/full-soea.webp" data-label="SOEA Laboratory">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">soeaunigovir.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-soea.webp" alt="SOEA Laboratory" loading="lazy" decoding="async" /></div>
@@ -647,7 +764,7 @@
               <div class="portfolio-links"><a href="https://soeaunigovir.vercel.app" target="_blank" rel="noopener">soeaunigovir.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://faran-mu.vercel.app" data-img="images/full-faran.webp" data-label="Faran Digital University">
+          <article class="portfolio-card reveal" data-url="https://faran-mu.vercel.app" data-img="images/full-faran.webp" data-label="Faran Digital University">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">faran-mu.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-faran.webp" alt="Faran Digital University" loading="lazy" decoding="async" /></div>
@@ -658,7 +775,7 @@
               <div class="portfolio-links"><a href="https://faran-mu.vercel.app" target="_blank" rel="noopener">faran-mu.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://dr-soleimani-evaluator.vercel.app" data-img="images/full-soleimani.webp" data-label="Dr Soleimani Evaluator">
+          <article class="portfolio-card reveal delay-1" data-url="https://dr-soleimani-evaluator.vercel.app" data-img="images/full-soleimani.webp" data-label="Dr Soleimani Evaluator">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">dr-soleimani-evaluator.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-soleimani.webp" alt="Dr Soleimani Evaluator" loading="lazy" decoding="async" /></div>
@@ -669,7 +786,7 @@
               <div class="portfolio-links"><a href="https://dr-soleimani-evaluator.vercel.app" target="_blank" rel="noopener">dr-soleimani-evaluator.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://tahabarbershop.vercel.app" data-img="images/full-tahabarber.webp" data-label="Taha Barbershop">
+          <article class="portfolio-card reveal delay-2" data-url="https://tahabarbershop.vercel.app" data-img="images/full-tahabarber.webp" data-label="Taha Barbershop">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">tahabarbershop.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-tahabarber.webp" alt="Taha Barbershop" loading="lazy" decoding="async" /></div>
@@ -680,7 +797,7 @@
               <div class="portfolio-links"><a href="https://tahabarbershop.vercel.app" target="_blank" rel="noopener">tahabarbershop.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://malavan.ir" data-img="images/full-malavan.webp" data-label="Malavan Bandar Anzali">
+          <article class="portfolio-card reveal" data-url="https://malavan.ir" data-img="images/full-malavan.webp" data-label="Malavan Bandar Anzali">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">malavan.ir</span></div>
               <div class="portfolio-preview"><img src="images/preview-malavan.webp" alt="Malavan Bandar Anzali" loading="lazy" decoding="async" /></div>
@@ -691,7 +808,7 @@
               <div class="portfolio-links"><a href="https://malavan.ir" target="_blank" rel="noopener">malavan.ir</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://tehransuzuki.ir" data-img="images/full-tehransuzuki.png" data-label="Tehran Suzuki">
+          <article class="portfolio-card reveal delay-1" data-img="images/full-tehransuzuki.png" data-label="Tehran Suzuki">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">tehransuzuki.ir</span></div>
               <div class="portfolio-preview"><img src="images/preview-tehransuzuki.png" alt="Tehran Suzuki" loading="lazy" decoding="async" /></div>
@@ -699,10 +816,9 @@
             <div class="portfolio-info">
               <strong>Tehran Suzuki</strong>
               <p data-i18n="pf_tehransuzuki">Suzuki Vitara and Grand Vitara service centre.</p>
-              <div class="portfolio-links"><a href="https://tehransuzuki.ir" target="_blank" rel="noopener">tehransuzuki.ir</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://surinsf.com" data-img="images/full-surinsf.webp" data-label="Surin Sanat Farzan">
+          <article class="portfolio-card reveal delay-2" data-url="https://surinsf.com" data-img="images/full-surinsf.webp" data-label="Surin Sanat Farzan">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">surinsf.com</span></div>
               <div class="portfolio-preview"><img src="images/preview-surinsf.webp" alt="Surin Sanat Farzan" loading="lazy" decoding="async" /></div>
@@ -713,10 +829,10 @@
               <div class="portfolio-links"><a href="https://surinsf.com" target="_blank" rel="noopener">surinsf.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://alefparvaz.com" data-img="images/full-alefparvaz.png" data-label="Alef Parvaz">
+          <article class="portfolio-card reveal" data-url="https://alefparvaz.com" data-img="images/full-alefparvaz.webp" data-label="Alef Parvaz">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">alefparvaz.com</span></div>
-              <div class="portfolio-preview"><img src="images/preview-alefparvaz.png" alt="Alef Parvaz" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-alefparvaz.webp" alt="Alef Parvaz" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Alef Parvaz</strong>
@@ -724,10 +840,10 @@
               <div class="portfolio-links"><a href="https://alefparvaz.com" target="_blank" rel="noopener">alefparvaz.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://kurtviana.com" data-img="images/full-kurtviana.png" data-label="Kurt Viana Transportes">
+          <article class="portfolio-card reveal delay-1" data-url="https://kurtviana.com" data-img="images/full-kurtviana.webp" data-label="Kurt Viana Transportes">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">kurtviana.com</span></div>
-              <div class="portfolio-preview"><img src="images/preview-kurtviana.png" alt="Kurt Viana Transportes" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-kurtviana.webp" alt="Kurt Viana Transportes" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Kurt Viana Transportes</strong>
@@ -735,7 +851,7 @@
               <div class="portfolio-links"><a href="https://kurtviana.com" target="_blank" rel="noopener">kurtviana.com</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://pyar-phi.vercel.app" data-img="images/full-panahyar.png" data-label="Panahyar">
+          <article class="portfolio-card reveal delay-2" data-url="https://pyar-phi.vercel.app" data-img="images/full-panahyar.png" data-label="Panahyar">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">pyar-phi.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-panahyar.png" alt="Panahyar" loading="lazy" decoding="async" /></div>
@@ -746,10 +862,10 @@
               <div class="portfolio-links"><a href="https://pyar-phi.vercel.app" target="_blank" rel="noopener">pyar-phi.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-1" data-url="https://dashyar.vercel.app" data-img="images/full-balerion.png" data-label="Balerion">
+          <article class="portfolio-card reveal" data-url="https://dashyar.vercel.app" data-img="images/full-balerion.webp" data-label="Balerion">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">dashyar.vercel.app</span></div>
-              <div class="portfolio-preview"><img src="images/preview-balerion.png" alt="Balerion" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-balerion.webp" alt="Balerion" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Balerion</strong>
@@ -757,10 +873,10 @@
               <div class="portfolio-links"><a href="https://dashyar.vercel.app" target="_blank" rel="noopener">dashyar.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal delay-2" data-url="https://vermitor.vercel.app" data-img="images/full-dreamfyre.png" data-label="Dreamfyre">
+          <article class="portfolio-card reveal delay-1" data-url="https://vermitor.vercel.app" data-img="images/full-dreamfyre.webp" data-label="Dreamfyre">
             <div class="portfolio-thumb">
               <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">vermitor.vercel.app</span></div>
-              <div class="portfolio-preview"><img src="images/preview-dreamfyre.png" alt="Dreamfyre" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-preview"><img src="images/preview-dreamfyre.webp" alt="Dreamfyre" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Dreamfyre</strong>
@@ -768,15 +884,15 @@
               <div class="portfolio-links"><a href="https://vermitor.vercel.app" target="_blank" rel="noopener">vermitor.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://maddixtools.vercel.app" data-img="images/full-maddixtools.png" data-label="Maddix Tools">
+          <article class="portfolio-card reveal" data-url="https://whisker-site.vercel.app" data-img="images/full-whisker.webp" data-label="Whisker">
             <div class="portfolio-thumb">
-              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">maddixtools.vercel.app</span></div>
-              <div class="portfolio-preview"><img src="images/preview-maddixtools.png" alt="Maddix Tools" loading="lazy" decoding="async" /></div>
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">whisker-site.vercel.app</span></div>
+              <div class="portfolio-preview"><img src="images/preview-whisker.webp" alt="Whisker" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
-              <strong>Maddix Tools</strong>
-              <p data-i18n="pf_maddixtools">A small toolbox for IP and domain checks.</p>
-              <div class="portfolio-links"><a href="https://maddixtools.vercel.app" target="_blank" rel="noopener">maddixtools.vercel.app</a></div>
+              <strong>Whisker</strong>
+              <p data-i18n="pf_whisker">Self-hosted live chat and CRM in Persian and English, built on Chatwoot.</p>
+              <div class="portfolio-links"><a href="https://whisker-site.vercel.app" target="_blank" rel="noopener">whisker-site.vercel.app</a></div>
             </div>
           </article>
         </div>

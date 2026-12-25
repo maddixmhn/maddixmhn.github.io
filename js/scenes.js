@@ -1,7 +1,5 @@
-/* Background 3D scenes (three.js r128, global THREE).
- *   light theme -> ringed planet on blue
- *   dark theme  -> live globe and a lit block core on black
- * One renderer is shared; changing theme disposes the old scene first. */
+/* Background 3D scenes (three.js r128, global THREE). One renderer is shared;
+ * changing theme disposes the old scene first. The list is SCENES, below. */
 (function () {
   "use strict";
 
@@ -361,42 +359,6 @@
     };
   }
 
-  function darkScene(q) {
-    const dot = dotTexture();
-    const globe = globeScene(q, dot), core = coreScene(q, dot);
-    const left = document.getElementById("gateWork"), right = document.getElementById("gateArx");
-
-    // Draw one scene inside the on-screen box of a hero panel.
-    function drawPanel(renderer, el, part, W, H, dt, t, view) {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      if (r.width < 2 || r.bottom <= 0 || r.top >= H || r.right <= 0 || r.left >= W) return;
-      part.update(dt, t, r.width, r.height, view, true);
-      renderer.setViewport(r.left, H - r.bottom, r.width, r.height);
-      renderer.setScissor(r.left, H - r.bottom, r.width, r.height);
-      renderer.render(part.scene, part.camera);
-    }
-    return {
-      render(renderer, w, h, dt, t, view) {
-        const gate = left ? left.parentElement.getBoundingClientRect() : { bottom: 0 };
-        renderer.setScissorTest(true);
-        if (gate.bottom < h) { // page below the split hero
-          renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
-          globe.update(gate.bottom <= 0 ? dt : 0, t, w, h, view, false);
-          renderer.render(globe.scene, globe.camera);
-        }
-        if (gate.bottom > 0) {
-          renderer.autoClear = true;
-          drawPanel(renderer, left, globe, w, h, dt, t, view);
-          drawPanel(renderer, right, core, w, h, dt, t, view);
-        }
-        renderer.setScissorTest(false);
-        renderer.setViewport(0, 0, w, h);
-      },
-      scenes: [globe.scene, core.scene]
-    };
-  }
-
   /* ---------- one full-screen scene per theme ---------- */
   function fullScreen(part) {
     return {
@@ -474,8 +436,122 @@
     };
   }
 
+  /* ---------- github theme: ringed planet inside a colour cloud ---------- */
+  function galaxyScene(q) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    const dot = dotTexture(), root = new THREE.Group(), c = new THREE.Color();
+    root.rotation.x = 0.3; scene.add(root);
+
+    const bands = canvasTexture(256, 128, (g, w, h) => {
+      for (let y = 0; y < h; y++) {
+        const v = 60 + Math.sin(y * 0.25) * 25 + Math.sin(y * 0.6) * 12 + Math.sin(y * 1.3) * 6;
+        g.fillStyle = `rgb(${(140 + v) | 0},${(100 + v) | 0},${(60 + v * 0.6) | 0})`; g.fillRect(0, y, w, 1);
+      }
+    });
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 48), new THREE.MeshStandardMaterial({ map: bands, roughness: 0.8, metalness: 0.1 }));
+    root.add(planet, atmosphere(1.09, 0xe8c88a, 1.8, 0.7));
+    [[1.3, 2.8, 0xc8a87a, 0.34], [1.5, 3.2, 0xb8956a, 0.18], [3, 3.8, 0xa08060, 0.08]].forEach(([a, b, color, opacity]) => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(a, b, 96), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2; root.add(ring);
+    });
+
+    const points = (n, size, opacity, place) => {
+      const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { pos.set(place(i / n), i * 3); col.set([c.r, c.g, c.b], i * 3); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      return new THREE.Points(geo, new THREE.PointsMaterial({ size, map: dot, vertexColors: true, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
+    };
+    const stops = [0xffcc66, 0xdd88ff, 0x5588ff, 0x44ddcc].map((x) => new THREE.Color(x));
+    const cloud = points(q.low ? 4500 : 14000, q.low ? 0.075 : 0.055, 0.85, () => {
+      const f = Math.pow(Math.random(), 0.9), r = f * 4.5, a = Math.random() * TAU, k = Math.min(2.999, f * 3);
+      c.copy(stops[k | 0]).lerp(stops[(k | 0) + 1], k % 1).multiplyScalar(rand(0.7, 1));
+      return [Math.cos(a) * r, rand(-0.2, 0.2) * (1 + r * 0.2), Math.sin(a) * r];
+    });
+    const orbs = points(q.low ? 300 : 900, 0.07, 0.45, (k) => {
+      const a = Math.random() * TAU, r = rand(3, 13);
+      c.setHSL((k * 0.8 + 0.55) % 1, 0.8, rand(0.5, 0.8));
+      return [Math.cos(a) * r, rand(-4, 4), Math.sin(a) * r];
+    });
+    const stars = starField(q.low ? 700 : 2400, 14, 50, [0xffffff, 0xffd999, 0x99ccff, 0xd999ff], 0.1, 0.7, dot);
+    root.add(cloud); scene.add(orbs, stars);
+    const moons = Array.from({ length: 8 }, (_, i) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(rand(0.04, 0.1), 12, 12), new THREE.MeshStandardMaterial({ color: 0xcdb08a }));
+      root.add(m); return { m, r: rand(1.6, 3.6), w: rand(0.1, 0.35), a: i * 0.9, y: rand(-0.1, 0.1) };
+    });
+    const sun = new THREE.DirectionalLight(0xffeedd, 1.7); sun.position.set(5, 4, 5);
+    scene.add(sun, new THREE.AmbientLight(0x443a5a, 0.9));
+
+    return {
+      scene, camera,
+      update(dt, t, w, h, view) {
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        camera.position.set(view.mx * 0.6, 1.1 + view.my * 0.4, 9 * Math.max(1, 0.85 / camera.aspect)); camera.lookAt(0, 0, 0);
+        const wide = Math.min(1, w / 1100);
+        root.position.set((view.rtl ? -1 : 1) * view.scroll * 3.2 * wide, 0.6 - view.scroll * 0.6, 0);
+        root.rotation.z = 0.12; planet.rotation.y += dt * 0.12; cloud.rotation.y += dt * 0.05; orbs.rotation.y += dt * 0.012; stars.rotation.y += dt * 0.004;
+        moons.forEach((o) => o.m.position.set(Math.cos(o.a + t * o.w) * o.r, o.y, Math.sin(o.a + t * o.w) * o.r));
+      }
+    };
+  }
+
+  /* ---------- shader skies: one triangle, drawn at low resolution ---------- */
+  const NOISE = `precision highp float; uniform vec2 uSize; uniform float uTime; uniform vec2 uMouse;
+    float pm(float x){ return mod((x*34.0+1.0)*x, 289.0); }  // whole numbers only: exact on every GPU
+    float h(vec2 p){ p = mod(p, 289.0); return fract(pm(pm(p.x)+p.y)/41.0); }
+    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+    float fbm(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*n(p); p=p*1.9+vec2(1.7,9.2); a*=0.48; } return v; }
+    float star(vec2 uv, float s, float cut){ vec2 g=uv*s, i=floor(g), f=fract(g)-0.5; float r=h(i); vec2 o=(vec2(h(i+3.0),h(i+7.0))-0.5)*0.6;
+      return step(cut,r) * smoothstep(0.09,0.0,length(f-o)) * (0.65+0.35*sin(uTime*1.5+r*40.0)); }`;
+  // Vala Hamrah colours: navy space, blue gas, gold dust.
+  const NEBULA = NOISE + `void main(){
+    vec2 uv=(gl_FragCoord.xy-0.5*uSize)/uSize.y + uMouse*0.03; float t=uTime*0.02;
+    vec2 q=vec2(fbm(uv*1.3+t),fbm(uv*1.3-t+4.0)); vec2 r=vec2(fbm(uv*1.2+1.6*q+vec2(1.7,9.2)+t),fbm(uv*1.2+1.6*q+vec2(8.3,2.8)));
+    float gas=fbm(uv*1.4+1.5*r);
+    vec3 col=mix(vec3(0.008,0.014,0.045),vec3(0.03,0.13,0.36),smoothstep(0.3,0.75,gas));
+    col+=vec3(0.10,0.42,0.86)*pow(smoothstep(0.38,0.85,q.x*gas*2.1),1.6)*0.75;
+    col+=vec3(1.0,0.70,0.24)*pow(smoothstep(0.42,0.85,r.y*gas*2.0),2.0)*0.85;
+    col+=vec3(0.42,0.20,0.72)*smoothstep(0.45,0.9,r.x*q.y*2.4)*0.35;
+    col*=1.0-0.42*dot(uv,uv);
+    col+=vec3(0.85,0.92,1.0)*(star(uv,26.0,0.93)+star(uv+3.0,55.0,0.95)*0.7);
+    gl_FragColor=vec4(col,1.0); }`;
+  const AURORA = NOISE + `void main(){
+    vec2 uv=gl_FragCoord.xy/uSize, p=(gl_FragCoord.xy-0.5*uSize)/uSize.y; float t=uTime*0.06; vec3 col=mix(vec3(0.01,0.02,0.05),vec3(0.02,0.05,0.10),uv.y);
+    for(int i=0;i<3;i++){ float k=float(i); float y=0.60+0.10*k+0.24*(fbm(vec2(p.x*(0.9+0.3*k)+t*(1.0+k*0.4),k*5.0+t))-0.5);
+      float d=uv.y-y; float ray=0.55+0.45*n(vec2(p.x*(14.0+6.0*k)+t*3.0,k)); float band=smoothstep(-0.03,0.02,d)*exp(-max(d,0.0)*(4.2-0.6*k));
+      col+=mix(vec3(0.10,0.95,0.62),vec3(0.45,0.25,0.95),clamp(d*2.4+0.25*k,0.0,1.0))*band*ray*0.55; }
+    col+=vec3(0.9,0.95,1.0)*star(p,34.0,0.94)*0.8;
+    gl_FragColor=vec4(col,1.0); }`;
+  function skyScene(q, fragmentShader) {
+    const scene = new THREE.Scene(), camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const uniforms = { uSize: { value: new THREE.Vector2(1, 1) }, uTime: { value: 0 }, uMouse: { value: new THREE.Vector2() } };
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms, fragmentShader, vertexShader: "void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }", depthTest: false, depthWrite: false }));
+    mesh.frustumCulled = false; scene.add(mesh);
+    return {
+      ratio: q.low ? 0.6 : 0.75, scenes: [scene],
+      render(renderer, w, h, dt, t, view) {
+        renderer.getDrawingBufferSize(uniforms.uSize.value); uniforms.uTime.value = t;
+        uniforms.uMouse.value.x += (view.mx - uniforms.uMouse.value.x) * 0.04; uniforms.uMouse.value.y += (view.my + view.scroll * 3 - uniforms.uMouse.value.y) * 0.04;
+        renderer.render(scene, camera);
+      }
+    };
+  }
+
+  // The only list of 3D themes. "godseye" is a 2D canvas and lives in modern.js.
+  const SCENES = {
+    maddix: (q) => globeTheme(q),
+    arx: (q) => fullScreen(coreScene(q, dotTexture())),
+    nebula: (q) => skyScene(q, NEBULA),
+    github: (q) => fullScreen(galaxyScene(q)),
+    saturn: (q) => planetScene(q),
+    eye: (q) => fullScreen(eyeScene(q)),
+    aurora: (q) => skyScene(q, AURORA),
+    light: (q) => cubeTheme(q)
+  };
+
   /* ---------- lifecycle ---------- */
-  let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false;
+  let renderer = null, current = null, raf = 0, last = 0, time = 0, still = false, low = false, baseRatio = 1, themeName = "";
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
 
   function dispose(scenes) {
@@ -519,10 +595,11 @@
 
   function setTheme(theme) {
     if (!renderer) return;
+    themeName = theme;
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
-    const q = { low };
-    current = theme === "arx" ? fullScreen(coreScene(q, dotTexture())) : theme === "arxproman" ? null : theme === "light" ? globeTheme(q) : theme === "galaxy" ? planetScene(q) : theme === "eye" ? fullScreen(eyeScene(q)) : globeTheme(q);
+    current = SCENES[theme] ? SCENES[theme]({ low }) : null;
+    renderer.setPixelRatio(current && current.ratio || baseRatio);
     if (still) { time = 6; draw(performance.now()); setTimeout(() => draw(performance.now()), 900); }
   }
 
@@ -532,8 +609,12 @@
       low = !!opts.low; still = !!opts.still;
       try { renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true, powerPreference: "high-performance" }); }
       catch (e) { document.body.classList.add("no-webgl"); return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1 : 1.75));
+      baseRatio = Math.min(window.devicePixelRatio || 1, low ? 1.25 : 1.75);
+      renderer.setPixelRatio(baseRatio);
       host.appendChild(renderer.domElement);
+      // Phones drop the GPU context in the background: stop, then rebuild the scene.
+      renderer.domElement.addEventListener("webglcontextlost", (e) => { e.preventDefault(); cancelAnimationFrame(raf); });
+      renderer.domElement.addEventListener("webglcontextrestored", () => { setTheme(themeName); play(); });
       resize();
       setTheme(opts.theme);
       window.addEventListener("resize", resize);
