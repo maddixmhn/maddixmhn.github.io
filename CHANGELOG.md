@@ -2,6 +2,29 @@
 
 Auto-generated from conventional commits.
 
+### 2026-12-26
+
+Nine themes with a picker, new resume and services, ARX Agent tools, fresh portfolio
+Remove the ARXProman theme, BaharAudio and dead links. Add security, agent workflow and RWA sections in English and Persian.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-25
+
+chore: update repo stats
+
+### 2026-12-24
+
+chore: update repo stats
+
+### 2026-12-23
+
+chore: update repo stats
+
+### 2026-12-22
+
+chore: update changelog
+
 ### 2026-12-22
 
 Proxy arxproman.vercel.app before static files
@@ -179,26 +202,3 @@ chore: update changelog
 ### 2026-12-22
 
 Add light and dark themes, full resume and all projects to the new site
-
-### 2026-12-21
-
-chore: update repo stats
-
-### 2026-12-21
-
-chore: update changelog
-
-### 2026-12-21
-
-New blue and black themes with 3D scenes, ARX showcase and full project list
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
-### 2026-12-20
-
-chore: update repo stats
-
-### 2026-12-19
-
-chore: update repo stats
-
-### 2026-12-18
