@@ -309,6 +309,36 @@
         <div class="callout reveal"><h3 data-i18n="sec_dom_h">Security domains</h3><p data-i18n="sec_dom_d">Threat intelligence and adversary emulation · vulnerability research and authorized red-team assessment · cloud and Kubernetes security, IAM and multi-cloud architecture · DFIR: memory and network forensics, incident reconstruction · malware analysis and reverse engineering · ICS/OT and SCADA security · cryptography, PKI and privacy engineering · security for financial systems (SWIFT, ISO 8583, HSM) · AI systems: LLM infrastructure and autonomous agents.</p></div>
         <div class="callout reveal"><h3 data-i18n="sec_fw_h">Frameworks and standards</h3><p data-i18n="sec_fw_d">MITRE ATT&amp;CK · Diamond Model · Cyber Kill Chain · STRIDE · PASTA · NIST SP 800-61/82 · IEC 62443 · PCI DSS · Zero Trust.</p></div>
         <div class="callout reveal"><h3 data-i18n="sec_tc_h">Toolchain</h3><p data-i18n="sec_tc_d">Ghidra, IDA Pro, x64dbg · Burp Suite, Nmap, CALDERA, BloodHound · Wireshark, Zeek, Suricata, Sigma, YARA · Splunk, Volatility, Autopsy, Velociraptor · Qubes OS, Tails, Whonix · PyTorch, CUDA, vLLM, Ray.</p></div>
+        <div class="callout reveal">
+          <h3 data-i18n="sec_ea_h">Enterprise security architecture (TOGAF ADM)</h3>
+          <div class="togaf-diagram" role="img" aria-label="TOGAF ADM cycle: a ring of eight phases A to H around Requirements Management, with security woven through each phase.">
+            <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:430px;margin:1.25rem auto;color:inherit">
+              <defs><marker id="togafArrow" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"/></marker></defs>
+              <circle cx="300" cy="300" r="205" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="3 7"/>
+              <g fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" marker-end="url(#togafArrow)">
+                <path d="M300,150 A150,150 0 0 1 450,300"/>
+                <path d="M450,300 A150,150 0 0 1 300,450"/>
+                <path d="M300,450 A150,150 0 0 1 150,300"/>
+                <path d="M150,300 A150,150 0 0 1 300,150"/>
+              </g>
+              <g fill="rgba(127,154,255,0.18)" stroke="currentColor" stroke-opacity="0.6"><circle cx="300" cy="300" r="74"/></g>
+              <text x="300" y="296" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Requirements</text>
+              <text x="300" y="312" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Management</text>
+              <g font-family="inherit">
+                <g transform="translate(300,95)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">A</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Vision</tspan></text></g>
+                <g transform="translate(445,155)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">B</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Business</tspan></text></g>
+                <g transform="translate(505,300)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">C</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Systems</tspan></text></g>
+                <g transform="translate(445,445)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">D</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Technology</tspan></text></g>
+                <g transform="translate(300,505)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">E</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Solutions</tspan></text></g>
+                <g transform="translate(155,445)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">F</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Migration</tspan></text></g>
+                <g transform="translate(95,300)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">G</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Governance</tspan></text></g>
+                <g transform="translate(155,155)"><circle r="47" fill="rgba(127,154,255,0.12)" stroke="currentColor" stroke-opacity="0.5"/><text text-anchor="middle" fill="currentColor"><tspan x="0" y="-5" font-size="25" font-weight="700">H</tspan><tspan x="0" y="16" font-size="10" opacity="0.8">Change</tspan></text></g>
+              </g>
+            </svg>
+          </div>
+          <p data-i18n="sec_ea_d">Security is built into every turn of the TOGAF Architecture Development Method (ADM), not bolted on at the end. Preliminary: set the security principles, governance and risk appetite. A — Vision: name the crown-jewel assets, threat actors and compliance drivers. B — Business: map trust boundaries, roles and data classification onto business processes. C — Information Systems: secure data flows, application controls and identity. D — Technology: segmentation, encryption, key management and hardened baselines. E — Opportunities &amp; Solutions and F — Migration: sequence the controls and the residual-risk decisions. G — Implementation Governance: enforce controls with gates, reviews and a secure SDLC. H — Change Management: feed new threats and incidents back into the cycle. At the centre, Requirements Management keeps every security requirement, risk and control traceable through all phases.</p>
+        </div>
+        <div class="callout reveal"><h3 data-i18n="sec_cred_h">Credentials and licenses</h3><p data-i18n="sec_cred_d">Licensed member of the Electronics &amp; Electro-technic Guild (Union).</p></div>
       </div>
     </section>
 
@@ -800,15 +830,15 @@
               <div class="portfolio-links"><a href="https://tahabarbershop.vercel.app" target="_blank" rel="noopener">tahabarbershop.vercel.app</a></div>
             </div>
           </article>
-          <article class="portfolio-card reveal" data-url="https://malavan.ir" data-img="images/full-malavan.webp" data-label="Malavan Bandar Anzali">
+          <article class="portfolio-card reveal" data-url="https://malavan-demo.vercel.app" data-img="images/full-malavan.webp" data-label="Malavan Bandar Anzali">
             <div class="portfolio-thumb">
-              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">malavan.ir</span></div>
+              <div class="portfolio-browser-bar"><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-dot"></span><span class="pb-url">malavan-demo.vercel.app</span></div>
               <div class="portfolio-preview"><img src="images/preview-malavan.webp" alt="Malavan Bandar Anzali" loading="lazy" decoding="async" /></div>
             </div>
             <div class="portfolio-info">
               <strong>Malavan Bandar Anzali</strong>
               <p data-i18n="pf_malavan">News and results for the Malavan football club.</p>
-              <div class="portfolio-links"><a href="https://malavan.ir" target="_blank" rel="noopener">malavan.ir</a></div>
+              <div class="portfolio-links"><a href="https://malavan-demo.vercel.app" target="_blank" rel="noopener">malavan-demo.vercel.app</a></div>
             </div>
           </article>
           <article class="portfolio-card reveal delay-1" data-img="images/full-tehransuzuki.png" data-label="Tehran Suzuki">
