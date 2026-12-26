@@ -539,10 +539,57 @@
   }
 
   // The only list of 3D themes. "godseye" is a 2D canvas and lives in modern.js.
+  /* ---------- nebula: a spiral galaxy of points on black (the one built on valahamrah & drsam) ---------- */
+  function nebulaGalaxyScene(q) {
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    const dot = dotTexture();
+    const root = new THREE.Group();
+    root.rotation.x = 0.46; root.rotation.z = -0.07; // tilt the disc toward the viewer
+    scene.add(root);
+    // warm core -> peach -> pink -> magenta -> violet -> blue, the sites' nebula ramp
+    const STOPS = [[0, [1, 0.9, 0.74]], [0.2, [1, 0.72, 0.58]], [0.38, [0.98, 0.5, 0.6]], [0.56, [0.88, 0.4, 0.76]], [0.76, [0.56, 0.32, 0.88]], [0.92, [0.2, 0.25, 0.92]], [1, [0.12, 0.16, 0.7]]];
+    const tone = (r) => {
+      let i = 1; while (i < STOPS.length - 1 && STOPS[i][0] < r) i++;
+      const a = STOPS[i - 1], b = STOPS[i], k = (r - a[0]) / (b[0] - a[0]);
+      return [a[1][0] + (b[1][0] - a[1][0]) * k, a[1][1] + (b[1][1] - a[1][1]) * k, a[1][2] + (b[1][2] - a[1][2]) * k];
+    };
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const off = (r) => (rnd() < 0.5 ? -1 : 1) * Math.pow(rnd(), 3.4) * (0.05 + 0.23 * r);
+    const n = q.low ? 9000 : 26000, S = 3.4;
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const r = 0.05 + 0.95 * rnd(), th = (i % 3) * 2.0944 + r * 5.6, c = tone(r);
+      pos[i * 3] = (Math.cos(th) * r + off(r)) * S;
+      pos[i * 3 + 1] = off(r) * 0.45 * S;
+      pos[i * 3 + 2] = (Math.sin(th) * r + off(r)) * S;
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const disc = new THREE.Points(geo, new THREE.PointsMaterial({ size: q.low ? 0.055 : 0.04, map: dot, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+    root.add(disc);
+    const coreGeo = new THREE.BufferGeometry(); coreGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3));
+    root.add(new THREE.Points(coreGeo, new THREE.PointsMaterial({ size: 1.1, map: dot, color: 0xffe6b0, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
+    const stars = starField(q.low ? 500 : 1400, 14, 50, [0xffffff, 0xcfe0ff, 0xffe6c8], 0.09, 0.7, dot);
+    scene.add(stars);
+    return {
+      scene, camera,
+      update(dt, t, w, h, view) {
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        camera.position.set(view.mx * 0.5, 1.4 + view.my * 0.4, 8.2 * Math.max(1, 0.9 / camera.aspect)); camera.lookAt(0, 0, 0);
+        const wide = Math.min(1, w / 1100);
+        root.position.set((view.rtl ? -1 : 1) * view.scroll * 2.4 * wide, 0.3 - view.scroll * 0.5, 0);
+        root.rotation.y += dt * 0.05; stars.rotation.y += dt * 0.004;
+      }
+    };
+  }
+
   const SCENES = {
     maddix: (q) => globeTheme(q),
     arx: (q) => fullScreen(coreScene(q, dotTexture())),
-    nebula: (q) => skyScene(q, NEBULA),
+    nebula: (q) => fullScreen(nebulaGalaxyScene(q)),
     github: (q) => fullScreen(galaxyScene(q)),
     saturn: (q) => planetScene(q),
     eye: (q) => fullScreen(eyeScene(q)),
