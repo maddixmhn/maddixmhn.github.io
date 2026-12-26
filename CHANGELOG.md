@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+nebula theme: replace the shader haze with the spiral-galaxy background used on the live sites
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 Add security depth to the practice section: domains, frameworks and toolchain (EN/FA)
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ Run the API on Vercel
 chore: update changelog
 
 ### 2026-12-22
-
-Update vitest and css-what to fixed versions
-
-### 2026-12-21
-
-chore: update changelog
-
-### 2026-12-22
-
