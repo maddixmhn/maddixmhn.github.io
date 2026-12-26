@@ -4,6 +4,22 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+Cinematic redesign: GitHub skyline city, Nebula film, TOGAF 10 wheel, ARX hash chain
+First paint now uses the saved theme and language, so the old design no longer flashes.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-26
+
+redesign: live project studio, portfolio first, shorter sections
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 portfolio: remove kimia.vercel.app card (not our project); bring back the eye theme
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -185,20 +201,4 @@ chore: update changelog
 ### 2026-12-22
 
 One full-screen scene per theme: globe on black, block cube on light
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-Bring back the globe and block design with full resume, black dark theme and light galaxy theme
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-Connect the dashboard login to the site database
 
