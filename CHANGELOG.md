@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+portfolio: remove kimia.vercel.app card (not our project); bring back the eye theme
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 themes: 4 pro themes only (drop light/saturn/eye/godseye/aurora); nebula now 4-arm red/pink/purple higher density; arx darker black+silver; keep globe & github
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ chore: update changelog
 
 Connect the dashboard login to the site database
 
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-Keep the API up when no database is set
-
-### 2026-12-22
