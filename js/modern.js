@@ -738,6 +738,42 @@
   const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
   const i18nPlaceholderNodes = Array.from(document.querySelectorAll("[data-i18n-placeholder]"));
   const meters = Array.from(document.querySelectorAll(".meter span"));
+  Object.assign(dict.en, {
+    "nav_studio": "Studio",
+    "st_title": "Describe your project. Watch it take shape.",
+    "st_desc": "Write one sentence. This page drafts your site here, and you can send me that draft as your order.",
+    "st_label": "Your project in one sentence",
+    "st_ph": "A blue dental clinic site called Novin, with online booking",
+    "st_build": "Draft my site",
+    "st_i0": "Clothing store with online payment",
+    "st_i1": "Real estate site with a map",
+    "st_i2": "Investment platform with reports",
+    "st_order": "Order this project",
+    "st_tg": "Send on Telegram",
+    "st_again": "Another version",
+    "st_desk": "Desktop",
+    "st_phone": "Phone",
+    "st_try": "Draft your site now",
+    "st_more": "Show all"
+});
+  Object.assign(dict.fa, {
+    "nav_studio": "استودیو",
+    "st_title": "پروژه‌تان را بنویسید، همین‌جا شکل می‌گیرد.",
+    "st_desc": "یک جمله کافی است. همین صفحه پیش‌نویس سایت شما را می‌سازد و می‌توانید همان را به‌عنوان سفارش برایم بفرستید.",
+    "st_label": "پروژه شما در یک جمله",
+    "st_ph": "سایت آبی کلینیک دندان به نام نوین، با نوبت‌دهی آنلاین",
+    "st_build": "پیش‌نویس سایتم را بساز",
+    "st_i0": "فروشگاه لباس با پرداخت آنلاین",
+    "st_i1": "سایت املاک با نقشه",
+    "st_i2": "پلتفرم سرمایه‌گذاری با گزارش",
+    "st_order": "سفارش همین پروژه",
+    "st_tg": "ارسال در تلگرام",
+    "st_again": "یک نسخه دیگر",
+    "st_desk": "دسکتاپ",
+    "st_phone": "موبایل",
+    "st_try": "پیش‌نویس سایت خودت را بساز",
+    "st_more": "نمایش همه"
+});
   const LANG_KEY = "site_lang";
   const THEME_KEY = "site_theme";
   // name: [icon, swatch]. 3D scenes for these names are in scenes.js (SCENES).
@@ -1314,7 +1350,6 @@
       if (shots.length < 2) return;
       const img = el.querySelector("img");
       if (!img) return;
-      shots.forEach((src) => { const p = new Image(); p.src = src; });
       let timer = null, idx = 0;
       const info = el.querySelector(".portfolio-info");
       let dots = null;
@@ -1329,7 +1364,8 @@
         img.src = shots[idx];
         if (dots) Array.prototype.forEach.call(dots.children, (d, k) => d.classList.toggle("on", k === idx));
       };
-      const start = () => { if (reduce || timer) return; timer = setInterval(() => show(idx + 1), 900); };
+      let loaded = false;
+      const start = () => { if (reduce || timer) return; if (!loaded) { loaded = true; shots.forEach((src) => { new Image().src = src; }); } timer = setInterval(() => show(idx + 1), 900); };
       const stop = () => { clearInterval(timer); timer = null; show(0); };
       el.addEventListener("pointerenter", start);
       el.addEventListener("pointerleave", stop);
