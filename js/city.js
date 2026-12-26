@@ -11,13 +11,14 @@
   const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x * x * (3 - 2 * x);
 
   function vh() { return window.innerHeight; }
-  // 0 = section just pinned, 1 = about to leave
-  function progress() { const r = sec.getBoundingClientRect(); return still ? 0.86 : clamp(-r.top / Math.max(1, r.height - vh())); }
+  // Where the endless flight is, 0 to 1. Time drives it, not the scroll position.
+  let clock = 0; const LOOP = 50; // seconds for one flight, then it starts again without a cut
+  function progress() { return still ? 0.86 : (clock % LOOP) / LOOP; }
   // Which scene owns the canvas, and how far the hand-over fade is.
   function state() {
     const r = sec.getBoundingClientRect(), a = r.top / vh(), b = r.bottom / vh();
     const on = !!data && a < 0.5 && b > 0.45;
-    return { on, fade: clamp(Math.min(Math.abs(a - 0.5), Math.abs(b - 0.45)) * 3.2), dive: a > 0 ? clamp(1.05 - a) : 0 };
+    return { on, fade: clamp(Math.min(Math.abs(a - 0.5), Math.abs(b - 0.45)) * 3.2) };
   }
 
   function build() {
@@ -92,14 +93,14 @@
     const z = last.z, keys = [
       [0, [-9, 5.4, z + 17], [1, 3.4, z]], [0.08, [-6, 7, z + 21], [1, 3, z]], [0.19, [-11, 6.5, 12], [-4, 0.4, -4]], [0.3, [-2, 3.2, -9], [3, 0.6, -20]], [0.42, [-7, 3, z + 17], [-2, 1, z + 2]],
       [0.52, [-17, 1.5, z + 5.6], [-5, 2.2, z]], [0.68, [2, 1.7, z + 6.4], [9, 2.8, z - 0.5]], [0.79, [peak.x + 8, 4.4, z + 11], [peak.x + 1, 3.6, z]],
-      [0.89, [1, 6.4, z + 19], [0, 3, z]], [1, [-3, 8.6, z + 23], [0, 3, z]]
+      [0.89, [1, 6.4, z + 19], [0, 3, z]], [0.95, [-6, 6.6, z + 20], [0, 3.2, z]], [1, [-9, 5.4, z + 17], [1, 3.4, z]]
     ];
     const pc = new THREE.CatmullRomCurve3(keys.map((q) => new THREE.Vector3(...q[1])), false, "centripetal"), lc = new THREE.CatmullRomCurve3(keys.map((q) => new THREE.Vector3(...q[2])), false, "centripetal");
-    const eye = new THREE.Vector3(), aim = new THREE.Vector3(); let smooth = null;
+    const eye = new THREE.Vector3(), aim = new THREE.Vector3(); let smooth = 0;
     return {
       S,
       frame(p, dt, w, h, view) {
-        smooth = smooth === null || still ? p : smooth + (p - smooth) * Math.min(1, dt * 5);
+        smooth = p;
         let i = 0; while (i < keys.length - 2 && smooth > keys[i + 1][0]) i++;
         const u = (i + clamp((smooth - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))) / (keys.length - 1);
         pc.getPoint(u, eye); lc.getPoint(u, aim);
@@ -115,10 +116,10 @@
 
   function overlay(p) {
     // opening shot: the whole history; then a rewind to the first year
-    const all = p < 0.1, i = all ? -1 : p >= 0.42 ? years.length - 1 : Math.min(years.length - 2, Math.floor(Math.max(0, p - 0.17) / 0.25 * (years.length - 1)));
+    const all = p < 0.1 || p > 0.97, i = all ? -1 : p >= 0.42 ? years.length - 1 : Math.min(years.length - 2, Math.floor(Math.max(0, p - 0.17) / 0.25 * (years.length - 1)));
     const y = all ? { name: String(years.reduce((a, b) => a + b.sum, 0)), sum: 0 } : years[i], fa = document.documentElement.lang === "fa", key = y.name + fa;
     sec.style.setProperty("--p", p.toFixed(4));
-    sec.classList.toggle("is-peak", p > 0.74);
+    sec.classList.toggle("is-peak", p > 0.74 && p < 0.97); sec.classList.toggle("is-open", all);
     if (key === shownYear) return; shownYear = key;
     const nf = new Intl.NumberFormat(fa ? "fa-IR" : "en-US"), last = years[years.length - 1], max = Math.max(...last.days);
     const day = new Date(Date.UTC(+last.name, 0, 1 + last.days.indexOf(max)));
@@ -133,9 +134,14 @@
   window.MaddixCity = {
     state,
     render(renderer, w, h, dt, view) {
-      const p = progress(); overlay(p);
+      clock += dt; const p = progress(); overlay(p);
       if (!scene) scene = build();
       renderer.render(scene.S, scene.frame(p, dt, w, h, view));
+    },
+    // Compile the shaders early, so arriving at the city never freezes the page.
+    warm(renderer) {
+      if (scene || !data) return; scene = build();
+      const rt = new THREE.WebGLRenderTarget(8, 8); renderer.setRenderTarget(rt); renderer.render(scene.S, scene.frame(0, 0, 8, 8, { mx: 0, my: 0 })); renderer.setRenderTarget(null); rt.dispose();
     },
     // New theme or a lost GPU context: free it, the next frame builds it again in the new accent colour.
     reset() { if (scene) { scene.S.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); if (o.isInstancedMesh) o.dispose(); }); scene = null; } }

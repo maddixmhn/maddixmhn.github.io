@@ -601,13 +601,15 @@
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; time += dt;
     const host = renderer.domElement.parentElement;
-    view.scroll = Math.min(1, Math.max(0, (window.scrollY || 0) / (window.innerHeight * 1.1)));
+    view.scroll = 0;
+    // The camera drifts by itself, always. The mouse has no say in it.
+    view.mx = Math.sin(time * 0.31) * 0.75 + Math.sin(time * 0.13 + 1) * 0.25; view.my = Math.sin(time * 0.23 + 2) * 0.6;
     view.rtl = document.documentElement.dir === "rtl";
     const city = window.MaddixCity, at = city ? city.state() : null;
     if (at) {
-      // From orbit down to the city: the theme scene grows and fades, the skyline takes over the same canvas.
+      // The theme scene fades out and the skyline takes over the same canvas.
       const s = renderer.domElement.style; s.opacity = at.fade.toFixed(3);
-      s.transform = at.on || still ? "" : `scale(${(1 + at.dive * at.dive * 0.9).toFixed(3)})`;
+      if (!at.on && time > 0.4) city.warm(renderer);
       if (at.on) { city.render(renderer, host.clientWidth, host.clientHeight, dt, view); return; }
     }
     if (!current) { renderer.clear(); return; }
@@ -663,7 +665,6 @@
       resize();
       setTheme(opts.theme);
       window.addEventListener("resize", resize);
-      window.addEventListener("pointermove", (e) => { view.mx = e.clientX / window.innerWidth * 2 - 1; view.my = 1 - e.clientY / window.innerHeight * 2; }, { passive: true });
       if (still) window.addEventListener("scroll", () => requestAnimationFrame(draw), { passive: true });
       document.addEventListener("visibilitychange", play);
       play();

@@ -189,9 +189,16 @@ footer{--n:6;border-top:1px solid var(--line);padding-block:20px 84px;font-size:
     f.elements.name.focus({ preventScroll: true });
   });
   // The page language is applied by modern.js right after its languagechange event.
-  const sample = () => { if (!touched) build(SAMPLE[lang()], false); };
+  // Until the visitor writes something, the stage keeps drafting new sites by itself.
+  let show = 0;
+  const sample = () => { if (touched) return; const l = [SAMPLE[lang()], ...[...document.querySelectorAll("[data-idea]")].map((b) => b.textContent.trim())]; turn = show; input.placeholder = l[show % l.length]; build(l[show % l.length], false); turn = 0; };
   window.addEventListener("languagechange", () => setTimeout(() => (touched ? build(raw, true) : sample())));
-  new IntersectionObserver((en, io) => { if (en[0].isIntersecting) { io.disconnect(); if (!current) sample(); } }, { rootMargin: "200px" }).observe(stage);
+  let demo = 0;
+  new IntersectionObserver((en) => {
+    clearInterval(demo); if (!en[0].isIntersecting || touched) return;
+    if (!current) sample();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) demo = setInterval(() => { if (touched || document.activeElement === input) return; show += 1; sample(); }, 6500);
+  }, { rootMargin: "100px" }).observe(stage);
 
   // Long lists open on request.
   document.querySelectorAll("[data-more]").forEach((btn) => {
