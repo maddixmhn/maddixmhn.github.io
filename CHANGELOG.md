@@ -4,6 +4,14 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+chore: update repo stats
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 Use the black suit portrait, preload project rows, fix Persian phone layout
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 
@@ -192,13 +200,5 @@ chore: update changelog
 ### 2026-12-22
 
 Add godseye, aurora and purple cube themes; godseye-style buttons and menu
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-chore: update changelog
 
 ### 2026-12-22
