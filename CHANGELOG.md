@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+portfolio + resume: our Malavan demo design, fresh Shiktak shot, enterprise security architecture (TOGAF ADM) with diagram, and guild license
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 nebula theme: replace the shader haze with the spiral-galaxy background used on the live sites
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ Point the site at the API on Vercel
 
 chore: update changelog
 
-### 2026-12-22
-
-Run the API on Vercel
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
