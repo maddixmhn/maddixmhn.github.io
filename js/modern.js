@@ -307,7 +307,6 @@
     "pf_tradelab": "Charts, indicators and a research desk for traders.",
     "pf_samanjb": "Portfolio of a painter, illustrator and designer.",
     "pf_drkimiah": "Clinic site for physical medicine and rehabilitation.",
-    "pf_kimia": "Interactive chemistry learning platform: lessons, teaching tools and media in one app.",
     "pf_drmehrani": "Site of a general practitioner in Tehran.",
     "pf_drsam": "German site for an aesthetic practice.",
     "pf_soea": "Enterprise security architecture laboratory and maturity assessment.",
@@ -350,7 +349,6 @@
     "pf_tradelab": "نمودار، اندیکاتور و میز پژوهش برای معامله‌گران.",
     "pf_samanjb": "نمونه‌کار یک نقاش، تصویرساز و طراح.",
     "pf_drkimiah": "سایت مطب طب فیزیکی و توانبخشی.",
-    "pf_kimia": "پلتفرم تعاملی آموزش شیمی: درس‌ها، ابزارهای تدریس و مدیا در یک اپ.",
     "pf_drmehrani": "سایت پزشک عمومی در تهران.",
     "pf_drsam": "سایت آلمانی یک مطب زیبایی.",
     "pf_soea": "آزمایشگاه معماری امنیت سازمانی و ارزیابی بلوغ.",
@@ -747,7 +745,8 @@
     maddix: ["globe-americas", "radial-gradient(circle at 60% 40%, #9db8ff, #14203f 55%, #050506)"],
     arx: ["box", "linear-gradient(135deg, #c9ced8, #6b7079 42%, #0a0a0c)"],
     nebula: ["stars", "radial-gradient(circle at 50% 44%, #ffe3c0, #ff4d5e 28%, #e8479e 50%, #9a3bd6 72%, #3a2bb0 88%, #07040f)"],
-    github: ["github", "linear-gradient(135deg, #ffcc66, #dd88ff 40%, #5588ff 70%, #44ddcc)"]
+    github: ["github", "linear-gradient(135deg, #ffcc66, #dd88ff 40%, #5588ff 70%, #44ddcc)"],
+    eye: ["eye", "radial-gradient(circle, #000 25%, #46d8e6 30%, #0b2b33 80%)"]
   };
   let currentLang = "en";
   let currentTheme = "maddix";
