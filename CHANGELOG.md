@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+portfolio: point Dr. Picasso card to drpicasso.vercel.app
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 portfolio + resume: our Malavan demo design, fresh Shiktak shot, enterprise security architecture (TOGAF ADM) with diagram, and guild license
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ Let Vercel load the API as CommonJS
 ### 2026-12-22
 
 chore: update changelog
-
-### 2026-12-22
-
-Point the site at the API on Vercel
-
-### 2026-12-22
-
-chore: update changelog
-
