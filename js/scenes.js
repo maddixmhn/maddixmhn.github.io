@@ -285,24 +285,24 @@
   /* ---------- dark theme, right: lit block core ---------- */
   function coreScene(q, dot) {
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x08090d, 11, 27);
+    scene.fog = new THREE.Fog(0x050506, 11, 27);
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
     const root = new THREE.Group(); scene.add(root);
     const dummy = new THREE.Object3D();
 
     // Each block is a stack of thin plates with blue light showing through the gaps.
-    const n = q.low ? 5 : 6, PL = 5, gap = 0.78, half = (n - 1) / 2, blocks = [];
+    const n = q.low ? 5 : 6, PL = 5, gap = 0.9, half = (n - 1) / 2, blocks = [];
     for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let z = 0; z < n; z++) {
       const edge = Math.max(Math.abs(x - half), Math.abs(y - half), Math.abs(z - half));
       if (edge < half - 0.6 || Math.random() < 0.2) continue; // the hidden middle is not drawn
       const p = new THREE.Vector3(x - half, y - half, z - half).multiplyScalar(gap);
       blocks.push({ p, d: p.clone().normalize(), o: Math.random() * TAU, k: rand(0.05, 0.42), s: rand(0.8, 1) });
     }
-    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.68, 0.68), new THREE.MeshStandardMaterial({ color: 0x767b88, metalness: 0.35, roughness: 0.42 }), blocks.length * PL);
-    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.56, 0.56), new THREE.MeshBasicMaterial({ color: 0x4a5cff }), blocks.length);
+    const plates = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.68, 0.68), new THREE.MeshStandardMaterial({ color: 0x9aa3b0, metalness: 0.92, roughness: 0.2 }), blocks.length * PL);
+    const cores = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.56, 0.56), new THREE.MeshBasicMaterial({ color: 0xd7dde8 }), blocks.length);
     plates.frustumCulled = cores.frustumCulled = false;
     root.add(plates, cores);
-    const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0x4d63ff, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xccd2de, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     heart.scale.setScalar(8.5); root.add(heart);
 
     // Satellite clusters joined by beams.
@@ -311,9 +311,9 @@
       const a = i / S * TAU + 0.2; spots.push(new THREE.Vector3(Math.cos(a) * 6.6, -0.6 + Math.sin(i * 2.1) * 0.5, Math.sin(a) * 6.6));
       for (let k = 0; k < (q.low ? 26 : 60); k++) sat.push({ c: i, p: new THREE.Vector3(rand(-0.75, 0.75), rand(-0.75, 0.75), rand(-0.75, 0.75)), s: rand(0.16, 0.36), o: Math.random() * TAU });
     }
-    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x6d7480, metalness: 0.3, roughness: 0.5 }), sat.length);
+    const bits = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x8a909c, metalness: 0.85, roughness: 0.22 }), sat.length);
     bits.frustumCulled = false; root.add(bits);
-    const beamMat = new THREE.MeshBasicMaterial({ color: 0x3fd6d9, transparent: true, opacity: 0.55 });
+    const beamMat = new THREE.MeshBasicMaterial({ color: 0xbfc6d2, transparent: true, opacity: 0.5 });
     const packets = [];
     const beam = (a, b) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, a.distanceTo(b)), beamMat);
@@ -323,12 +323,12 @@
     };
     spots.forEach((p, i) => { beam(p, spots[(i + 1) % S]); if (i % 2 === 0) beam(new THREE.Vector3(0, -0.4, 0), p); });
 
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ color: 0x23252c, roughness: 0.85, metalness: 0.1 }));
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshStandardMaterial({ color: 0x0e1013, roughness: 0.8, metalness: 0.2 }));
     floor.rotation.x = -Math.PI / 2; floor.position.y = -3.4; root.add(floor);
     const key = new THREE.DirectionalLight(0xdfe6ff, 1.05); key.position.set(-5, 9, 6);
-    const inner = new THREE.PointLight(0x4a5cff, 2.4, 9, 1.6);
-    const under = new THREE.PointLight(0x5a6bff, 2.2, 14, 1.8); under.position.set(0, -2.4, 0);
-    root.add(key, inner, under, new THREE.AmbientLight(0x3a4058, 0.75));
+    const inner = new THREE.PointLight(0xaeb8cc, 2.4, 9, 1.6);
+    const under = new THREE.PointLight(0x97a2b8, 2.2, 14, 1.8); under.position.set(0, -2.4, 0);
+    root.add(key, inner, under, new THREE.AmbientLight(0x24262e, 0.75));
 
     return {
       scene, camera,
@@ -548,7 +548,7 @@
     root.rotation.x = 0.46; root.rotation.z = -0.07; // tilt the disc toward the viewer
     scene.add(root);
     // warm core -> peach -> pink -> magenta -> violet -> blue, the sites' nebula ramp
-    const STOPS = [[0, [1, 0.9, 0.74]], [0.2, [1, 0.72, 0.58]], [0.38, [0.98, 0.5, 0.6]], [0.56, [0.88, 0.4, 0.76]], [0.76, [0.56, 0.32, 0.88]], [0.92, [0.2, 0.25, 0.92]], [1, [0.12, 0.16, 0.7]]];
+    const STOPS = [[0, [1, 0.93, 0.82]], [0.14, [1, 0.5, 0.3]], [0.32, [0.98, 0.26, 0.32]], [0.5, [0.96, 0.3, 0.6]], [0.7, [0.82, 0.3, 0.86]], [0.88, [0.56, 0.3, 0.95]], [1, [0.4, 0.3, 0.92]]];
     const tone = (r) => {
       let i = 1; while (i < STOPS.length - 1 && STOPS[i][0] < r) i++;
       const a = STOPS[i - 1], b = STOPS[i], k = (r - a[0]) / (b[0] - a[0]);
@@ -556,10 +556,10 @@
     };
     let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
     const off = (r) => (rnd() < 0.5 ? -1 : 1) * Math.pow(rnd(), 3.4) * (0.05 + 0.23 * r);
-    const n = q.low ? 9000 : 26000, S = 3.4;
+    const n = q.low ? 12000 : 34000, S = 3.4;
     const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      const r = 0.05 + 0.95 * rnd(), th = (i % 3) * 2.0944 + r * 5.6, c = tone(r);
+      const r = 0.05 + 0.95 * rnd(), th = (i % 4) * 1.5708 + r * 5.6, c = tone(r);
       pos[i * 3] = (Math.cos(th) * r + off(r)) * S;
       pos[i * 3 + 1] = off(r) * 0.45 * S;
       pos[i * 3 + 2] = (Math.sin(th) * r + off(r)) * S;

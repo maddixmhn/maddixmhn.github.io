@@ -745,14 +745,9 @@
   // name: [icon, swatch]. 3D scenes for these names are in scenes.js (SCENES).
   const THEMES = {
     maddix: ["globe-americas", "radial-gradient(circle at 60% 40%, #9db8ff, #14203f 55%, #050506)"],
-    arx: ["box", "linear-gradient(135deg, #8aa0ff, #4a5cff 45%, #0b0718)"],
-    nebula: ["stars", "radial-gradient(circle at 50% 44%, #ffe6b0, #e85a8a 32%, #6a3bd0 58%, #1b4bdc 78%, #050510)"],
-    github: ["github", "linear-gradient(135deg, #ffcc66, #dd88ff 40%, #5588ff 70%, #44ddcc)"],
-    saturn: ["circle", "linear-gradient(160deg, #ffe6b3, #b8743a 50%, #10192c)"],
-    eye: ["eye", "radial-gradient(circle, #000 25%, #46d8e6 30%, #0b2b33 80%)"],
-    godseye: ["asterisk", "repeating-conic-gradient(#000 0 14deg, #9aa0ad 15deg 16deg)"],
-    aurora: ["moisture", "linear-gradient(180deg, #7a4bf0, #18e19a 60%, #04101a)"],
-    light: ["sun", "linear-gradient(135deg, #ffffff, #cfd8ff)"]
+    arx: ["box", "linear-gradient(135deg, #c9ced8, #6b7079 42%, #0a0a0c)"],
+    nebula: ["stars", "radial-gradient(circle at 50% 44%, #ffe3c0, #ff4d5e 28%, #e8479e 50%, #9a3bd6 72%, #3a2bb0 88%, #07040f)"],
+    github: ["github", "linear-gradient(135deg, #ffcc66, #dd88ff 40%, #5588ff 70%, #44ddcc)"]
   };
   let currentLang = "en";
   let currentTheme = "maddix";
