@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+Certificates: clean scan look, private numbers covered, real titles
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 Cinematic redesign: GitHub skyline city, Nebula film, TOGAF 10 wheel, ARX hash chain
 First paint now uses the saved theme and language, so the old design no longer flashes.
 
@@ -193,12 +202,3 @@ chore: update changelog
 ### 2026-12-22
 
 Add four themes: globe, eye, old galaxy and light cube
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-One full-screen scene per theme: globe on black, block cube on light
-
