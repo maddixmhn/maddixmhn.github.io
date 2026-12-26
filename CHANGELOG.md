@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+portfolio: hover galleries (multi-screen) for shiktak, nebula, malavan, whisker, arx + new kimia card; featured bigger cards
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 portfolio: point Dr. Picasso card to drpicasso.vercel.app
 Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
 
@@ -193,12 +202,3 @@ Run the API on the Vercel edge runtime
 
 ### 2026-12-22
 
-chore: update changelog
-
-### 2026-12-22
-
-Let Vercel load the API as CommonJS
-
-### 2026-12-22
-
-chore: update changelog
