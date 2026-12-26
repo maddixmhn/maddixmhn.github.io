@@ -4,6 +4,15 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+Add security depth to the practice section: domains, frameworks and toolchain (EN/FA)
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+
+### 2026-12-25
+
+chore: update changelog
+
+### 2026-12-26
+
 Nine themes with a picker, new resume and services, ARX Agent tools, fresh portfolio
 Remove the ARXProman theme, BaharAudio and dead links. Add security, agent workflow and RWA sections in English and Persian.
 
@@ -193,12 +202,3 @@ chore: update changelog
 
 ### 2026-12-22
 
-Build the Astro site for GitHub Pages
-
-### 2026-12-21
-
-chore: update changelog
-
-### 2026-12-22
-
-Add light and dark themes, full resume and all projects to the new site
