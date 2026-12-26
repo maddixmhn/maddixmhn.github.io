@@ -185,3 +185,8 @@ html[dir="rtl"] .room::after { background: linear-gradient(transparent 55%, #040
 @media (max-width: 991px) { #about { align-items: end; } .room-me { height: 56%; bottom: auto; top: 3rem; inset-inline-end: 50%; translate: 50% 0; } html[dir="rtl"] .room-me { translate: -50% 0; } #about .about-row { margin-top: 62svh; background: linear-gradient(transparent, #04060b 16%); padding-top: 5rem; } .room-wall canvas { left: 50% !important; top: 28%; } }
 @media (prefers-reduced-motion: reduce) { .room-me { animation: none; } }
 .flow .portfolio-preview img { animation: none; }
+@media (max-width: 600px) { .mzpet-root { right: 10px !important; bottom: 10px !important; } .mzpet-btn { width: 46px !important; height: 46px !important; } }
+.room-me { inset-inline-end: 0; height: min(86%, 43rem); max-width: none; }
+@media (min-width: 992px) and (max-width: 1300px) { .room-me { inset-inline-end: -8%; height: 70%; } }
+@media (max-width: 991px) { .room-me { inset-inline-end: 50%; height: 50svh; } }
+@media (max-width: 991px) { #about .about-row { margin-top: calc(50svh - 3rem); padding-top: 6rem; background: linear-gradient(transparent, #04060b 6rem); } }

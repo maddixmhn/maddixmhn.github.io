@@ -27,6 +27,12 @@
     row.addEventListener("focusin", (e) => { hold = e.target.matches(":focus-visible"); if (hold) row.scrollLeft = 0; });
     row.addEventListener("focusout", () => { hold = false; });
     addEventListener("resize", () => { step = 0; });
+    // Fetch and decode the pictures one by one before the row arrives, so it never stutters or shows empty frames.
+    const ahead = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return; ahead.disconnect();
+      for (const img of track.querySelectorAll("img")) { img.loading = "eager"; try { await img.decode(); } catch (err) { /* a missing picture must not stop the rest */ } }
+    }, { rootMargin: "3000px 0px" });
+    ahead.observe(row);
     seen(row, (on) => { cancelAnimationFrame(raf); if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } }, "80px");
   }
   const work = document.getElementById("moreWork");
@@ -72,6 +78,9 @@
     const setup = () => {
       waves.forEach((w) => { w.tw.kill(); if (w.h.contains(w.sp.words[0])) w.sp.revert(); /* a translated heading already has new text */ w.io.disconnect(); });
       waves = [...document.querySelectorAll("main .section-head h2, .tg h2, .contact-panel h2, .film-copy h3, .studio h2, .sky-text h2")].map((h) => {
+        // A Latin title on the Persian page keeps its own word order.
+        const latin = document.documentElement.dir === "rtl" && !/[\u0600-\u06FF]/.test(h.textContent);
+        h.style.direction = latin ? "ltr" : ""; h.style.textAlign = latin ? "right" : "";
         const sp = new SplitText(h, { type: "words", aria: "auto" }), parts = sp.words;
         const tw = gsap.to(parts, { yPercent: -10, duration: 0.8, ease: "sine.inOut", stagger: { each: 0.14, repeat: 1, yoyo: true }, repeat: -1, repeatDelay: 2.4, paused: true });
         const io = new IntersectionObserver(([e]) => (e.isIntersecting ? tw.play() : tw.pause())); io.observe(h);
