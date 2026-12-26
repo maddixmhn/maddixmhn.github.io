@@ -198,6 +198,6 @@ footer{--n:6;border-top:1px solid var(--line);padding-block:20px 84px;font-size:
     const box = document.getElementById(btn.getAttribute("aria-controls"));
     box.classList.add("is-short");
     btn.hidden = false;
-    btn.addEventListener("click", () => { box.classList.remove("is-short"); btn.hidden = true; const t = box.querySelector(":scope > :nth-child(9), :scope > *"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
+    btn.addEventListener("click", () => { box.classList.remove("is-short"); btn.hidden = true; const t = box.querySelector(":scope > :nth-child(11), :scope > *"); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } });
   });
 })(this);

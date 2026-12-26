@@ -115,11 +115,15 @@ jobs:
             '{date: $date, stars: $stars, forks: $forks, open_issues: $issues, watchers: $watchers, size: $size, last_commit: $date, user: {public_repos: $public_repos, followers: $followers, following: $following, total_stars: $total_stars, total_forks: $total_forks, pull_requests: $pull_requests, contributed_to: $contributed_to, best_streak: $best_streak, last_year_contributions: $last_year}, languages: $languages, contribution_days: $contribution_days, repos: $repos}' \
             > data/stats.json
 
+      - name: Refresh the skyline
+        continue-on-error: true
+        run: python3 scripts/skyline.py
+
       - name: Commit & push (race-safe)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json
+          git add data/stats.json data/skyline.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "chore: update repo stats"
           ok=0

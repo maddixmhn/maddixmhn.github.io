@@ -740,6 +740,15 @@
   const meters = Array.from(document.querySelectorAll(".meter span"));
   Object.assign(dict.en, {
     "nav_studio": "Studio",
+    "nav_arch": "Architecture",
+    "sky_title": "Every building is one day of work",
+    "sky_desc": "My GitHub history as a city. The taller the building, the more contributions that day.",
+    "nb_desc": "A 3D universe of knowledge. Every star is a real source, and the chat answers from those sources. I designed it twice.",
+    "nb_a": "Violet nebula with soft glass panels. 19 October 2026, kept as a design version.",
+    "nb_b": "Open star map with room for millions of points. 19 October 2026, live.",
+    "nb_btn": "Open Nebula",
+    "tg_title": "Security in every phase of the architecture",
+    "tg_desc": "The TOGAF Standard, 10th Edition, as I apply it. Phases can start anywhere, repeat and run in parallel. Choose one to see the security work inside it.",
     "st_title": "Describe your project. Watch it take shape.",
     "st_desc": "Write one sentence. This page drafts your site here, and you can send me that draft as your order.",
     "st_label": "Your project in one sentence",
@@ -758,6 +767,15 @@
 });
   Object.assign(dict.fa, {
     "nav_studio": "استودیو",
+    "nav_arch": "معماری",
+    "sky_title": "هر ساختمان، یک روز کار است",
+    "sky_desc": "تاریخچه گیت‌هاب من به شکل یک شهر. هر چه ساختمان بلندتر، مشارکت آن روز بیشتر.",
+    "nb_desc": "جهان سه‌بعدی دانش. هر ستاره یک منبع واقعی است و گفتگو از همان منابع جواب می‌دهد. دو بار طراحی‌اش کردم.",
+    "nb_a": "سحابی بنفش با پنل‌های شیشه‌ای نرم. ۱۹ اکتبر ۲۰۲۶، نسخه طراحی.",
+    "nb_b": "نقشه باز ستاره‌ها با جا برای میلیون‌ها نقطه. ۱۹ اکتبر ۲۰۲۶، روی سایت.",
+    "nb_btn": "باز کردن نبولا",
+    "tg_title": "امنیت در همه مراحل معماری",
+    "tg_desc": "استاندارد TOGAF ویرایش ۱۰، به روشی که من اجرا می‌کنم. مراحل می‌توانند از هر جا شروع شوند، تکرار شوند و موازی پیش بروند. یک مرحله را انتخاب کنید تا کار امنیتی آن را ببینید.",
     "st_title": "پروژه‌تان را بنویسید، همین‌جا شکل می‌گیرد.",
     "st_desc": "یک جمله کافی است. همین صفحه پیش‌نویس سایت شما را می‌سازد و می‌توانید همان را به‌عنوان سفارش برایم بفرستید.",
     "st_label": "پروژه شما در یک جمله",
@@ -912,6 +930,7 @@
     if (getStored(LANG_KEY) !== safeLang) {
       setStored(LANG_KEY, safeLang);
     }
+    document.documentElement.classList.remove("lang-wait");
     updateControlLabels();
   }
 

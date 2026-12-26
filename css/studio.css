@@ -37,7 +37,7 @@ html[dir="rtl"] .studio .display-title { line-height: 1.4; }
 .about-row p { max-width: 65ch; color: var(--muted); }
 
 .is-short[data-short="2"] > :nth-child(n+3), .is-short[data-short="3"] > :nth-child(n+4),
-.is-short[data-short="4"] > :nth-child(n+5), .is-short[data-short="8"] > :nth-child(n+9) { display: none; }
+.is-short[data-short="4"] > :nth-child(n+5), .is-short[data-short="10"] > :nth-child(n+11) { display: none; }
 .more-btn { display: block; margin: 1.8rem auto 0; }
 
 @media (max-width: 991px) {
