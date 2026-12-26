@@ -4,6 +4,20 @@ Auto-generated from conventional commits.
 
 ### 2026-12-26
 
+Use the black suit portrait, preload project rows, fix Persian phone layout
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-26
+
+Make every animation run by itself, add live control room portrait, host libraries locally
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+### 2026-12-26
+
+chore: update changelog
+
+### 2026-12-26
+
 Certificates: clean scan look, private numbers covered, real titles
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 
@@ -188,17 +202,3 @@ chore: update changelog
 chore: update changelog
 
 ### 2026-12-22
-
-Redeploy with the site folder
-
-### 2026-12-22
-
-Move the site to React with reactbits: globe, eye, galaxy and light cube themes
-
-### 2026-12-22
-
-chore: update changelog
-
-### 2026-12-22
-
-Add four themes: globe, eye, old galaxy and light cube
