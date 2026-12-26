@@ -953,3 +953,12 @@ html[dir="rtl"] .step::before { content: counter(s, persian); }
 .tool-list li { display: grid; grid-template-columns: 1.8rem 1fr; column-gap: 0.6rem; }
 .tool-list i { grid-row: span 2; font-size: 1.2rem; color: var(--accent); }
 .tool-list span { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+/* --- hover gallery (multi-screen cards) + featured bigger cards --- */
+.portfolio-card.feature { grid-column: span 2; }
+@media (max-width: 900px){ .portfolio-card.feature { grid-column: span 1; } }
+.pf-dots { display: flex; gap: 5px; justify-content: center; margin: 0 0 0.6rem; }
+.pf-dots i { width: 6px; height: 6px; border-radius: 999px; background: var(--muted); opacity: 0.3; transition: opacity 0.2s ease, background 0.2s ease; }
+.pf-dots i.on { opacity: 1; background: var(--accent); }
+.portfolio-card[data-shots] .portfolio-preview img,
+.arx-shot[data-shots] img { transition: opacity 0.25s ease, transform 0.4s ease; }

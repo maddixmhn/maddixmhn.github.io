@@ -307,6 +307,7 @@
     "pf_tradelab": "Charts, indicators and a research desk for traders.",
     "pf_samanjb": "Portfolio of a painter, illustrator and designer.",
     "pf_drkimiah": "Clinic site for physical medicine and rehabilitation.",
+    "pf_kimia": "Interactive chemistry learning platform: lessons, teaching tools and media in one app.",
     "pf_drmehrani": "Site of a general practitioner in Tehran.",
     "pf_drsam": "German site for an aesthetic practice.",
     "pf_soea": "Enterprise security architecture laboratory and maturity assessment.",
@@ -349,6 +350,7 @@
     "pf_tradelab": "نمودار، اندیکاتور و میز پژوهش برای معامله‌گران.",
     "pf_samanjb": "نمونه‌کار یک نقاش، تصویرساز و طراح.",
     "pf_drkimiah": "سایت مطب طب فیزیکی و توانبخشی.",
+    "pf_kimia": "پلتفرم تعاملی آموزش شیمی: درس‌ها، ابزارهای تدریس و مدیا در یک اپ.",
     "pf_drmehrani": "سایت پزشک عمومی در تهران.",
     "pf_drsam": "سایت آلمانی یک مطب زیبایی.",
     "pf_soea": "آزمایشگاه معماری امنیت سازمانی و ارزیابی بلوغ.",
@@ -1311,7 +1313,36 @@
   try { initMiniThree("mini3dSkills", { shape: "ico", color: 0x7c3aed, ring: true, ringColor: 0x1fe0b5, ringColor2: 0x1ba5ff, particles: 25, speed: 0.3 }); } catch (e) {}
   try { initMiniThree("mini3dReport", { shape: "dode", color: 0x1ba5ff, ring: false, particles: 15, speed: 0.5 }); } catch (e) {}
   initGitHubReport();
+  function initHoverGalleries() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-shots]").forEach((el) => {
+      const shots = el.dataset.shots.split(",").map((s) => s.trim()).filter(Boolean);
+      if (shots.length < 2) return;
+      const img = el.querySelector("img");
+      if (!img) return;
+      shots.forEach((src) => { const p = new Image(); p.src = src; });
+      let timer = null, idx = 0;
+      const info = el.querySelector(".portfolio-info");
+      let dots = null;
+      if (info) {
+        dots = document.createElement("div");
+        dots.className = "pf-dots";
+        shots.forEach((_, k) => { const d = document.createElement("i"); if (k === 0) d.className = "on"; dots.appendChild(d); });
+        info.insertBefore(dots, info.firstChild);
+      }
+      const show = (n) => {
+        idx = (n + shots.length) % shots.length;
+        img.src = shots[idx];
+        if (dots) Array.prototype.forEach.call(dots.children, (d, k) => d.classList.toggle("on", k === idx));
+      };
+      const start = () => { if (reduce || timer) return; timer = setInterval(() => show(idx + 1), 900); };
+      const stop = () => { clearInterval(timer); timer = null; show(0); };
+      el.addEventListener("pointerenter", start);
+      el.addEventListener("pointerleave", stop);
+    });
+  }
   initPortfolioModal();
+  initHoverGalleries();
 
   // Contact form → Gmail compose
   const contactForm = document.querySelector(".contact-panel form");
